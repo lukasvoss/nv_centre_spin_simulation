@@ -1,0 +1,403 @@
+{
+  "benchmark": {
+    "dt": 0.01,
+    "t_max": 1.0,
+    "n_steps": 100
+  },
+  "exact": {
+    "phi_norm": 1.0000000000000009,
+    "phi_trace": 1.000000000000002,
+    "interaction_expectation": 0.48784078203146025
+  },
+  "sample_sizes": [
+    32,
+    128,
+    512,
+    2048
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "per_sample_size": [
+    {
+      "n_samples": 32,
+      "per_seed": [
+        {
+          "seed": 0,
+          "mean_phi_norm": 0.8326647096155025,
+          "mean_phi_trace": 0.6933305186390694,
+          "interaction_expectation": 0.2392582173479751,
+          "state_error": 0.5967422734940523,
+          "psi_norm_mean": 1.637715877530478,
+          "chi_norm_mean": 1.637715877530478,
+          "phi_norm_mean": 2.682164810931739
+        },
+        {
+          "seed": 1,
+          "mean_phi_norm": 1.2247923452687752,
+          "mean_phi_trace": 1.5001162890289872,
+          "interaction_expectation": 1.1127225216101762,
+          "state_error": 0.6781804364250087,
+          "psi_norm_mean": 1.6392582506403417,
+          "chi_norm_mean": 1.6392582506403417,
+          "phi_norm_mean": 2.6872521433816927
+        },
+        {
+          "seed": 2,
+          "mean_phi_norm": 0.7706849595886549,
+          "mean_phi_trace": 0.5939553069361666,
+          "interaction_expectation": 0.3079076735559913,
+          "state_error": 0.2886742283651052,
+          "psi_norm_mean": 1.6382304264404581,
+          "chi_norm_mean": 1.6382304264404581,
+          "phi_norm_mean": 2.6838633706048336
+        },
+        {
+          "seed": 3,
+          "mean_phi_norm": 1.2655185924682488,
+          "mean_phi_trace": 1.6015373078828181,
+          "interaction_expectation": 0.3689212239504471,
+          "state_error": 0.4841389509456099,
+          "psi_norm_mean": 1.6382265991806861,
+          "chi_norm_mean": 1.6382265991806861,
+          "phi_norm_mean": 2.683838246401204
+        },
+        {
+          "seed": 4,
+          "mean_phi_norm": 1.2039556624684582,
+          "mean_phi_trace": 1.449509237189864,
+          "interaction_expectation": 0.7950742506175508,
+          "state_error": 0.3928321089816822,
+          "psi_norm_mean": 1.638235489395898,
+          "chi_norm_mean": 1.638235489395898,
+          "phi_norm_mean": 2.683896346738851
+        },
+        {
+          "seed": 5,
+          "mean_phi_norm": 0.9774256066706821,
+          "mean_phi_trace": 0.9553608165755507,
+          "interaction_expectation": 0.45461615794083415,
+          "state_error": 0.16737979618121182,
+          "psi_norm_mean": 1.637976947625805,
+          "chi_norm_mean": 1.637976947625805,
+          "phi_norm_mean": 2.683038802361634
+        },
+        {
+          "seed": 6,
+          "mean_phi_norm": 0.7503298140951146,
+          "mean_phi_trace": 0.5629948299200092,
+          "interaction_expectation": 0.4174251137148289,
+          "state_error": 0.3749002535832445,
+          "psi_norm_mean": 1.6384851662652413,
+          "chi_norm_mean": 1.6384851662652413,
+          "phi_norm_mean": 2.6846961213600413
+        },
+        {
+          "seed": 7,
+          "mean_phi_norm": 0.9086295821247917,
+          "mean_phi_trace": 0.8256077175122737,
+          "interaction_expectation": 0.5009255508581169,
+          "state_error": 0.17798884861124867,
+          "psi_norm_mean": 1.6395041065548857,
+          "chi_norm_mean": 1.6395041065548857,
+          "phi_norm_mean": 2.6880268758279144
+        }
+      ],
+      "median": {
+        "mean_phi_norm": 0.9430275943977369,
+        "mean_phi_trace": 0.8904842670439121,
+        "interaction_expectation": 0.4360206358278315,
+        "state_error": 0.38386618128246336,
+        "norm_gap": 0.2143740038686167
+      }
+    },
+    {
+      "n_samples": 128,
+      "per_seed": [
+        {
+          "seed": 0,
+          "mean_phi_norm": 1.059371350707943,
+          "mean_phi_trace": 1.1222676587007716,
+          "interaction_expectation": 0.4852718077787513,
+          "state_error": 0.12414928679388143,
+          "psi_norm_mean": 1.6389927211881723,
+          "chi_norm_mean": 1.6389927211881723,
+          "phi_norm_mean": 2.6863489155738347
+        },
+        {
+          "seed": 1,
+          "mean_phi_norm": 1.0708030860729785,
+          "mean_phi_trace": 1.1466192491434142,
+          "interaction_expectation": 0.5860439571988931,
+          "state_error": 0.12220835497246868,
+          "psi_norm_mean": 1.6384864193468702,
+          "chi_norm_mean": 1.6384864193468702,
+          "phi_norm_mean": 2.6847042001027352
+        },
+        {
+          "seed": 2,
+          "mean_phi_norm": 0.9317689638171722,
+          "mean_phi_trace": 0.8681934019329268,
+          "interaction_expectation": 0.4842437429277385,
+          "state_error": 0.17812662644929161,
+          "psi_norm_mean": 1.6381702203194275,
+          "chi_norm_mean": 1.6381702203194275,
+          "phi_norm_mean": 2.683677828988917
+        },
+        {
+          "seed": 3,
+          "mean_phi_norm": 1.0101094991631432,
+          "mean_phi_trace": 1.0203212002996163,
+          "interaction_expectation": 0.5386224677235052,
+          "state_error": 0.07308866069856614,
+          "psi_norm_mean": 1.6383612688593994,
+          "chi_norm_mean": 1.6383612688593994,
+          "phi_norm_mean": 2.684302309409918
+        },
+        {
+          "seed": 4,
+          "mean_phi_norm": 0.9102145694800657,
+          "mean_phi_trace": 0.8284905624937815,
+          "interaction_expectation": 0.4192534307906957,
+          "state_error": 0.1369004139546458,
+          "psi_norm_mean": 1.6379139010716521,
+          "chi_norm_mean": 1.6379139010716521,
+          "phi_norm_mean": 2.6828348088758256
+        },
+        {
+          "seed": 5,
+          "mean_phi_norm": 1.0182770988954124,
+          "mean_phi_trace": 1.0368882501348575,
+          "interaction_expectation": 0.6107641606712524,
+          "state_error": 0.22044172292288075,
+          "psi_norm_mean": 1.6386156949842892,
+          "chi_norm_mean": 1.6386156949842892,
+          "phi_norm_mean": 2.685133034429584
+        },
+        {
+          "seed": 6,
+          "mean_phi_norm": 1.0844515681883684,
+          "mean_phi_trace": 1.1760352037462116,
+          "interaction_expectation": 0.48187031520444623,
+          "state_error": 0.16019631707274812,
+          "psi_norm_mean": 1.6386102993745937,
+          "chi_norm_mean": 1.6386102993745937,
+          "phi_norm_mean": 2.685097785444095
+        },
+        {
+          "seed": 7,
+          "mean_phi_norm": 0.9639810861976016,
+          "mean_phi_trace": 0.9292595345467077,
+          "interaction_expectation": 0.5506933729798116,
+          "state_error": 0.1739642780247927,
+          "psi_norm_mean": 1.6391885332722544,
+          "chi_norm_mean": 1.6391885332722544,
+          "phi_norm_mean": 2.6870045336262773
+        }
+      ],
+      "median": {
+        "mean_phi_norm": 1.014193299029278,
+        "mean_phi_trace": 1.028604725217237,
+        "interaction_expectation": 0.5119471377511282,
+        "state_error": 0.14854836551369696,
+        "norm_gap": 0.06380119344538537
+      }
+    },
+    {
+      "n_samples": 512,
+      "per_seed": [
+        {
+          "seed": 0,
+          "mean_phi_norm": 0.9488419960145069,
+          "mean_phi_trace": 0.9003011334007937,
+          "interaction_expectation": 0.4374370127141124,
+          "state_error": 0.06153685194533434,
+          "psi_norm_mean": 1.6384226567853077,
+          "chi_norm_mean": 1.6384226567853077,
+          "phi_norm_mean": 2.684495517053917
+        },
+        {
+          "seed": 1,
+          "mean_phi_norm": 1.0668214729552465,
+          "mean_phi_trace": 1.1381080551584017,
+          "interaction_expectation": 0.49895088798816345,
+          "state_error": 0.1086594388103573,
+          "psi_norm_mean": 1.6385803582809337,
+          "chi_norm_mean": 1.6385803582809337,
+          "phi_norm_mean": 2.685006093999538
+        },
+        {
+          "seed": 2,
+          "mean_phi_norm": 0.9671216662624853,
+          "mean_phi_trace": 0.9353243173543259,
+          "interaction_expectation": 0.5249176545514884,
+          "state_error": 0.11718743464075942,
+          "psi_norm_mean": 1.6384876114288622,
+          "chi_norm_mean": 1.6384876114288622,
+          "phi_norm_mean": 2.6847120002502276
+        },
+        {
+          "seed": 3,
+          "mean_phi_norm": 0.9570812882041972,
+          "mean_phi_trace": 0.9160045922306057,
+          "interaction_expectation": 0.3845472407885017,
+          "state_error": 0.10251895523714848,
+          "psi_norm_mean": 1.6380554425421683,
+          "chi_norm_mean": 1.6380554425421683,
+          "phi_norm_mean": 2.6832917743785254
+        },
+        {
+          "seed": 4,
+          "mean_phi_norm": 1.0113216843124093,
+          "mean_phi_trace": 1.0227715491604885,
+          "interaction_expectation": 0.5642090753590743,
+          "state_error": 0.14690574210686375,
+          "psi_norm_mean": 1.6388055577787464,
+          "chi_norm_mean": 1.6388055577787464,
+          "phi_norm_mean": 2.6857497975530595
+        },
+        {
+          "seed": 5,
+          "mean_phi_norm": 0.888819331016252,
+          "mean_phi_trace": 0.7899998031881778,
+          "interaction_expectation": 0.3815392293714864,
+          "state_error": 0.1179172281835218,
+          "psi_norm_mean": 1.6376112391409179,
+          "chi_norm_mean": 1.6376112391409179,
+          "phi_norm_mean": 2.6818448849530423
+        },
+        {
+          "seed": 6,
+          "mean_phi_norm": 0.9918112115945049,
+          "mean_phi_trace": 0.9836894794445599,
+          "interaction_expectation": 0.4303710646946049,
+          "state_error": 0.0850111735749322,
+          "psi_norm_mean": 1.6382774658237214,
+          "chi_norm_mean": 1.6382774658237214,
+          "phi_norm_mean": 2.6840147128110576
+        },
+        {
+          "seed": 7,
+          "mean_phi_norm": 0.9560147539246756,
+          "mean_phi_trace": 0.9139642097216581,
+          "interaction_expectation": 0.49808320004579576,
+          "state_error": 0.09240501702981398,
+          "psi_norm_mean": 1.6387732388792235,
+          "chi_norm_mean": 1.6387732388792235,
+          "phi_norm_mean": 2.685642589227304
+        }
+      ],
+      "median": {
+        "mean_phi_norm": 0.9621014772333413,
+        "mean_phi_trace": 0.9256644547924657,
+        "interaction_expectation": 0.4677601063799541,
+        "state_error": 0.10558919702375288,
+        "norm_gap": 0.04345197893556357
+      }
+    },
+    {
+      "n_samples": 2048,
+      "per_seed": [
+        {
+          "seed": 0,
+          "mean_phi_norm": 0.970180902390078,
+          "mean_phi_trace": 0.9412509833624262,
+          "interaction_expectation": 0.45802278121565376,
+          "state_error": 0.03843697278616759,
+          "psi_norm_mean": 1.6383750104085584,
+          "chi_norm_mean": 1.6383750104085584,
+          "phi_norm_mean": 2.684340132052473
+        },
+        {
+          "seed": 1,
+          "mean_phi_norm": 1.048464363526504,
+          "mean_phi_trace": 1.0992775215850374,
+          "interaction_expectation": 0.509302378116243,
+          "state_error": 0.061415638916712936,
+          "psi_norm_mean": 1.6384982579240073,
+          "chi_norm_mean": 1.6384982579240073,
+          "phi_norm_mean": 2.6847425462141628
+        },
+        {
+          "seed": 2,
+          "mean_phi_norm": 0.9910267146727535,
+          "mean_phi_trace": 0.982133949195071,
+          "interaction_expectation": 0.5024974049267782,
+          "state_error": 0.03505963009188142,
+          "psi_norm_mean": 1.6384510530091387,
+          "chi_norm_mean": 1.6384510530091387,
+          "phi_norm_mean": 2.684590078029154
+        },
+        {
+          "seed": 3,
+          "mean_phi_norm": 1.0317167919592396,
+          "mean_phi_trace": 1.0644395388106649,
+          "interaction_expectation": 0.5050363568711287,
+          "state_error": 0.04261050345620169,
+          "psi_norm_mean": 1.6386372130106273,
+          "chi_norm_mean": 1.6386372130106273,
+          "phi_norm_mean": 2.6851956410331637
+        },
+        {
+          "seed": 4,
+          "mean_phi_norm": 1.0115188409180491,
+          "mean_phi_trace": 1.0231703655321938,
+          "interaction_expectation": 0.5169826417326457,
+          "state_error": 0.05109262502049281,
+          "psi_norm_mean": 1.6385383819915258,
+          "chi_norm_mean": 1.6385383819915258,
+          "phi_norm_mean": 2.684874783577864
+        },
+        {
+          "seed": 5,
+          "mean_phi_norm": 0.9887751740532316,
+          "mean_phi_trace": 0.9776763448239985,
+          "interaction_expectation": 0.45870275069046185,
+          "state_error": 0.028748067234598836,
+          "psi_norm_mean": 1.6383586946955644,
+          "chi_norm_mean": 1.6383586946955644,
+          "phi_norm_mean": 2.6842855225992945
+        },
+        {
+          "seed": 6,
+          "mean_phi_norm": 0.9521786604274435,
+          "mean_phi_trace": 0.9066442013734006,
+          "interaction_expectation": 0.4259381290294962,
+          "state_error": 0.06623454552970391,
+          "psi_norm_mean": 1.6382979035071907,
+          "chi_norm_mean": 1.6382979035071907,
+          "phi_norm_mean": 2.6840832775106733
+        },
+        {
+          "seed": 7,
+          "mean_phi_norm": 1.0090063863616032,
+          "mean_phi_trace": 1.018093887718501,
+          "interaction_expectation": 0.5393965285989891,
+          "state_error": 0.08659412671381572,
+          "psi_norm_mean": 1.6386779094653774,
+          "chi_norm_mean": 1.6386779094653774,
+          "phi_norm_mean": 2.685331599092826
+        }
+      ],
+      "median": {
+        "mean_phi_norm": 1.0000165505171783,
+        "mean_phi_trace": 1.000113918456786,
+        "interaction_expectation": 0.5037668808989535,
+        "state_error": 0.04685156423834725,
+        "norm_gap": 0.020668969263985537
+      }
+    }
+  ],
+  "classification": {
+    "label": "Supports convergence",
+    "error_improvement_factor": 8.193241517607113,
+    "largest_sample_norm_gap": 0.020668969263985537
+  }
+}

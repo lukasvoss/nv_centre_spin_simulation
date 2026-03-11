@@ -1,0 +1,63 @@
+# CLAUDE.md
+
+## Project Overview
+
+This is a quantum physics simulation project for NV-centre spin dynamics. It contains MATLAB prototypes from a bachelor thesis and a clean Python reimplementation with verification infrastructure.
+
+## Key Commands
+
+```bash
+# Run all tests
+python3 -m unittest discover -s tests -v
+
+# Run benchmarks
+python3 -m nvcentre_spin_simulation.run_benchmarks --benchmark two-spin --solver compare
+python3 -m nvcentre_spin_simulation.run_benchmarks --benchmark higher-spin --solver compare
+
+# Run verification suite
+python3 -m verification.run --suite all --mode both --json-out docs/verification-results.json
+```
+
+## Architecture
+
+- `nvcentre_spin_simulation/` -- Main Python simulation package
+  - `operators.py` -- Spin operator builders (Pauli matrices, generic spin-s)
+  - `models.py` -- Hamiltonian builders for benchmark and NV-centre models
+  - `solvers.py` -- Propagation engines: exact unitary, Breuer jump, mean-field jump
+  - `observables.py` -- Expectation value computation
+  - `experiments.py` -- Batch trajectory runners and convergence studies
+  - `run_benchmarks.py` -- CLI entry point
+- `verification/` -- Independent harness that checks Python results against MATLAB behavior
+  - Has both "faithful MATLAB" mode (reproducing bugs) and "corrected reference" mode
+- `tests/` -- Unit tests for both packages (unittest-based)
+- `matlab_code/good_versions/` -- Clean MATLAB benchmark scripts (source of truth for porting)
+- `matlab_code/experimental_versions/` -- Exploratory MATLAB scripts (treat with caution)
+- `docs/` -- Documentation, benchmark results (JSON), and convergence plots (PNG)
+
+## Physics Context
+
+- Breuer's exact quantum jump approach for open quantum systems in spin baths
+- Two coupled spins with interaction H_I = A tensor B
+- Jump rate: gamma = ||A*psi|| * ||B*chi|| / (||psi|| * ||chi||)
+- Mean-field variant uses deltaA = A - <A>, deltaB = B - <B>
+- NV-centre = nitrogen-vacancy defect in diamond; couples to surrounding 13C nuclear spins
+
+## Notation Conventions
+
+Preserve thesis notation: `psi`, `chi`, `Phi`, `H_I`, `A`, `B`, `gamma`, `meanA`, `meanB`, `deltaA`, `deltaB`.
+
+## Known Issues in MATLAB Code
+
+- Off-by-one in time loop (endpoint-inclusive `0:dt:t_max` with `numel` steps)
+- Reversed Kronecker ordering in `Simulation_Meanfield.m`
+- Inconsistent initial states across scripts being compared
+- Mean-field two-spin convergence is weak (not a reliable reference)
+
+## Development Guidelines
+
+- NumPy/SciPy stack only; no heavy frameworks
+- Use explicit RNG seeds for reproducible stochastic trajectories
+- Keep physics, solvers, observables, and plotting cleanly separated
+- Add deterministic tests before Monte Carlo tests
+- Do not trust MATLAB mean-field code as ground truth without re-derivation
+- Port in order: exact benchmark -> jump benchmark -> mean-field -> higher spin -> NV Hamiltonian -> 13C bath
