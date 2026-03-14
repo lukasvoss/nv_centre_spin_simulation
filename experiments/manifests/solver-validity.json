@@ -1,0 +1,19 @@
+{
+  "study": "solver-validity",
+  "json_out": "docs/interacting-solver-validity-scan.json",
+  "plot_out": "docs/interacting-solver-validity-plot.png",
+  "parameters": {
+    "n_bath_values": [4],
+    "bath_seeds": [0, 1, 2],
+    "sequences": ["hahn", "cpmg-4"],
+    "sample_counts": [8, 32],
+    "r_min": 2.0,
+    "r_max": 2.05,
+    "lambda_bb": 100.0,
+    "dt": 0.05,
+    "t_max": 5.0,
+    "cluster_sizes": [1, 2],
+    "solvers": ["jump", "mean_field"],
+    "workers": 1
+  }
+}

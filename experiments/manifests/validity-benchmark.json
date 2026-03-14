@@ -1,0 +1,19 @@
+{
+  "study": "solver-validity",
+  "json_out": "docs/validity-benchmark-scan.json",
+  "plot_out": "docs/validity-benchmark-plot.png",
+  "parameters": {
+    "n_bath_values": [2, 4, 6],
+    "bath_seeds": [0, 1, 2],
+    "sequences": ["ramsey", "hahn"],
+    "sample_counts": [8, 32],
+    "r_min": 2.0,
+    "r_max": 2.05,
+    "lambda_bb": 100.0,
+    "dt": 0.05,
+    "t_max": 5.0,
+    "cluster_sizes": [1, 2, 3],
+    "solvers": ["jump", "mean_field"],
+    "workers": 1
+  }
+}

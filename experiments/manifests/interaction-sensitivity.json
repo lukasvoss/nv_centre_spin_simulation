@@ -1,0 +1,15 @@
+{
+  "study": "interaction-sensitivity",
+  "json_out": "docs/interacting-sensitivity-scan.json",
+  "plot_out": "docs/interacting-sensitivity-plot.png",
+  "parameters": {
+    "n_bath_values": [4],
+    "bath_seeds": [0, 1, 2],
+    "sequences": ["ramsey", "hahn", "cpmg-4"],
+    "lambda_values": [0.0, 1.0, 10.0, 100.0, 1000.0],
+    "r_min": 2.0,
+    "r_max": 2.05,
+    "dt": 0.05,
+    "t_max": 5.0
+  }
+}

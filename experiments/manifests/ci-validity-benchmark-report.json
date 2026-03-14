@@ -1,0 +1,9 @@
+{
+  "study": "validity-benchmark-report",
+  "validity_json": "/tmp/ci-validity-benchmark-scan.json",
+  "runtime_json": "/tmp/ci-interacting-runtime.json",
+  "report_json_out": "/tmp/ci-validity-benchmark-report.json",
+  "report_md_out": "/tmp/ci-validity-benchmark-report.md",
+  "validity_plot_out": "/tmp/ci-validity-benchmark-figure.png",
+  "runtime_plot_out": "/tmp/ci-validity-runtime-figure.png"
+}

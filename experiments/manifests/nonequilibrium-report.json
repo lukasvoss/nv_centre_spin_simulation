@@ -1,0 +1,14 @@
+{
+  "study": "nonequilibrium-report",
+  "metastability_json": "docs/nonequilibrium-metastability-scan.json",
+  "benchmark_json": "docs/nonequilibrium-benchmark.json",
+  "inference_json": "docs/nonequilibrium-inference.json",
+  "robustness_json": "docs/nonequilibrium-robustness.json",
+  "phase_json": "docs/nonequilibrium-reset-phase-scan.json",
+  "report_json_out": "docs/nonequilibrium-report.json",
+  "report_md_out": "docs/nonequilibrium-report.md",
+  "metastability_plot_out": "paper/figures/nonequilibrium-metastability.png",
+  "benchmark_plot_out": "paper/figures/nonequilibrium-benchmark.png",
+  "phase_plot_out": "paper/figures/nonequilibrium-reset-phase.png",
+  "robustness_plot_out": "paper/figures/nonequilibrium-robustness.png"
+}

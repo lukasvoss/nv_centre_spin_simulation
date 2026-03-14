@@ -1,0 +1,20 @@
+{
+  "study": "interaction-crossover",
+  "json_out": "docs/interacting-crossover-scan.json",
+  "plot_out": "docs/interacting-crossover-plot.png",
+  "parameters": {
+    "n_bath": 4,
+    "bath_seeds": [0],
+    "lambda_values": [0.0, 1.0, 10.0, 100.0],
+    "sequences": ["ramsey", "hahn"],
+    "r_min": 2.0,
+    "r_max": 2.05,
+    "dt": 0.05,
+    "t_max": 5.0,
+    "cluster_sizes": [1, 2],
+    "solvers": ["jump", "mean_field"],
+    "jump_samples": 32,
+    "mean_field_samples": 32,
+    "workers": 1
+  }
+}

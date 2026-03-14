@@ -1,0 +1,7 @@
+{
+  "study": "nonequilibrium-bath-size-scaling",
+  "metastability_json": "docs/larger-bath-metastability-scan.json",
+  "coherence_json": "docs/larger-bath-disorder-coherence.json",
+  "scaling_plot_out": "paper/figures/nonequilibrium-bath-scaling.png",
+  "nv_bath_entanglement_plot_out": "paper/figures/nonequilibrium-nv-bath-entropy.png"
+}

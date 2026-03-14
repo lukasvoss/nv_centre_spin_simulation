@@ -1,0 +1,22 @@
+{
+  "study": "nonequilibrium-benchmark",
+  "json_out": "docs/nonequilibrium-benchmark.json",
+  "plot_out": "docs/nonequilibrium-benchmark-plot.png",
+  "parameters": {
+    "n_bath_values": [2],
+    "bath_seeds": [0, 1, 2],
+    "sequences": ["ramsey", "hahn"],
+    "n_cycles": 8,
+    "r_min": 2.0,
+    "r_max": 2.05,
+    "lambda_values": [10.0, 100.0],
+    "reset_probabilities": [0.25, 1.0],
+    "dt": 0.05,
+    "t_max": 5.0,
+    "sample_count": 24,
+    "cluster_sizes": [1, 2, 3],
+    "solvers": ["jump", "mean_field"],
+    "workers": 1,
+    "exact_n_bath_max": 4
+  }
+}

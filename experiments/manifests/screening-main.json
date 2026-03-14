@@ -1,0 +1,23 @@
+{
+  "study": "screening-main",
+  "json_out": "docs/interacting-screening-study.json",
+  "plot_out": "docs/interacting-screening-plot.png",
+  "parameters": {
+    "n_bath_values": [4, 6],
+    "bath_seeds": [0, 1, 2, 3, 4, 5],
+    "r_min": 2.0,
+    "r_max": 4.5,
+    "lambda_bb": 1.0,
+    "dt": 0.05,
+    "t_max_ramsey": 2.5,
+    "t_max_echo": 5.0,
+    "cluster_max_size": 2,
+    "screening_solver": "jump",
+    "ramsey_samples": 32,
+    "echo_samples": 32,
+    "bootstrap_replicates": 4,
+    "bootstrap_samples": 16,
+    "fingerprint_threshold": 0.02,
+    "workers": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "study": "paper-report",
+  "crossover_json": "/tmp/ci-interacting-crossover.json",
+  "screening_json": "/tmp/ci-interacting-screening.json",
+  "validity_json": "/tmp/ci-interacting-validity.json",
+  "report_json_out": "/tmp/ci-interacting-report.json",
+  "report_md_out": "/tmp/ci-interacting-report.md",
+  "crossover_plot_out": "/tmp/ci-interacting-crossover-report.png",
+  "screening_plot_out": "/tmp/ci-interacting-screening-report.png",
+  "validity_plot_out": "/tmp/ci-interacting-validity-report.png"
+}

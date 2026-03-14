@@ -1,0 +1,21 @@
+{
+  "study": "nonequilibrium-scaling",
+  "json_out": "/tmp/ci-nonequilibrium-scaling.json",
+  "plot_out": "/tmp/ci-nonequilibrium-scaling.png",
+  "parameters": {
+    "n_bath_values": [1, 2],
+    "bath_seeds": [0],
+    "sequences": ["ramsey"],
+    "lambda_values": [10.0],
+    "reset_probabilities": [1.0],
+    "cluster_sizes": [1, 2],
+    "n_cycles": 4,
+    "r_min": 2.15,
+    "r_max": 2.25,
+    "dt": 0.05,
+    "t_max": 1.0,
+    "sample_count": 4,
+    "solvers": ["jump"],
+    "workers": 1
+  }
+}

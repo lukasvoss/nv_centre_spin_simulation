@@ -1,0 +1,11 @@
+{
+  "study": "paper-report",
+  "crossover_json": "docs/interacting-crossover-scan.json",
+  "screening_json": "docs/interacting-screening-study.json",
+  "validity_json": "docs/interacting-solver-validity-scan.json",
+  "report_json_out": "docs/interacting-bath-report.json",
+  "report_md_out": "docs/interacting-bath-report.md",
+  "crossover_plot_out": "paper/figures/interacting-crossover.png",
+  "screening_plot_out": "paper/figures/interacting-screening.png",
+  "validity_plot_out": "paper/figures/interacting-validity.png"
+}

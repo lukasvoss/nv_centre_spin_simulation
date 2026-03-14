@@ -1,0 +1,23 @@
+{
+  "study": "nonequilibrium-metastability",
+  "json_out": "docs/larger-bath-metastability-scan.json",
+  "plot_out": "docs/larger-bath-metastability-plot.png",
+  "parameters": {
+    "n_bath_values": [4, 6, 8, 10],
+    "bath_seeds": [0, 1, 2, 3],
+    "sequences": ["ramsey", "hahn"],
+    "lambda_values": [1.0, 100.0],
+    "reset_probabilities": [0.25, 1.0],
+    "r_min": 5.0,
+    "r_max": 15.0,
+    "n_cycles": 8,
+    "dt": 0.05,
+    "t_max": 5.0,
+    "cluster_sizes": [1, 2],
+    "solvers": ["jump"],
+    "sample_count": 16,
+    "exact_n_bath_max": 6,
+    "trajectory_seed_offset": 500000,
+    "freq_unit_hz": 1e5
+  }
+}

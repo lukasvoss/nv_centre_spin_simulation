@@ -1,0 +1,19 @@
+{
+  "study": "runtime-scaling",
+  "json_out": "docs/interacting-runtime-scaling.json",
+  "plot_out": "docs/interacting-runtime-scaling.png",
+  "parameters": {
+    "n_bath_values": [2, 4, 6, 8, 10],
+    "bath_seed": 0,
+    "sequences": ["hahn", "cpmg-4"],
+    "sample_count": 8,
+    "r_min": 2.0,
+    "r_max": 2.05,
+    "lambda_bb": 100.0,
+    "dt": 0.05,
+    "t_max": 5.0,
+    "cluster_sizes": [1, 2],
+    "solvers": ["jump", "mean_field"],
+    "workers": 1
+  }
+}

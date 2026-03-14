@@ -1,0 +1,11 @@
+{
+  "study": "pivot-paper-report",
+  "validity_json": "/tmp/ci-interacting-validity.json",
+  "sensitivity_json": "/tmp/ci-interacting-sensitivity.json",
+  "runtime_json": "/tmp/ci-interacting-runtime.json",
+  "report_json_out": "/tmp/ci-interacting-pivot-report.json",
+  "report_md_out": "/tmp/ci-interacting-pivot-report.md",
+  "sensitivity_plot_out": "/tmp/ci-interacting-sensitivity-report.png",
+  "runtime_plot_out": "/tmp/ci-interacting-runtime-report.png",
+  "validity_plot_out": "/tmp/ci-interacting-validity-report-2.png"
+}

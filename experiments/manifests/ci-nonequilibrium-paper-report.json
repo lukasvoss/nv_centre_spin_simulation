@@ -1,0 +1,14 @@
+{
+  "study": "nonequilibrium-paper-report",
+  "dataset_json": "/tmp/ci-nonequilibrium-paper-dataset.json",
+  "scaling_json": "/tmp/ci-nonequilibrium-scaling.json",
+  "report_json_out": "/tmp/ci-nonequilibrium-paper-report.json",
+  "report_md_out": "/tmp/ci-nonequilibrium-paper-report.md",
+  "metastability_plot_out": "/tmp/ci-nonequilibrium-metastability.png",
+  "benchmark_plot_out": "/tmp/ci-nonequilibrium-benchmark.png",
+  "inference_plot_out": "/tmp/ci-nonequilibrium-inference.png",
+  "robustness_plot_out": "/tmp/ci-nonequilibrium-robustness.png",
+  "scaling_plot_out": "/tmp/ci-nonequilibrium-runtime.png",
+  "parameter_table_out": "/tmp/ci-nonequilibrium-parameters.tex",
+  "robustness_table_out": "/tmp/ci-nonequilibrium-robustness-table.tex"
+}

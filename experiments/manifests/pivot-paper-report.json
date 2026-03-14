@@ -1,0 +1,11 @@
+{
+  "study": "pivot-paper-report",
+  "validity_json": "docs/interacting-solver-validity-scan.json",
+  "sensitivity_json": "docs/interacting-sensitivity-scan.json",
+  "runtime_json": "docs/interacting-runtime-scaling.json",
+  "report_json_out": "docs/interacting-pivot-report.json",
+  "report_md_out": "docs/interacting-pivot-report.md",
+  "sensitivity_plot_out": "paper/figures/interacting-sensitivity.png",
+  "runtime_plot_out": "paper/figures/interacting-runtime.png",
+  "validity_plot_out": "paper/figures/interacting-validity.png"
+}

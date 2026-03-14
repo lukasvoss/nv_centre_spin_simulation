@@ -1,0 +1,46 @@
+{
+  "study": "nonequilibrium-robustness",
+  "json_out": "docs/nonequilibrium-robustness.json",
+  "plot_out": "docs/nonequilibrium-robustness-plot.png",
+  "parameters": {
+    "slice_specs": [
+      {
+        "label": "tight-strong",
+        "r_min": 2.0,
+        "r_max": 2.05
+      },
+      {
+        "label": "nearby-mid",
+        "r_min": 2.15,
+        "r_max": 2.25
+      },
+      {
+        "label": "broader-shell",
+        "r_min": 2.4,
+        "r_max": 2.6
+      }
+    ],
+    "n_bath_values": [2],
+    "bath_seeds": [0, 1, 2],
+    "inference_bath_seeds": [0, 1, 2, 3, 4, 5],
+    "sequences": ["ramsey", "hahn"],
+    "lambda_values": [10.0, 100.0],
+    "reset_probabilities": [0.25, 0.75, 1.0],
+    "benchmark_reset_probabilities": [0.25, 1.0],
+    "n_cycles": 8,
+    "dt": 0.05,
+    "t_max": 5.0,
+    "metastability_sample_count": 16,
+    "benchmark_sample_count": 16,
+    "inference_sample_count": 16,
+    "cluster_sizes": [1, 2, 3],
+    "metastability_cluster_sizes": [1, 2],
+    "benchmark_solvers": ["jump", "mean_field"],
+    "metastability_solvers": ["jump"],
+    "workers": 1,
+    "exact_n_bath_max": 4,
+    "early_cycle_count": 2,
+    "label_quantile": 0.6,
+    "label_source": "exact"
+  }
+}
