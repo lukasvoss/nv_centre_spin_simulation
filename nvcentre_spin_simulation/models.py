@@ -78,7 +78,7 @@ def build_default_higher_spin_benchmark(
     t_max: float = 1.0,
     hbar: float = 1.0,
 ) -> ProductStateBenchmark:
-    sx, sz = spin_matrices(spin, hbar=hbar)
+    sx, _sy, sz = spin_matrices(spin, hbar=hbar)
     dim = sx.shape[0]
     psi0 = np.zeros(dim, dtype=np.complex128)
     chi0 = np.zeros(dim, dtype=np.complex128)
