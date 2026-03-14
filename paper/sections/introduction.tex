@@ -1,0 +1,17 @@
+\section{Introduction}
+
+Nitrogen-vacancy (NV) centers in diamond are a standard platform for central-spin physics and quantum sensing because they combine optical initialization and readout with controllable coupling to electronic and nuclear environments \cite{Doherty2013,Cole2011}. For surrounding $^{13}$C nuclei, the relevant problem is not only static dephasing from a random hyperfine distribution, but also nonequilibrium bath response under repeated interrogation and reset. Recent work has shown that NV signals can read out spin-bath polarization directly \cite{Jerger2023} and that environment characterization is becoming increasingly data-driven \cite{Blind2023,HighThroughput2025}. Forward models for reset-driven bath response are therefore timely.
+
+Breuer's exact quantum-jump construction is a natural starting point because it propagates stochastic trajectories of factorized system--environment states \cite{Breuer2004}. What is less developed in the NV-$^{13}$C setting is a clustered version of that logic for interacting baths under repeated reset cycles, together with exact cycle anchors that determine which approximation claims are defensible. Nearby CCE and gCCE studies already cover much of the interacting-bath benchmarking landscape \cite{Onizhuk2021,Onizhuk2024}. The question here is different: what mesoscopic quantum physics emerges when a small interacting $^{13}$C bath is subjected to repeated NV interrogation and reset, and what does this regime tell us about the boundary between few-body quantum dynamics and statistical-physics universality?
+
+The present paper is built around five numerical ingredients:
+
+\begin{enumerate}
+\item repeated-cycle metastability scans that expose cycle-dependent bath-polarization response,
+\item pulse-sequence-resolved drift measurements showing that the nonequilibrium response has spectral structure accessible to dynamical decoupling,
+\item a bath entanglement witness tracking partial-transpose negativity through reset cycles,
+\item disorder-averaged coherence fits that locate the system relative to the thermodynamic-limit stretched-exponential prediction, and
+\item exact-anchor repeated-cycle benchmarks that quantify when cluster refinement matters.
+\end{enumerate}
+
+Three main results emerge. First, Hahn echo produces the largest reset-driven polarization drift, exceeding both Ramsey and CPMG sequences, demonstrating spectrally structured nonequilibrium response. Second, the NV mediates near-maximal pairwise entanglement in the bath (negativity up to $0.49$) that is independent of the reset probability, proving the quantum character of the bath response. Third, disorder-averaged decoherence exponents of $n \approx 0.7$--$1.0$ place the system firmly in a mesoscopic regime, far from the $n = 3$ dilute-bath thermodynamic limit. Together, these findings reframe the NV-$^{13}$C reset platform as a probe of mesoscopic quantum physics rather than a route toward bulk decoherence modeling.

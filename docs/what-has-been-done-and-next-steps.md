@@ -105,36 +105,53 @@ Generated implementation outputs:
 - The clean Python mean-field implementation reproduces that same qualitative picture in the two-spin benchmark: norm convergence is acceptable, but state-error improvement remains too weak for a clean "supports convergence" verdict.
 - In the higher-spin `s = 5/2` benchmark, both the clean jump and clean mean-field implementations support convergence under the current setup.
 
+### NV-centre + nitrogen Hamiltonian (Phase 5)
+
+Added deterministic NV-centre model in `nvcentre_spin_simulation/nv_model.py`:
+
+- `NVNitrogenModel` dataclass with full Hamiltonian, initial states, and operator references
+- `build_nv_nitrogen_model(isotope)` for 14N and 15N with optional external B_z field
+- `propagate_nv_exact(model)` for exact unitary propagation
+- Eigenvalues cross-checked against the verification harness
+- Tests in `tests/test_nv_model.py`: Hermiticity, real eigenvalues, norm preservation, eigenvalue cross-check
+
+### 13C nuclear spin bath simulation (Phase 6)
+
+Implemented the full NV + 13C bath simulation using Breuer's product-state ansatz:
+
+- `constants.py` — physical constants (mu_0, gamma_e, gamma_13C, dipolar prefactor)
+- `bath_geometry.py` — random bath positions (uniform in volume), dipolar coupling tensors (traceless, symmetric, 1/r^3 scaling)
+- `nv_bath_model.py` — NV (S=1) + N independent I=1/2 bath spins with precomputed coupling operators B_{j,alpha}
+- `bath_solvers.py` — Breuer jump solver (3N channels) and mean-field jump solver with delta operators
+- `bath_observables.py` — NV spin expectations, coherence signal, interaction energy, coupling analysis
+- `bath_experiments.py` — decoherence, convergence, and coupling-vs-distance experiment runners
+- CLI extended: `--benchmark nv-nitrogen` and `--benchmark nv-bath` with `--n-bath`, `--r-min`, `--r-max`, `--b-field` options
+
+Tests in `tests/test_bath_geometry.py` and `tests/test_nv_bath.py`:
+
+- Dipolar tensor symmetry, tracelessness, z-axis structure, 1/r^3 scaling
+- Volume uniformity of bath positions
+- Single-bath-spin exact comparison (critical 6-dim validation)
+- Zero-coupling unitary evolution test
+- Norm preservation across trajectories
+- Jump channel rate consistency
+- Mean-field vs jump consistency at zero coupling
+- Weak-coupling regime verification
+
 ## Recommended Next Steps
 
-### Immediate implementation target
+### What should come next
 
-Use the clean Python benchmark package as the stable base and move toward the actual NV-centre model in controlled layers.
-
-### Concrete next coding steps
-
-1. Add deterministic NV Hamiltonian support to `nvcentre_spin_simulation/`, reusing the verified operator and propagation infrastructure.
-2. Build a clean Python version of the archived `Diamond_Hamiltonian.m` benchmark with explicit parameters for `14N` and `15N`.
-3. Add tests for Hermiticity, eigenvalue reality, exact norm preservation, and the MATLAB off-by-one bookkeeping difference for the NV script.
-4. Add a small NV benchmark runner that saves JSON summaries for spectra and exact time propagation.
-5. Only after the deterministic NV layer is stable, start adding surrounding `13C` spins and stochastic sampling around that model.
-
-### Recommended scope for the next implementation pass
-
-The next implementation pass should produce:
-
-- reusable NV-specific model builders,
-- exact deterministic NV propagation utilities,
-- tests tied to the archived Hamiltonian structure,
-- saved numeric summaries for NV spectra and norm-preserving propagation,
-- no large `13C` bath yet.
+- Larger N studies to characterize decoherence timescales vs bath size
+- Spin echo and dynamical decoupling sequences
+- Comparison with analytical T2 predictions for dilute baths
+- Performance optimization for large N (vectorized rate computation)
+- Full reconstruction of thesis figures with realistic diamond lattice geometry
 
 ### What should wait until later
 
-- Full NV-centre plus surrounding `13C` bath reconstruction.
-- Any large-scale refactor for performance beyond what is needed for the benchmark package.
-- Trusting the MATLAB mean-field code as a source of truth without re-deriving the equations.
-- Jumping directly into multi-spin bath dynamics before the deterministic NV Hamiltonian layer is clean and tested.
+- Any large-scale refactor for performance beyond what is needed for the current simulation
+- Trusting the MATLAB mean-field code as a source of truth without re-deriving the equations
 
 ## Reproduction Commands
 

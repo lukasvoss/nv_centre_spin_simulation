@@ -1,0 +1,359 @@
+{
+  "title": "Disorder-aware NV bath screening report",
+  "summary": {
+    "n_ramsey_realizations": 12,
+    "n_validity_realizations": 16,
+    "strongest_correlation": {
+      "descriptor": "largest_coupling",
+      "metric": "coherence_drop",
+      "spearman_r": 0.9263214916857051,
+      "pvalue": 1.5096060987057456e-05,
+      "n": 12
+    },
+    "screening_rule": {
+      "target_descriptor": "concentration_ratio",
+      "target_quantile": 0.75,
+      "target_threshold": 0.5884858024827403,
+      "metric": "coherence_drop",
+      "direction": "le",
+      "threshold": 2.7700064464397662e-14,
+      "balanced_accuracy": 0.8888888888888888
+    },
+    "solver_validity": {
+      "spearman_concentration_vs_gap": -0.7407610636824499,
+      "pvalue": 0.0010287163597633004,
+      "weak_regime_threshold": 0.46458074960968887,
+      "strong_regime_threshold": 0.760244235227413,
+      "weak_regime_median_gap": 9.197570519209807e-09,
+      "strong_regime_median_gap": 3.2948042048886715e-10,
+      "exact_anchor_count": 8,
+      "jump_better_count": 0,
+      "mean_field_better_count": 8
+    }
+  },
+  "correlations": {
+    "rows": [
+      {
+        "descriptor": "largest_coupling",
+        "metric": "coherence_drop",
+        "spearman_r": 0.9263214916857051,
+        "pvalue": 1.5096060987057456e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "largest_coupling",
+        "metric": "floor_drop",
+        "spearman_r": 0.9263214916857051,
+        "pvalue": 1.5096060987057456e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "largest_coupling",
+        "metric": "final_coherence",
+        "spearman_r": -0.9263214916857051,
+        "pvalue": 1.5096060987057456e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "largest_coupling",
+        "metric": "coherence_floor",
+        "spearman_r": -0.9263214916857051,
+        "pvalue": 1.5096060987057456e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "largest_coupling",
+        "metric": "early_decay_rate",
+        "spearman_r": 0.9244302501397079,
+        "pvalue": 1.708010835308109e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "min_distance",
+        "metric": "coherence_drop",
+        "spearman_r": -0.9136157704280913,
+        "pvalue": 3.272255132099061e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "min_distance",
+        "metric": "floor_drop",
+        "spearman_r": -0.9136157704280913,
+        "pvalue": 3.272255132099061e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "min_distance",
+        "metric": "final_coherence",
+        "spearman_r": 0.9136157704280913,
+        "pvalue": 3.272255132099061e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "min_distance",
+        "metric": "coherence_floor",
+        "spearman_r": 0.9136157704280913,
+        "pvalue": 3.272255132099061e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "min_distance",
+        "metric": "early_decay_rate",
+        "spearman_r": -0.911683544430024,
+        "pvalue": 3.642809714609983e-05,
+        "n": 12
+      },
+      {
+        "descriptor": "top3_weight",
+        "metric": "revival_amplitude",
+        "spearman_r": 0.7934930012766835,
+        "pvalue": 0.0020667704729122895,
+        "n": 12
+      },
+      {
+        "descriptor": "concentration_ratio",
+        "metric": "early_decay_rate",
+        "spearman_r": -0.7915949092223313,
+        "pvalue": 0.002156103961918727,
+        "n": 12
+      },
+      {
+        "descriptor": "top3_weight",
+        "metric": "backflow_score",
+        "spearman_r": 0.7866014019062614,
+        "pvalue": 0.002405247487658432,
+        "n": 12
+      },
+      {
+        "descriptor": "concentration_ratio",
+        "metric": "coherence_drop",
+        "spearman_r": -0.7832167832167832,
+        "pvalue": 0.00258621483336259,
+        "n": 12
+      },
+      {
+        "descriptor": "concentration_ratio",
+        "metric": "floor_drop",
+        "spearman_r": -0.7832167832167832,
+        "pvalue": 0.00258621483336259,
+        "n": 12
+      },
+      {
+        "descriptor": "concentration_ratio",
+        "metric": "final_coherence",
+        "spearman_r": 0.7832167832167832,
+        "pvalue": 0.00258621483336259,
+        "n": 12
+      },
+      {
+        "descriptor": "concentration_ratio",
+        "metric": "coherence_floor",
+        "spearman_r": 0.7832167832167832,
+        "pvalue": 0.00258621483336259,
+        "n": 12
+      },
+      {
+        "descriptor": "concentration_ratio",
+        "metric": "revival_amplitude",
+        "spearman_r": 0.6743558189451947,
+        "pvalue": 0.01616312363204511,
+        "n": 12
+      },
+      {
+        "descriptor": "concentration_ratio",
+        "metric": "backflow_score",
+        "spearman_r": 0.6713286713286714,
+        "pvalue": 0.01683145618689339,
+        "n": 12
+      },
+      {
+        "descriptor": "top3_weight",
+        "metric": "early_decay_rate",
+        "spearman_r": -0.6453593460095084,
+        "pvalue": 0.02342674604752351,
+        "n": 12
+      },
+      {
+        "descriptor": "top3_weight",
+        "metric": "coherence_drop",
+        "spearman_r": -0.6442301074435898,
+        "pvalue": 0.023750527343580054,
+        "n": 12
+      },
+      {
+        "descriptor": "top3_weight",
+        "metric": "floor_drop",
+        "spearman_r": -0.6442301074435898,
+        "pvalue": 0.023750527343580054,
+        "n": 12
+      },
+      {
+        "descriptor": "top3_weight",
+        "metric": "final_coherence",
+        "spearman_r": 0.6442301074435898,
+        "pvalue": 0.023750527343580054,
+        "n": 12
+      },
+      {
+        "descriptor": "top3_weight",
+        "metric": "coherence_floor",
+        "spearman_r": 0.6442301074435898,
+        "pvalue": 0.023750527343580054,
+        "n": 12
+      },
+      {
+        "descriptor": "largest_coupling",
+        "metric": "backflow_score",
+        "spearman_r": -0.5052662681922029,
+        "pvalue": 0.09381138541016806,
+        "n": 12
+      },
+      {
+        "descriptor": "min_distance",
+        "metric": "backflow_score",
+        "spearman_r": 0.4832639403422722,
+        "pvalue": 0.11147414793575187,
+        "n": 12
+      },
+      {
+        "descriptor": "nearest_neighbor_gap",
+        "metric": "early_decay_rate",
+        "spearman_r": -0.424561403508772,
+        "pvalue": 0.16892658187202492,
+        "n": 12
+      },
+      {
+        "descriptor": "nearest_neighbor_gap",
+        "metric": "coherence_drop",
+        "spearman_r": -0.4098079839779326,
+        "pvalue": 0.18582449084404484,
+        "n": 12
+      },
+      {
+        "descriptor": "nearest_neighbor_gap",
+        "metric": "floor_drop",
+        "spearman_r": -0.4098079839779326,
+        "pvalue": 0.18582449084404484,
+        "n": 12
+      },
+      {
+        "descriptor": "nearest_neighbor_gap",
+        "metric": "final_coherence",
+        "spearman_r": 0.4098079839779326,
+        "pvalue": 0.18582449084404484,
+        "n": 12
+      },
+      {
+        "descriptor": "nearest_neighbor_gap",
+        "metric": "coherence_floor",
+        "spearman_r": 0.4098079839779326,
+        "pvalue": 0.18582449084404484,
+        "n": 12
+      },
+      {
+        "descriptor": "largest_coupling",
+        "metric": "revival_amplitude",
+        "spearman_r": -0.40385269971990767,
+        "pvalue": 0.19293149986050354,
+        "n": 12
+      },
+      {
+        "descriptor": "mean_distance",
+        "metric": "coherence_drop",
+        "spearman_r": -0.37762237762237766,
+        "pvalue": 0.22620604493502663,
+        "n": 12
+      },
+      {
+        "descriptor": "mean_distance",
+        "metric": "floor_drop",
+        "spearman_r": -0.37762237762237766,
+        "pvalue": 0.22620604493502663,
+        "n": 12
+      },
+      {
+        "descriptor": "mean_distance",
+        "metric": "final_coherence",
+        "spearman_r": 0.37762237762237766,
+        "pvalue": 0.22620604493502663,
+        "n": 12
+      },
+      {
+        "descriptor": "mean_distance",
+        "metric": "coherence_floor",
+        "spearman_r": 0.37762237762237766,
+        "pvalue": 0.22620604493502663,
+        "n": 12
+      },
+      {
+        "descriptor": "mean_distance",
+        "metric": "early_decay_rate",
+        "spearman_r": -0.3677763958776317,
+        "pvalue": 0.23952786899587425,
+        "n": 12
+      },
+      {
+        "descriptor": "min_distance",
+        "metric": "revival_amplitude",
+        "spearman_r": 0.3621105819069891,
+        "pvalue": 0.24739960740730757,
+        "n": 12
+      },
+      {
+        "descriptor": "nearest_neighbor_gap",
+        "metric": "backflow_score",
+        "spearman_r": 0.30472901372718064,
+        "pvalue": 0.3355078216764541,
+        "n": 12
+      },
+      {
+        "descriptor": "nearest_neighbor_gap",
+        "metric": "revival_amplitude",
+        "spearman_r": 0.29418584371963524,
+        "pvalue": 0.3533254919551788,
+        "n": 12
+      },
+      {
+        "descriptor": "mean_distance",
+        "metric": "revival_amplitude",
+        "spearman_r": -0.05800910270496299,
+        "pvalue": 0.8578817998209817,
+        "n": 12
+      },
+      {
+        "descriptor": "mean_distance",
+        "metric": "backflow_score",
+        "spearman_r": -0.02097902097902098,
+        "pvalue": 0.9484022252365223,
+        "n": 12
+      }
+    ],
+    "strongest_pair": {
+      "descriptor": "largest_coupling",
+      "metric": "coherence_drop",
+      "spearman_r": 0.9263214916857051,
+      "pvalue": 1.5096060987057456e-05,
+      "n": 12
+    }
+  },
+  "screening_rule": {
+    "target_descriptor": "concentration_ratio",
+    "target_quantile": 0.75,
+    "target_threshold": 0.5884858024827403,
+    "metric": "coherence_drop",
+    "direction": "le",
+    "threshold": 2.7700064464397662e-14,
+    "balanced_accuracy": 0.8888888888888888
+  },
+  "solver_validity": {
+    "spearman_concentration_vs_gap": -0.7407610636824499,
+    "pvalue": 0.0010287163597633004,
+    "weak_regime_threshold": 0.46458074960968887,
+    "strong_regime_threshold": 0.760244235227413,
+    "weak_regime_median_gap": 9.197570519209807e-09,
+    "strong_regime_median_gap": 3.2948042048886715e-10,
+    "exact_anchor_count": 8,
+    "jump_better_count": 0,
+    "mean_field_better_count": 8
+  }
+}

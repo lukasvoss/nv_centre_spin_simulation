@@ -1,0 +1,982 @@
+{
+  "title": "Nonequilibrium NV-13C reset platform report",
+  "summary": {
+    "metastability": {
+      "rows": [
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "ramsey",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.30389408605825763,
+          "metastability_lifetime": 7.0,
+          "final_bath_polarization": -0.04912822830222044
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "ramsey",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.30389408605825763,
+          "metastability_lifetime": 7.0,
+          "final_bath_polarization": -0.04912822830222044
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "ramsey",
+          "lambda_bb": 10.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.30389408605825763,
+          "metastability_lifetime": 7.0,
+          "final_bath_polarization": -0.04912822830222044
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "ramsey",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.03847359882027901,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": -0.0010860401821126686
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "ramsey",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.03847359882027901,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": -0.0010860401821126686
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "ramsey",
+          "lambda_bb": 100.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.03847359882027901,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": -0.0010860401821126686
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "ramsey",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.5129258146269532,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": -0.16077084662020868
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "ramsey",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.5129258146269532,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": -0.16077084662020868
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "ramsey",
+          "lambda_bb": 10.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.5129258146269532,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": -0.16077084662020868
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "ramsey",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.2748179369857506,
+          "metastability_lifetime": 7.0,
+          "final_bath_polarization": -0.13112276500173903
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "ramsey",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.2748179369857506,
+          "metastability_lifetime": 7.0,
+          "final_bath_polarization": -0.13112276500173903
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "ramsey",
+          "lambda_bb": 100.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.2748179369857506,
+          "metastability_lifetime": 7.0,
+          "final_bath_polarization": -0.13112276500173903
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "ramsey",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.10109397875550483,
+          "metastability_lifetime": 5.0,
+          "final_bath_polarization": -0.07527494663451226
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "ramsey",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.10109397875550483,
+          "metastability_lifetime": 5.0,
+          "final_bath_polarization": -0.07527494663451226
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "ramsey",
+          "lambda_bb": 10.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.10109397875550483,
+          "metastability_lifetime": 5.0,
+          "final_bath_polarization": -0.07527494663451226
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "ramsey",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.055978795846633206,
+          "metastability_lifetime": 5.0,
+          "final_bath_polarization": -0.05342564116777457
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "ramsey",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.055978795846633206,
+          "metastability_lifetime": 5.0,
+          "final_bath_polarization": -0.05342564116777457
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "ramsey",
+          "lambda_bb": 100.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.055978795846633206,
+          "metastability_lifetime": 5.0,
+          "final_bath_polarization": -0.05342564116777457
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "hahn",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.6813653669371137,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.1392021034665337
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "hahn",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.6813653669371137,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.1392021034665337
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "hahn",
+          "lambda_bb": 10.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.6813653669371137,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.1392021034665337
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "hahn",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.25,
+          "polarization_span": 1.0435119831681068,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.08203151429218403
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "hahn",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.75,
+          "polarization_span": 1.0435119831681068,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.08203151429218403
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 0,
+          "sequence": "hahn",
+          "lambda_bb": 100.0,
+          "reset_probability": 1.0,
+          "polarization_span": 1.0435119831681068,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.08203151429218403
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "hahn",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.8937968946189778,
+          "metastability_lifetime": 7.0,
+          "final_bath_polarization": 0.40873339412388066
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "hahn",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.8937968946189778,
+          "metastability_lifetime": 7.0,
+          "final_bath_polarization": 0.40873339412388066
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "hahn",
+          "lambda_bb": 10.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.8937968946189778,
+          "metastability_lifetime": 7.0,
+          "final_bath_polarization": 0.40873339412388066
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "hahn",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.661957663024433,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.03211716283583446
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "hahn",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.661957663024433,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.03211716283583446
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 1,
+          "sequence": "hahn",
+          "lambda_bb": 100.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.661957663024433,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.03211716283583446
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "hahn",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.991362066083993,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.2941278671510532
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "hahn",
+          "lambda_bb": 10.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.991362066083993,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.2941278671510532
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "hahn",
+          "lambda_bb": 10.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.991362066083993,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.2941278671510532
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "hahn",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.25,
+          "polarization_span": 0.6659299533391234,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.018435161857225907
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "hahn",
+          "lambda_bb": 100.0,
+          "reset_probability": 0.75,
+          "polarization_span": 0.6659299533391234,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.018435161857225907
+        },
+        {
+          "n_bath": 2,
+          "bath_seed": 2,
+          "sequence": "hahn",
+          "lambda_bb": 100.0,
+          "reset_probability": 1.0,
+          "polarization_span": 0.6659299533391234,
+          "metastability_lifetime": 8.0,
+          "final_bath_polarization": 0.018435161857225907
+        }
+      ],
+      "strongest_case": {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.25,
+        "polarization_span": 1.0435119831681068,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.08203151429218403
+      },
+      "reset_vs_final_polarization_spearman": 0.0,
+      "reset_vs_final_polarization_pvalue": 1.0,
+      "n_records": 36
+    },
+    "benchmark": {
+      "exact_case_count": 24,
+      "solver_cluster_median_coherence_rmse": {
+        "jump": {
+          "1": 0.16439460808505002,
+          "2": 0.16439460808505002,
+          "3": 0.16439460808505002
+        },
+        "mean_field": {
+          "1": 0.16439460808505002,
+          "2": 0.16439460808505002,
+          "3": 0.16439460808505002
+        }
+      },
+      "solver_cluster_median_polarization_rmse": {
+        "jump": {
+          "1": 0.36149945613957024,
+          "2": 0.1919554845597629,
+          "3": 0.19195548455976288
+        },
+        "mean_field": {
+          "1": 0.42614304575000767,
+          "2": 0.19195548455976288,
+          "3": 0.1919554845597629
+        }
+      },
+      "refinement_counts": {},
+      "cluster2_beats_cluster1_count": 0,
+      "strongest_case": {
+        "sequence": "ramsey",
+        "bath_seed": 0,
+        "lambda_bb": 100.0,
+        "reset_probability": 0.25,
+        "cluster_max_size": 1,
+        "solver": "jump",
+        "coherence_rmse_to_exact": 0.2722838794125721
+      }
+    },
+    "inference": {
+      "best_rule": {
+        "feature": "polarization_span",
+        "threshold": 3.965082230804128e-17,
+        "direction": "ge",
+        "train_balanced_accuracy": 0.6333333333333333,
+        "test_balanced_accuracy": 0.2962962962962963
+      },
+      "label_threshold": 0.7505178399431439,
+      "label_quantile": 0.6,
+      "label_score_name": "late_response_score",
+      "label_source": "exact",
+      "early_cycle_count": 2,
+      "feature_names": [
+        "final_coherence",
+        "final_bath_polarization",
+        "polarization_span",
+        "signal_drift",
+        "bath_state_change",
+        "nonstationarity_score",
+        "backflow_score",
+        "mean_keep_probability"
+      ],
+      "positive_label_count": 30,
+      "negative_label_count": 42
+    },
+    "gates": {
+      "flagship_gate_passed": true,
+      "benchmark_gate_passed": false,
+      "inference_gate_passed": false,
+      "robustness_gate_passed": false,
+      "recommended_claim": "nonequilibrium platform needs stronger exact-anchor support before paper-level claims"
+    }
+  },
+  "metastability": {
+    "rows": [
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "ramsey",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.30389408605825763,
+        "metastability_lifetime": 7.0,
+        "final_bath_polarization": -0.04912822830222044
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "ramsey",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.30389408605825763,
+        "metastability_lifetime": 7.0,
+        "final_bath_polarization": -0.04912822830222044
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "ramsey",
+        "lambda_bb": 10.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.30389408605825763,
+        "metastability_lifetime": 7.0,
+        "final_bath_polarization": -0.04912822830222044
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "ramsey",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.03847359882027901,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": -0.0010860401821126686
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "ramsey",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.03847359882027901,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": -0.0010860401821126686
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "ramsey",
+        "lambda_bb": 100.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.03847359882027901,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": -0.0010860401821126686
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "ramsey",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.5129258146269532,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": -0.16077084662020868
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "ramsey",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.5129258146269532,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": -0.16077084662020868
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "ramsey",
+        "lambda_bb": 10.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.5129258146269532,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": -0.16077084662020868
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "ramsey",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.2748179369857506,
+        "metastability_lifetime": 7.0,
+        "final_bath_polarization": -0.13112276500173903
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "ramsey",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.2748179369857506,
+        "metastability_lifetime": 7.0,
+        "final_bath_polarization": -0.13112276500173903
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "ramsey",
+        "lambda_bb": 100.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.2748179369857506,
+        "metastability_lifetime": 7.0,
+        "final_bath_polarization": -0.13112276500173903
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "ramsey",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.10109397875550483,
+        "metastability_lifetime": 5.0,
+        "final_bath_polarization": -0.07527494663451226
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "ramsey",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.10109397875550483,
+        "metastability_lifetime": 5.0,
+        "final_bath_polarization": -0.07527494663451226
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "ramsey",
+        "lambda_bb": 10.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.10109397875550483,
+        "metastability_lifetime": 5.0,
+        "final_bath_polarization": -0.07527494663451226
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "ramsey",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.055978795846633206,
+        "metastability_lifetime": 5.0,
+        "final_bath_polarization": -0.05342564116777457
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "ramsey",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.055978795846633206,
+        "metastability_lifetime": 5.0,
+        "final_bath_polarization": -0.05342564116777457
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "ramsey",
+        "lambda_bb": 100.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.055978795846633206,
+        "metastability_lifetime": 5.0,
+        "final_bath_polarization": -0.05342564116777457
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "hahn",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.6813653669371137,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.1392021034665337
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "hahn",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.6813653669371137,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.1392021034665337
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "hahn",
+        "lambda_bb": 10.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.6813653669371137,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.1392021034665337
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.25,
+        "polarization_span": 1.0435119831681068,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.08203151429218403
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.75,
+        "polarization_span": 1.0435119831681068,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.08203151429218403
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 0,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 1.0,
+        "polarization_span": 1.0435119831681068,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.08203151429218403
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "hahn",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.8937968946189778,
+        "metastability_lifetime": 7.0,
+        "final_bath_polarization": 0.40873339412388066
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "hahn",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.8937968946189778,
+        "metastability_lifetime": 7.0,
+        "final_bath_polarization": 0.40873339412388066
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "hahn",
+        "lambda_bb": 10.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.8937968946189778,
+        "metastability_lifetime": 7.0,
+        "final_bath_polarization": 0.40873339412388066
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.661957663024433,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.03211716283583446
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.661957663024433,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.03211716283583446
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 1,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.661957663024433,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.03211716283583446
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "hahn",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.991362066083993,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.2941278671510532
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "hahn",
+        "lambda_bb": 10.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.991362066083993,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.2941278671510532
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "hahn",
+        "lambda_bb": 10.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.991362066083993,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.2941278671510532
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.25,
+        "polarization_span": 0.6659299533391234,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.018435161857225907
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 0.75,
+        "polarization_span": 0.6659299533391234,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.018435161857225907
+      },
+      {
+        "n_bath": 2,
+        "bath_seed": 2,
+        "sequence": "hahn",
+        "lambda_bb": 100.0,
+        "reset_probability": 1.0,
+        "polarization_span": 0.6659299533391234,
+        "metastability_lifetime": 8.0,
+        "final_bath_polarization": 0.018435161857225907
+      }
+    ],
+    "strongest_case": {
+      "n_bath": 2,
+      "bath_seed": 0,
+      "sequence": "hahn",
+      "lambda_bb": 100.0,
+      "reset_probability": 0.25,
+      "polarization_span": 1.0435119831681068,
+      "metastability_lifetime": 8.0,
+      "final_bath_polarization": 0.08203151429218403
+    },
+    "reset_vs_final_polarization_spearman": 0.0,
+    "reset_vs_final_polarization_pvalue": 1.0,
+    "n_records": 36
+  },
+  "benchmark": {
+    "exact_case_count": 24,
+    "solver_cluster_median_coherence_rmse": {
+      "jump": {
+        "1": 0.16439460808505002,
+        "2": 0.16439460808505002,
+        "3": 0.16439460808505002
+      },
+      "mean_field": {
+        "1": 0.16439460808505002,
+        "2": 0.16439460808505002,
+        "3": 0.16439460808505002
+      }
+    },
+    "solver_cluster_median_polarization_rmse": {
+      "jump": {
+        "1": 0.36149945613957024,
+        "2": 0.1919554845597629,
+        "3": 0.19195548455976288
+      },
+      "mean_field": {
+        "1": 0.42614304575000767,
+        "2": 0.19195548455976288,
+        "3": 0.1919554845597629
+      }
+    },
+    "refinement_counts": {},
+    "cluster2_beats_cluster1_count": 0,
+    "strongest_case": {
+      "sequence": "ramsey",
+      "bath_seed": 0,
+      "lambda_bb": 100.0,
+      "reset_probability": 0.25,
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "coherence_rmse_to_exact": 0.2722838794125721
+    }
+  },
+  "inference": {
+    "best_rule": {
+      "feature": "polarization_span",
+      "threshold": 3.965082230804128e-17,
+      "direction": "ge",
+      "train_balanced_accuracy": 0.6333333333333333,
+      "test_balanced_accuracy": 0.2962962962962963
+    },
+    "label_threshold": 0.7505178399431439,
+    "label_quantile": 0.6,
+    "label_score_name": "late_response_score",
+    "label_source": "exact",
+    "early_cycle_count": 2,
+    "feature_names": [
+      "final_coherence",
+      "final_bath_polarization",
+      "polarization_span",
+      "signal_drift",
+      "bath_state_change",
+      "nonstationarity_score",
+      "backflow_score",
+      "mean_keep_probability"
+    ],
+    "positive_label_count": 30,
+    "negative_label_count": 42
+  },
+  "robustness": {
+    "rows": [
+      {
+        "label": "tight-strong",
+        "r_min": 2.0,
+        "r_max": 2.05,
+        "flagship_gate_passed": true,
+        "benchmark_gate_passed": false,
+        "inference_gate_passed": false,
+        "all_gates_passed": false,
+        "strongest_polarization_span": 1.0435119831681068,
+        "exact_case_count": 24,
+        "jump_cluster2_over_1_count": 0,
+        "mean_field_cluster2_over_1_count": 0,
+        "inference_test_balanced_accuracy": 0.5185185185185185,
+        "inference_best_feature": "polarization_span"
+      },
+      {
+        "label": "nearby-mid",
+        "r_min": 2.15,
+        "r_max": 2.25,
+        "flagship_gate_passed": true,
+        "benchmark_gate_passed": false,
+        "inference_gate_passed": false,
+        "all_gates_passed": false,
+        "strongest_polarization_span": 0.9675003366563524,
+        "exact_case_count": 24,
+        "jump_cluster2_over_1_count": 0,
+        "mean_field_cluster2_over_1_count": 0,
+        "inference_test_balanced_accuracy": 0.41666666666666663,
+        "inference_best_feature": "final_bath_polarization"
+      },
+      {
+        "label": "broader-shell",
+        "r_min": 2.4,
+        "r_max": 2.6,
+        "flagship_gate_passed": true,
+        "benchmark_gate_passed": false,
+        "inference_gate_passed": false,
+        "all_gates_passed": false,
+        "strongest_polarization_span": 0.7590624022325467,
+        "exact_case_count": 24,
+        "jump_cluster2_over_1_count": 0,
+        "mean_field_cluster2_over_1_count": 0,
+        "inference_test_balanced_accuracy": 0.4571428571428572,
+        "inference_best_feature": "mean_keep_probability"
+      }
+    ],
+    "n_slices": 3,
+    "flagship_pass_count": 3,
+    "benchmark_pass_count": 0,
+    "inference_pass_count": 0,
+    "all_gates_pass_count": 0,
+    "robustness_pass_fraction": 0.0,
+    "robustness_gate_passed": false,
+    "median_inference_test_balanced_accuracy": 0.4571428571428572,
+    "min_inference_test_balanced_accuracy": 0.41666666666666663,
+    "strongest_slice": {
+      "label": "tight-strong",
+      "r_min": 2.0,
+      "r_max": 2.05,
+      "flagship_gate_passed": true,
+      "benchmark_gate_passed": false,
+      "inference_gate_passed": false,
+      "all_gates_passed": false,
+      "strongest_polarization_span": 1.0435119831681068,
+      "exact_case_count": 24,
+      "jump_cluster2_over_1_count": 0,
+      "mean_field_cluster2_over_1_count": 0,
+      "inference_test_balanced_accuracy": 0.5185185185185185,
+      "inference_best_feature": "polarization_span"
+    },
+    "weakest_slice": {
+      "label": "nearby-mid",
+      "r_min": 2.15,
+      "r_max": 2.25,
+      "flagship_gate_passed": true,
+      "benchmark_gate_passed": false,
+      "inference_gate_passed": false,
+      "all_gates_passed": false,
+      "strongest_polarization_span": 0.9675003366563524,
+      "exact_case_count": 24,
+      "jump_cluster2_over_1_count": 0,
+      "mean_field_cluster2_over_1_count": 0,
+      "inference_test_balanced_accuracy": 0.41666666666666663,
+      "inference_best_feature": "final_bath_polarization"
+    }
+  }
+}

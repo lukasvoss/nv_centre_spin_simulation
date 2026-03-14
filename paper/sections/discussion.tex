@@ -1,0 +1,54 @@
+\section{Discussion}
+
+The central finding is that repeated NV interrogation of a small interacting $^{13}$C bath produces a suite of mesoscopic quantum phenomena that cannot be understood from any single observable alone.
+
+\subsection{The Mesoscopic Quantum Regime}
+
+The three new results---spectrally structured drift, measurement-induced entanglement, and finite-size decoherence exponents---collectively define a mesoscopic quantum regime that is qualitatively distinct from both the single-spin limit and the thermodynamic limit. The stretched-exponential exponent $n \approx 0.7$--$1.0$ shows that the system does not yet access the $n = 3$ universality class expected for large dilute baths. The near-maximal pairwise entanglement ($\mathcal{N} \approx 0.3$--$0.5$) shows that the dynamics are genuinely quantum-correlated, not classical polarization transport. And the spectral structure of the drift shows that the nonequilibrium response carries information beyond a single scalar observable.
+
+This reframes what the NV-$^{13}$C reset platform is most naturally suited for. Rather than approaching bulk decoherence physics from below (by scaling to larger baths), the few-spin regime studied here is interesting in its own right as a mesoscopic quantum system where exact treatment is both necessary and feasible.
+
+\subsection{Entanglement as a Byproduct of Sensing}
+
+The insensitivity of the bath entanglement to reset probability is perhaps the most surprising result. It shows that the NV acts as an entanglement mediator: during the sensing interval, the central spin correlates different bath spins through their shared hyperfine coupling, and these correlations persist through the reset operation (which acts only on the NV). This is reminiscent of measurement-induced entanglement generation studied in circuit-QED and trapped-ion settings, but realized here in a solid-state nuclear spin bath.
+
+The approximate sequence-independence of the entanglement (median peak $0.23$--$0.28$ across Ramsey, Hahn, and CPMG) further supports this interpretation. The entanglement reflects the overall NV-bath coupling geometry rather than the spectral filter of the decoupling sequence, suggesting it is generated during the free-evolution segments that are common to all sequences.
+
+\subsection{Spectral Structure and Dynamical Decoupling}
+
+The finding that Hahn echo produces the largest polarization drift, exceeding Ramsey by a factor of two, is counterintuitive at first glance. One might expect free induction (Ramsey) to be most sensitive to any perturbation. However, the Ramsey signal includes a large static-bath contribution that dominates the coherence decay. By refocusing the static component, the Hahn echo isolates the dynamical nonequilibrium contribution---the reset-driven polarization buildup---which is then more visible against a cleaner baseline. This interpretation is supported by the intermediate CPMG results: CPMG-$N$ sequences, which further narrow the spectral passband, capture a portion of the dynamic drift but not all of it.
+
+This has practical implications for experimental detection. If one wishes to observe reset-driven bath dynamics in the NV-$^{13}$C system, echo-based sequences are preferable to free induction, not despite but \emph{because of} their filtering properties.
+
+\subsection{Solver Limitations in the Mesoscopic Regime}
+
+The disorder-averaged coherence study reveals a striking limitation of the clustered Breuer solver: it reproduces the correct functional form ($n \approx 0.85$, $R^2 > 0.99$) but underestimates $T_2$ by an order of magnitude. This systematic bias means that the approximate solver captures the qualitative decoherence physics but cannot be trusted for quantitative timescale predictions. The benchmark study corroborates this: all cluster sizes produce comparable RMSE ($\sim$$0.164$), indicating that the few-spin regime does not strongly differentiate between approximation levels.
+
+Combined with the entanglement result---which is accessible only in the exact sector or with cluster size $\geq 2$---this underlines that the physics highlighted in this paper fundamentally requires exact or near-exact treatment. The clustered solver remains a useful interpolation tool between the exact cutoff and larger baths, but the mesoscopic quantum signatures are most cleanly established through exact propagation.
+
+\subsection{Connection to Experiment}
+
+To connect our simulations to measurable quantities, we convert the fitted coherence times to physical units using the simulation frequency scale $\nu_0 = 10^5$~Hz, which sets one simulation time unit to $10$~$\mu$s. The exact-solver $T_2$ values of $14$--$26$ simulation units then correspond to $140$--$260$~$\mu$s (Fig.~\ref{fig:physical-units}), which falls squarely within the range measured for natural-abundance diamond ($T_2 \approx 10$--$600$~$\mu$s depending on $^{13}$C concentration and decoupling protocol)~\cite{BarGill2013}. Isotopically purified samples reach $T_2 \sim 1$--$10$~ms~\cite{Abobeih2018}, as expected for the reduced bath coupling in those systems.
+
+The NV-$^{13}$C coupling strengths in our model span $\sim$$1$--$200$~kHz for bath radii $r = 3$--$15$~\AA{} (Table~\ref{tab:coupling-strengths}), consistent with single-spin couplings resolved by Taminiau et al.~\cite{Taminiau2012}. The strongest couplings ($r < 5$~\AA, $\gtrsim$$30$~kHz) drive the dominant nonequilibrium response, while weaker couplings contribute perturbatively.
+
+The clustered solver systematically underestimates $T_2$ by an order of magnitude ($0.8$--$3.3$ simulation units, i.e.\ $8$--$33$~$\mu$s), placing it below the experimentally relevant range. This underscores that quantitative timescale predictions require exact propagation in the mesoscopic regime.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/nonequilibrium-physical-units.png}
+\caption{Fitted coherence time $T_2$ in microseconds vs.\ bath size. Shaded bands indicate experimental ranges for natural-abundance (orange) and isotopically purified (green) diamond samples.}
+\label{fig:physical-units}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\input{generated/coupling-strengths.tex}
+\caption{NV-$^{13}$C dipolar coupling strength as a function of distance, computed from the point-dipole formula.}
+\label{tab:coupling-strengths}
+\end{table}
+
+\subsection{Scope and Limitations}
+
+The positive regime is a dilute, short-time, few-spin regime ($N_{\mathrm{bath}} = 2$--$4$) rather than a full experimental diamond model. The non-monotonic trend of the decoherence exponent with bath size ($n$ decreasing from $N = 3$ to $N = 4$) suggests that the approach to the thermodynamic limit is non-trivial and may require baths of order $10$--$100$ spins to resolve. Pulse control is idealized, and the reset map is a simplified system-only description. The negligible dependence of the exponent on $\lambda_{\mathrm{bb}}$ may change at larger bath sizes where intra-bath correlations have more room to develop. These are natural directions for future work.
+
+The inference negative result (held-out accuracy $0.54$--$0.56$) is also informative. In light of the spectral structure revealed by the pulse-drift study, the failure of a single-feature screening rule is expected: the nonequilibrium response is multidimensional, and a scalar early-cycle observable cannot capture the relevant physics. Future screening approaches should incorporate sequence-resolved or entanglement-based features.

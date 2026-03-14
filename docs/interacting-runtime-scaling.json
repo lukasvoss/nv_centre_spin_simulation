@@ -1,0 +1,468 @@
+{
+  "study": "runtime-scaling-scan",
+  "n_bath_values": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "bath_seed": 0,
+  "sequences": [
+    "hahn",
+    "cpmg-4"
+  ],
+  "sample_count": 8,
+  "r_min": 2.0,
+  "r_max": 2.05,
+  "lambda_bb": 100.0,
+  "dt": 0.05,
+  "t_max": 5.0,
+  "records": [
+    {
+      "n_bath": 2,
+      "sequence": "hahn",
+      "method": "exact",
+      "cluster_max_size": null,
+      "solver": null,
+      "n_samples": null,
+      "runtime_seconds": 0.0014509589818771929
+    },
+    {
+      "n_bath": 2,
+      "sequence": "hahn",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.05661962498561479,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 2,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.1381787910067942,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 2,
+      "sequence": "hahn",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.03221916701295413,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 2,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.061877540982095525,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 2,
+      "sequence": "cpmg-4",
+      "method": "exact",
+      "cluster_max_size": null,
+      "solver": null,
+      "n_samples": null,
+      "runtime_seconds": 0.0012485000188462436
+    },
+    {
+      "n_bath": 2,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.05539599998155609,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 2,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.14149254199583083,
+      "final_coherence": 3.466673899897031e-33
+    },
+    {
+      "n_bath": 2,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.031836707988986745,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 2,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.06084275001194328,
+      "final_coherence": 8.76052791284453e-64
+    },
+    {
+      "n_bath": 4,
+      "sequence": "hahn",
+      "method": "exact",
+      "cluster_max_size": null,
+      "solver": null,
+      "n_samples": null,
+      "runtime_seconds": 0.0032914170005824417
+    },
+    {
+      "n_bath": 4,
+      "sequence": "hahn",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.13460916699841619,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 4,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.40865491700242274,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 4,
+      "sequence": "hahn",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.08804370800498873,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 4,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.25175612498424016,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 4,
+      "sequence": "cpmg-4",
+      "method": "exact",
+      "cluster_max_size": null,
+      "solver": null,
+      "n_samples": null,
+      "runtime_seconds": 0.0031020829919725657
+    },
+    {
+      "n_bath": 4,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.1327841250167694,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 4,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.40462037501856685,
+      "final_coherence": 1.0712113349271248e-81
+    },
+    {
+      "n_bath": 4,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.09038741700351238,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 4,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.2481469170015771,
+      "final_coherence": 6.741410518615256e-67
+    },
+    {
+      "n_bath": 6,
+      "sequence": "hahn",
+      "method": "exact",
+      "cluster_max_size": null,
+      "solver": null,
+      "n_samples": null,
+      "runtime_seconds": 0.0325863330217544
+    },
+    {
+      "n_bath": 6,
+      "sequence": "hahn",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.2577291250054259,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 6,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.8145582500146702,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 6,
+      "sequence": "hahn",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.18692070798715577,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 6,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.5992455839877948,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 6,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.25347100000362843,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 6,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.820983958983561,
+      "final_coherence": 3.503279234937772e-64
+    },
+    {
+      "n_bath": 6,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.18717025002115406,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 6,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 0.5884347079845611,
+      "final_coherence": 2.3677688297485995e-79
+    },
+    {
+      "n_bath": 8,
+      "sequence": "hahn",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.41434750001644716,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 8,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 1.3739277909917291,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 8,
+      "sequence": "hahn",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.32992983399890363,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 8,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 1.0785085410170723,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 8,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.4182499999878928,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 8,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 1.384109750011703,
+      "final_coherence": 2.33453794580228e-81
+    },
+    {
+      "n_bath": 8,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.3289979170076549,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 8,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 1.0982728750095703,
+      "final_coherence": 1.1799737017324527e-122
+    },
+    {
+      "n_bath": 10,
+      "sequence": "hahn",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.6267415420152247,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 10,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 2.0990214579796884,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 10,
+      "sequence": "hahn",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.5143052499915939,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 10,
+      "sequence": "hahn",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 1.7247530840104446,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 10,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.6342309169995133,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 10,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-1",
+      "cluster_max_size": 1,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 2.0834970839787275,
+      "final_coherence": 1.207920671555862e-84
+    },
+    {
+      "n_bath": 10,
+      "sequence": "cpmg-4",
+      "method": "jump-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "jump",
+      "n_samples": 8,
+      "runtime_seconds": 0.5135857920104172,
+      "final_coherence": 0.0
+    },
+    {
+      "n_bath": 10,
+      "sequence": "cpmg-4",
+      "method": "mean_field-cluster-2",
+      "cluster_max_size": 2,
+      "solver": "mean_field",
+      "n_samples": 8,
+      "runtime_seconds": 1.7267274999758229,
+      "final_coherence": 1.4427126205053964e-113
+    }
+  ]
+}

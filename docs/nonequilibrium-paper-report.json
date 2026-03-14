@@ -1,0 +1,456 @@
+{
+  "title": "Paper-first nonequilibrium NV-13C dataset report",
+  "dataset": {
+    "core_robustness": {
+      "rows": [
+        {
+          "label": "tight-strong",
+          "r_min": 2.0,
+          "r_max": 2.05,
+          "flagship_gate_passed": true,
+          "benchmark_gate_passed": true,
+          "inference_gate_passed": false,
+          "all_gates_passed": false,
+          "strongest_polarization_span": 0.23992761781747118,
+          "exact_case_count": 128,
+          "jump_cluster2_over_1_count": 52,
+          "mean_field_cluster2_over_1_count": 82,
+          "inference_test_balanced_accuracy": 0.5545454545454546,
+          "inference_best_feature": "final_bath_polarization"
+        },
+        {
+          "label": "nearby-mid",
+          "r_min": 2.15,
+          "r_max": 2.25,
+          "flagship_gate_passed": true,
+          "benchmark_gate_passed": true,
+          "inference_gate_passed": false,
+          "all_gates_passed": false,
+          "strongest_polarization_span": 0.18754337714147393,
+          "exact_case_count": 128,
+          "jump_cluster2_over_1_count": 32,
+          "mean_field_cluster2_over_1_count": 91,
+          "inference_test_balanced_accuracy": 0.5545454545454546,
+          "inference_best_feature": "final_bath_polarization"
+        },
+        {
+          "label": "broader-shell",
+          "r_min": 2.4,
+          "r_max": 2.6,
+          "flagship_gate_passed": true,
+          "benchmark_gate_passed": true,
+          "inference_gate_passed": false,
+          "all_gates_passed": false,
+          "strongest_polarization_span": 0.08677833927735867,
+          "exact_case_count": 128,
+          "jump_cluster2_over_1_count": 30,
+          "mean_field_cluster2_over_1_count": 82,
+          "inference_test_balanced_accuracy": 0.5432900432900433,
+          "inference_best_feature": "final_bath_polarization"
+        },
+        {
+          "label": "outer-shell",
+          "r_min": 3.0,
+          "r_max": 3.4,
+          "flagship_gate_passed": true,
+          "benchmark_gate_passed": true,
+          "inference_gate_passed": false,
+          "all_gates_passed": false,
+          "strongest_polarization_span": 0.036066940796866453,
+          "exact_case_count": 128,
+          "jump_cluster2_over_1_count": 18,
+          "mean_field_cluster2_over_1_count": 75,
+          "inference_test_balanced_accuracy": 0.5432900432900433,
+          "inference_best_feature": "final_bath_polarization"
+        }
+      ],
+      "n_slices": 4,
+      "flagship_pass_count": 4,
+      "benchmark_pass_count": 4,
+      "inference_pass_count": 0,
+      "all_gates_pass_count": 0,
+      "robustness_pass_fraction": 0.0,
+      "robustness_gate_passed": false,
+      "median_inference_test_balanced_accuracy": 0.5489177489177489,
+      "min_inference_test_balanced_accuracy": 0.5432900432900433,
+      "strongest_slice": {
+        "label": "tight-strong",
+        "r_min": 2.0,
+        "r_max": 2.05,
+        "flagship_gate_passed": true,
+        "benchmark_gate_passed": true,
+        "inference_gate_passed": false,
+        "all_gates_passed": false,
+        "strongest_polarization_span": 0.23992761781747118,
+        "exact_case_count": 128,
+        "jump_cluster2_over_1_count": 52,
+        "mean_field_cluster2_over_1_count": 82,
+        "inference_test_balanced_accuracy": 0.5545454545454546,
+        "inference_best_feature": "final_bath_polarization"
+      },
+      "weakest_slice": {
+        "label": "outer-shell",
+        "r_min": 3.0,
+        "r_max": 3.4,
+        "flagship_gate_passed": true,
+        "benchmark_gate_passed": true,
+        "inference_gate_passed": false,
+        "all_gates_passed": false,
+        "strongest_polarization_span": 0.036066940796866453,
+        "exact_case_count": 128,
+        "jump_cluster2_over_1_count": 18,
+        "mean_field_cluster2_over_1_count": 75,
+        "inference_test_balanced_accuracy": 0.5432900432900433,
+        "inference_best_feature": "final_bath_polarization"
+      }
+    },
+    "extension_rows": [
+      {
+        "label": "nearby-mid-large",
+        "r_min": 2.15,
+        "r_max": 2.25,
+        "exact_anchor_enabled": false,
+        "strongest_polarization_span": 0.05767836298522985,
+        "exact_case_count": 0,
+        "jump_cluster2_over_1_count": 0,
+        "mean_field_cluster2_over_1_count": 0,
+        "inference_test_balanced_accuracy": null
+      },
+      {
+        "label": "broader-shell-large",
+        "r_min": 2.4,
+        "r_max": 2.6,
+        "exact_anchor_enabled": false,
+        "strongest_polarization_span": 0.05955805996165864,
+        "exact_case_count": 0,
+        "jump_cluster2_over_1_count": 0,
+        "mean_field_cluster2_over_1_count": 0,
+        "inference_test_balanced_accuracy": null
+      }
+    ],
+    "parameter_rows": [
+      {
+        "parameter": "Core shell slices",
+        "value": "tight-strong [2.00, 2.05], nearby-mid [2.15, 2.25], broader-shell [2.40, 2.60], outer-shell [3.00, 3.40]"
+      },
+      {
+        "parameter": "Extension shell slices",
+        "value": "nearby-mid-large [2.15, 2.25], broader-shell-large [2.40, 2.60]"
+      },
+      {
+        "parameter": "Core bath sizes",
+        "value": "2, 3"
+      },
+      {
+        "parameter": "Extension bath sizes",
+        "value": "4, 6"
+      },
+      {
+        "parameter": "Sequences",
+        "value": "ramsey, hahn"
+      },
+      {
+        "parameter": "Lambda values",
+        "value": "10, 100"
+      },
+      {
+        "parameter": "Reset probabilities",
+        "value": "0.25, 0.75, 1"
+      },
+      {
+        "parameter": "Benchmark reset probabilities",
+        "value": "0.25, 1"
+      },
+      {
+        "parameter": "Cycle settings",
+        "value": "n_cycles=8, dt=0.02, t_max=0.5"
+      },
+      {
+        "parameter": "Sample counts",
+        "value": "metastability=16, benchmark=16, inference=16"
+      }
+    ],
+    "paper_gates": {
+      "paper_gate_passed": false,
+      "pass_fraction": 0.0,
+      "min_inference_balanced_accuracy": 0.5432900432900433,
+      "all_core_benchmark_gates_passed": true,
+      "strong_span_count": 4,
+      "required_strong_span_count": 3,
+      "span_threshold": 0.01,
+      "recommended_claim": "In a localized dilute interacting 13C regime, repeated NV reset produces promising nonequilibrium bath response, but the current robustness is still conditional rather than broad."
+    }
+  },
+  "scaling": {
+    "rows": [
+      {
+        "solver": "jump",
+        "n_bath": 2,
+        "cluster_max_size": 1,
+        "median_elapsed_seconds": 0.20209933300793637,
+        "median_seconds_per_sample": 0.012631208312996023,
+        "max_elapsed_seconds": 0.20209933300793637,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 2,
+        "cluster_max_size": 2,
+        "median_elapsed_seconds": 0.09120112500386313,
+        "median_seconds_per_sample": 0.005700070312741445,
+        "max_elapsed_seconds": 0.09120112500386313,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 2,
+        "cluster_max_size": 3,
+        "median_elapsed_seconds": 0.09185208400595002,
+        "median_seconds_per_sample": 0.005740755250371876,
+        "max_elapsed_seconds": 0.09185208400595002,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 3,
+        "cluster_max_size": 1,
+        "median_elapsed_seconds": 0.35770500000217,
+        "median_seconds_per_sample": 0.022356562500135624,
+        "max_elapsed_seconds": 0.35770500000217,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 3,
+        "cluster_max_size": 2,
+        "median_elapsed_seconds": 0.2522985000105109,
+        "median_seconds_per_sample": 0.01576865625065693,
+        "max_elapsed_seconds": 0.2522985000105109,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 3,
+        "cluster_max_size": 3,
+        "median_elapsed_seconds": 0.09452212500036694,
+        "median_seconds_per_sample": 0.005907632812522934,
+        "max_elapsed_seconds": 0.09452212500036694,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 4,
+        "cluster_max_size": 1,
+        "median_elapsed_seconds": 0.6153612500056624,
+        "median_seconds_per_sample": 0.0384600781253539,
+        "max_elapsed_seconds": 0.6153612500056624,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 4,
+        "cluster_max_size": 2,
+        "median_elapsed_seconds": 0.348800666994066,
+        "median_seconds_per_sample": 0.021800041687129124,
+        "max_elapsed_seconds": 0.348800666994066,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 4,
+        "cluster_max_size": 3,
+        "median_elapsed_seconds": 0.3011550420051208,
+        "median_seconds_per_sample": 0.01882219012532005,
+        "max_elapsed_seconds": 0.3011550420051208,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 6,
+        "cluster_max_size": 1,
+        "median_elapsed_seconds": 1.110252832993865,
+        "median_seconds_per_sample": 0.06939080206211656,
+        "max_elapsed_seconds": 1.110252832993865,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 6,
+        "cluster_max_size": 2,
+        "median_elapsed_seconds": 0.7844252500071889,
+        "median_seconds_per_sample": 0.049026578125449305,
+        "max_elapsed_seconds": 0.7844252500071889,
+        "n_rows": 1
+      },
+      {
+        "solver": "jump",
+        "n_bath": 6,
+        "cluster_max_size": 3,
+        "median_elapsed_seconds": 0.5956575000018347,
+        "median_seconds_per_sample": 0.03722859375011467,
+        "max_elapsed_seconds": 0.5956575000018347,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 2,
+        "cluster_max_size": 1,
+        "median_elapsed_seconds": 0.5388335420138901,
+        "median_seconds_per_sample": 0.03367709637586813,
+        "max_elapsed_seconds": 0.5388335420138901,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 2,
+        "cluster_max_size": 2,
+        "median_elapsed_seconds": 0.21372354100458324,
+        "median_seconds_per_sample": 0.013357721312786452,
+        "max_elapsed_seconds": 0.21372354100458324,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 2,
+        "cluster_max_size": 3,
+        "median_elapsed_seconds": 0.21003945800475776,
+        "median_seconds_per_sample": 0.01312746612529736,
+        "max_elapsed_seconds": 0.21003945800475776,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 3,
+        "cluster_max_size": 1,
+        "median_elapsed_seconds": 1.0249777499993797,
+        "median_seconds_per_sample": 0.06406110937496123,
+        "max_elapsed_seconds": 1.0249777499993797,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 3,
+        "cluster_max_size": 2,
+        "median_elapsed_seconds": 0.7076022080000257,
+        "median_seconds_per_sample": 0.04422513800000161,
+        "max_elapsed_seconds": 0.7076022080000257,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 3,
+        "cluster_max_size": 3,
+        "median_elapsed_seconds": 0.22232870900188573,
+        "median_seconds_per_sample": 0.013895544312617858,
+        "max_elapsed_seconds": 0.22232870900188573,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 4,
+        "cluster_max_size": 1,
+        "median_elapsed_seconds": 1.6776209590025246,
+        "median_seconds_per_sample": 0.10485130993765779,
+        "max_elapsed_seconds": 1.6776209590025246,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 4,
+        "cluster_max_size": 2,
+        "median_elapsed_seconds": 1.0189067500032252,
+        "median_seconds_per_sample": 0.06368167187520157,
+        "max_elapsed_seconds": 1.0189067500032252,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 4,
+        "cluster_max_size": 3,
+        "median_elapsed_seconds": 0.9177440000057686,
+        "median_seconds_per_sample": 0.05735900000036054,
+        "max_elapsed_seconds": 0.9177440000057686,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 6,
+        "cluster_max_size": 1,
+        "median_elapsed_seconds": 3.4102881669969065,
+        "median_seconds_per_sample": 0.21314301043730666,
+        "max_elapsed_seconds": 3.4102881669969065,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 6,
+        "cluster_max_size": 2,
+        "median_elapsed_seconds": 2.4617304999992484,
+        "median_seconds_per_sample": 0.15385815624995303,
+        "max_elapsed_seconds": 2.4617304999992484,
+        "n_rows": 1
+      },
+      {
+        "solver": "mean_field",
+        "n_bath": 6,
+        "cluster_max_size": 3,
+        "median_elapsed_seconds": 1.8346068749960978,
+        "median_seconds_per_sample": 0.11466292968725611,
+        "max_elapsed_seconds": 1.8346068749960978,
+        "n_rows": 1
+      }
+    ],
+    "fastest_row": {
+      "solver": "jump",
+      "n_bath": 2,
+      "cluster_max_size": 2,
+      "median_elapsed_seconds": 0.09120112500386313,
+      "median_seconds_per_sample": 0.005700070312741445,
+      "max_elapsed_seconds": 0.09120112500386313,
+      "n_rows": 1
+    },
+    "slowest_row": {
+      "solver": "mean_field",
+      "n_bath": 6,
+      "cluster_max_size": 1,
+      "median_elapsed_seconds": 3.4102881669969065,
+      "median_seconds_per_sample": 0.21314301043730666,
+      "max_elapsed_seconds": 3.4102881669969065,
+      "n_rows": 1
+    }
+  },
+  "summary": {
+    "main_slice_label": "tight-strong",
+    "main_slice_inference_accuracy": 0.5545454545454546,
+    "robustness_pass_fraction": 0.0,
+    "min_inference_balanced_accuracy": 0.5432900432900433,
+    "fastest_runtime_row": {
+      "solver": "jump",
+      "n_bath": 2,
+      "cluster_max_size": 2,
+      "median_elapsed_seconds": 0.09120112500386313,
+      "median_seconds_per_sample": 0.005700070312741445,
+      "max_elapsed_seconds": 0.09120112500386313,
+      "n_rows": 1
+    },
+    "slowest_runtime_row": {
+      "solver": "mean_field",
+      "n_bath": 6,
+      "cluster_max_size": 1,
+      "median_elapsed_seconds": 3.4102881669969065,
+      "median_seconds_per_sample": 0.21314301043730666,
+      "max_elapsed_seconds": 3.4102881669969065,
+      "n_rows": 1
+    },
+    "paper_gates": {
+      "paper_gate_passed": false,
+      "pass_fraction": 0.0,
+      "min_inference_balanced_accuracy": 0.5432900432900433,
+      "all_core_benchmark_gates_passed": true,
+      "strong_span_count": 4,
+      "required_strong_span_count": 3,
+      "span_threshold": 0.01,
+      "recommended_claim": "In a localized dilute interacting 13C regime, repeated NV reset produces promising nonequilibrium bath response, but the current robustness is still conditional rather than broad."
+    }
+  }
+}

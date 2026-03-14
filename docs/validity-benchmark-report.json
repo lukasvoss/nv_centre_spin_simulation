@@ -1,0 +1,729 @@
+{
+  "title": "Interacting-bath validity benchmark report",
+  "summary": {
+    "benchmark": {
+      "exact_case_count": 36,
+      "category_rows": [
+        {
+          "solver": "jump",
+          "cluster_max_size": 1,
+          "median_rmse": 0.08877801824216369,
+          "max_rmse": 0.19615877528099623,
+          "case_count": 36
+        },
+        {
+          "solver": "jump",
+          "cluster_max_size": 2,
+          "median_rmse": 0.09028468806458645,
+          "max_rmse": 0.19698054608298554,
+          "case_count": 36
+        },
+        {
+          "solver": "jump",
+          "cluster_max_size": 3,
+          "median_rmse": 0.08830691902115526,
+          "max_rmse": 0.19723507009908495,
+          "case_count": 36
+        },
+        {
+          "solver": "mean_field",
+          "cluster_max_size": 1,
+          "median_rmse": 0.08634383198689594,
+          "max_rmse": 0.19534898703292822,
+          "case_count": 36
+        },
+        {
+          "solver": "mean_field",
+          "cluster_max_size": 2,
+          "median_rmse": 0.08793954607005436,
+          "max_rmse": 0.19451089163430557,
+          "case_count": 36
+        },
+        {
+          "solver": "mean_field",
+          "cluster_max_size": 3,
+          "median_rmse": 0.08853182658402645,
+          "max_rmse": 0.19481651683575493,
+          "case_count": 36
+        }
+      ],
+      "sequence_rows": [
+        {
+          "sequence": "hahn",
+          "solver": "jump",
+          "cluster_max_size": 1,
+          "median_rmse": 0.0860180696559403,
+          "case_count": 18
+        },
+        {
+          "sequence": "hahn",
+          "solver": "jump",
+          "cluster_max_size": 2,
+          "median_rmse": 0.08781553641388225,
+          "case_count": 18
+        },
+        {
+          "sequence": "hahn",
+          "solver": "jump",
+          "cluster_max_size": 3,
+          "median_rmse": 0.08630514503141978,
+          "case_count": 18
+        },
+        {
+          "sequence": "hahn",
+          "solver": "mean_field",
+          "cluster_max_size": 1,
+          "median_rmse": 0.08447283122871681,
+          "case_count": 18
+        },
+        {
+          "sequence": "hahn",
+          "solver": "mean_field",
+          "cluster_max_size": 2,
+          "median_rmse": 0.0876369760576515,
+          "case_count": 18
+        },
+        {
+          "sequence": "hahn",
+          "solver": "mean_field",
+          "cluster_max_size": 3,
+          "median_rmse": 0.08822491197847211,
+          "case_count": 18
+        },
+        {
+          "sequence": "ramsey",
+          "solver": "jump",
+          "cluster_max_size": 1,
+          "median_rmse": 0.09121698642394685,
+          "case_count": 18
+        },
+        {
+          "sequence": "ramsey",
+          "solver": "jump",
+          "cluster_max_size": 2,
+          "median_rmse": 0.09258828561257004,
+          "case_count": 18
+        },
+        {
+          "sequence": "ramsey",
+          "solver": "jump",
+          "cluster_max_size": 3,
+          "median_rmse": 0.09056077016593475,
+          "case_count": 18
+        },
+        {
+          "sequence": "ramsey",
+          "solver": "mean_field",
+          "cluster_max_size": 1,
+          "median_rmse": 0.09015137359161265,
+          "case_count": 18
+        },
+        {
+          "sequence": "ramsey",
+          "solver": "mean_field",
+          "cluster_max_size": 2,
+          "median_rmse": 0.09157944202445165,
+          "case_count": 18
+        },
+        {
+          "sequence": "ramsey",
+          "solver": "mean_field",
+          "cluster_max_size": 3,
+          "median_rmse": 0.09180369128389265,
+          "case_count": 18
+        }
+      ],
+      "pairwise_counts": [
+        {
+          "solver": "jump",
+          "from_cluster_size": 1,
+          "to_cluster_size": 2,
+          "improvement_count": 15,
+          "exact_case_count": 36
+        },
+        {
+          "solver": "jump",
+          "from_cluster_size": 2,
+          "to_cluster_size": 3,
+          "improvement_count": 16,
+          "exact_case_count": 36
+        },
+        {
+          "solver": "mean_field",
+          "from_cluster_size": 1,
+          "to_cluster_size": 2,
+          "improvement_count": 17,
+          "exact_case_count": 36
+        },
+        {
+          "solver": "mean_field",
+          "from_cluster_size": 2,
+          "to_cluster_size": 3,
+          "improvement_count": 12,
+          "exact_case_count": 36
+        }
+      ],
+      "best_cases": [
+        {
+          "solver": "jump",
+          "from_cluster_size": 1,
+          "to_cluster_size": 2,
+          "sequence": "hahn",
+          "n_bath": 6,
+          "bath_seed": 1,
+          "sample_count": 32,
+          "from_rmse": 0.04632002467109954,
+          "to_rmse": 0.04310976866527951,
+          "improvement_ratio": 1.0744670200099116
+        },
+        {
+          "solver": "jump",
+          "from_cluster_size": 2,
+          "to_cluster_size": 3,
+          "sequence": "hahn",
+          "n_bath": 4,
+          "bath_seed": 1,
+          "sample_count": 8,
+          "from_rmse": 0.08941971772905825,
+          "to_rmse": 0.08459665082077637,
+          "improvement_ratio": 1.0570125041770255
+        },
+        {
+          "solver": "mean_field",
+          "from_cluster_size": 1,
+          "to_cluster_size": 2,
+          "sequence": "hahn",
+          "n_bath": 6,
+          "bath_seed": 2,
+          "sample_count": 8,
+          "from_rmse": 0.05083252937807294,
+          "to_rmse": 0.048005115800898085,
+          "improvement_ratio": 1.0588981722052624
+        },
+        {
+          "solver": "mean_field",
+          "from_cluster_size": 2,
+          "to_cluster_size": 3,
+          "sequence": "ramsey",
+          "n_bath": 6,
+          "bath_seed": 1,
+          "sample_count": 8,
+          "from_rmse": 0.04258356029233746,
+          "to_rmse": 0.04092327973217991,
+          "improvement_ratio": 1.0405705645056595
+        }
+      ],
+      "headline": "cluster sizes 2 and 3 both improve jump accuracy on subsets of the exact-anchor benchmark"
+    },
+    "runtime": {
+      "rows": [
+        {
+          "method": "exact",
+          "n_bath": 2,
+          "median_runtime_seconds": 0.0013497295003617182
+        },
+        {
+          "method": "exact",
+          "n_bath": 4,
+          "median_runtime_seconds": 0.0031967499962775037
+        },
+        {
+          "method": "exact",
+          "n_bath": 6,
+          "median_runtime_seconds": 0.0325863330217544
+        },
+        {
+          "method": "jump-cluster-1",
+          "n_bath": 2,
+          "median_runtime_seconds": 0.05600781248358544
+        },
+        {
+          "method": "jump-cluster-1",
+          "n_bath": 4,
+          "median_runtime_seconds": 0.1336966460075928
+        },
+        {
+          "method": "jump-cluster-1",
+          "n_bath": 6,
+          "median_runtime_seconds": 0.25560006250452716
+        },
+        {
+          "method": "jump-cluster-1",
+          "n_bath": 8,
+          "median_runtime_seconds": 0.41629875000217
+        },
+        {
+          "method": "jump-cluster-1",
+          "n_bath": 10,
+          "median_runtime_seconds": 0.630486229507369
+        },
+        {
+          "method": "jump-cluster-2",
+          "n_bath": 2,
+          "median_runtime_seconds": 0.03202793750097044
+        },
+        {
+          "method": "jump-cluster-2",
+          "n_bath": 4,
+          "median_runtime_seconds": 0.08921556250425056
+        },
+        {
+          "method": "jump-cluster-2",
+          "n_bath": 6,
+          "median_runtime_seconds": 0.1870454790041549
+        },
+        {
+          "method": "jump-cluster-2",
+          "n_bath": 8,
+          "median_runtime_seconds": 0.32946387550327927
+        },
+        {
+          "method": "jump-cluster-2",
+          "n_bath": 10,
+          "median_runtime_seconds": 0.5139455210010055
+        },
+        {
+          "method": "mean_field-cluster-1",
+          "n_bath": 2,
+          "median_runtime_seconds": 0.13983566650131252
+        },
+        {
+          "method": "mean_field-cluster-1",
+          "n_bath": 4,
+          "median_runtime_seconds": 0.4066376460104948
+        },
+        {
+          "method": "mean_field-cluster-1",
+          "n_bath": 6,
+          "median_runtime_seconds": 0.8177711044991156
+        },
+        {
+          "method": "mean_field-cluster-1",
+          "n_bath": 8,
+          "median_runtime_seconds": 1.379018770501716
+        },
+        {
+          "method": "mean_field-cluster-1",
+          "n_bath": 10,
+          "median_runtime_seconds": 2.091259270979208
+        },
+        {
+          "method": "mean_field-cluster-2",
+          "n_bath": 2,
+          "median_runtime_seconds": 0.0613601454970194
+        },
+        {
+          "method": "mean_field-cluster-2",
+          "n_bath": 4,
+          "median_runtime_seconds": 0.24995152099290863
+        },
+        {
+          "method": "mean_field-cluster-2",
+          "n_bath": 6,
+          "median_runtime_seconds": 0.593840145986178
+        },
+        {
+          "method": "mean_field-cluster-2",
+          "n_bath": 8,
+          "median_runtime_seconds": 1.0883907080133213
+        },
+        {
+          "method": "mean_field-cluster-2",
+          "n_bath": 10,
+          "median_runtime_seconds": 1.7257402919931337
+        }
+      ],
+      "speedups": [
+        {
+          "n_bath": 2,
+          "exact_over_jump_cluster2_speedup": 0.04214225472123585
+        },
+        {
+          "n_bath": 4,
+          "exact_over_jump_cluster2_speedup": 0.03583175296490675
+        },
+        {
+          "n_bath": 6,
+          "exact_over_jump_cluster2_speedup": 0.17421609543971145
+        }
+      ]
+    },
+    "gates": {
+      "exact_case_count": 36,
+      "jump_cluster2_improves": true,
+      "jump_cluster3_improves": true,
+      "recommended_claim": "benchmark supports a validity-focused paper: clustered solvers improve a subset of strong exact-anchor cases, with cluster size 3 best treated as a supplement because the gain is concentrated rather than median-dominant"
+    }
+  },
+  "benchmark": {
+    "exact_case_count": 36,
+    "category_rows": [
+      {
+        "solver": "jump",
+        "cluster_max_size": 1,
+        "median_rmse": 0.08877801824216369,
+        "max_rmse": 0.19615877528099623,
+        "case_count": 36
+      },
+      {
+        "solver": "jump",
+        "cluster_max_size": 2,
+        "median_rmse": 0.09028468806458645,
+        "max_rmse": 0.19698054608298554,
+        "case_count": 36
+      },
+      {
+        "solver": "jump",
+        "cluster_max_size": 3,
+        "median_rmse": 0.08830691902115526,
+        "max_rmse": 0.19723507009908495,
+        "case_count": 36
+      },
+      {
+        "solver": "mean_field",
+        "cluster_max_size": 1,
+        "median_rmse": 0.08634383198689594,
+        "max_rmse": 0.19534898703292822,
+        "case_count": 36
+      },
+      {
+        "solver": "mean_field",
+        "cluster_max_size": 2,
+        "median_rmse": 0.08793954607005436,
+        "max_rmse": 0.19451089163430557,
+        "case_count": 36
+      },
+      {
+        "solver": "mean_field",
+        "cluster_max_size": 3,
+        "median_rmse": 0.08853182658402645,
+        "max_rmse": 0.19481651683575493,
+        "case_count": 36
+      }
+    ],
+    "sequence_rows": [
+      {
+        "sequence": "hahn",
+        "solver": "jump",
+        "cluster_max_size": 1,
+        "median_rmse": 0.0860180696559403,
+        "case_count": 18
+      },
+      {
+        "sequence": "hahn",
+        "solver": "jump",
+        "cluster_max_size": 2,
+        "median_rmse": 0.08781553641388225,
+        "case_count": 18
+      },
+      {
+        "sequence": "hahn",
+        "solver": "jump",
+        "cluster_max_size": 3,
+        "median_rmse": 0.08630514503141978,
+        "case_count": 18
+      },
+      {
+        "sequence": "hahn",
+        "solver": "mean_field",
+        "cluster_max_size": 1,
+        "median_rmse": 0.08447283122871681,
+        "case_count": 18
+      },
+      {
+        "sequence": "hahn",
+        "solver": "mean_field",
+        "cluster_max_size": 2,
+        "median_rmse": 0.0876369760576515,
+        "case_count": 18
+      },
+      {
+        "sequence": "hahn",
+        "solver": "mean_field",
+        "cluster_max_size": 3,
+        "median_rmse": 0.08822491197847211,
+        "case_count": 18
+      },
+      {
+        "sequence": "ramsey",
+        "solver": "jump",
+        "cluster_max_size": 1,
+        "median_rmse": 0.09121698642394685,
+        "case_count": 18
+      },
+      {
+        "sequence": "ramsey",
+        "solver": "jump",
+        "cluster_max_size": 2,
+        "median_rmse": 0.09258828561257004,
+        "case_count": 18
+      },
+      {
+        "sequence": "ramsey",
+        "solver": "jump",
+        "cluster_max_size": 3,
+        "median_rmse": 0.09056077016593475,
+        "case_count": 18
+      },
+      {
+        "sequence": "ramsey",
+        "solver": "mean_field",
+        "cluster_max_size": 1,
+        "median_rmse": 0.09015137359161265,
+        "case_count": 18
+      },
+      {
+        "sequence": "ramsey",
+        "solver": "mean_field",
+        "cluster_max_size": 2,
+        "median_rmse": 0.09157944202445165,
+        "case_count": 18
+      },
+      {
+        "sequence": "ramsey",
+        "solver": "mean_field",
+        "cluster_max_size": 3,
+        "median_rmse": 0.09180369128389265,
+        "case_count": 18
+      }
+    ],
+    "pairwise_counts": [
+      {
+        "solver": "jump",
+        "from_cluster_size": 1,
+        "to_cluster_size": 2,
+        "improvement_count": 15,
+        "exact_case_count": 36
+      },
+      {
+        "solver": "jump",
+        "from_cluster_size": 2,
+        "to_cluster_size": 3,
+        "improvement_count": 16,
+        "exact_case_count": 36
+      },
+      {
+        "solver": "mean_field",
+        "from_cluster_size": 1,
+        "to_cluster_size": 2,
+        "improvement_count": 17,
+        "exact_case_count": 36
+      },
+      {
+        "solver": "mean_field",
+        "from_cluster_size": 2,
+        "to_cluster_size": 3,
+        "improvement_count": 12,
+        "exact_case_count": 36
+      }
+    ],
+    "best_cases": [
+      {
+        "solver": "jump",
+        "from_cluster_size": 1,
+        "to_cluster_size": 2,
+        "sequence": "hahn",
+        "n_bath": 6,
+        "bath_seed": 1,
+        "sample_count": 32,
+        "from_rmse": 0.04632002467109954,
+        "to_rmse": 0.04310976866527951,
+        "improvement_ratio": 1.0744670200099116
+      },
+      {
+        "solver": "jump",
+        "from_cluster_size": 2,
+        "to_cluster_size": 3,
+        "sequence": "hahn",
+        "n_bath": 4,
+        "bath_seed": 1,
+        "sample_count": 8,
+        "from_rmse": 0.08941971772905825,
+        "to_rmse": 0.08459665082077637,
+        "improvement_ratio": 1.0570125041770255
+      },
+      {
+        "solver": "mean_field",
+        "from_cluster_size": 1,
+        "to_cluster_size": 2,
+        "sequence": "hahn",
+        "n_bath": 6,
+        "bath_seed": 2,
+        "sample_count": 8,
+        "from_rmse": 0.05083252937807294,
+        "to_rmse": 0.048005115800898085,
+        "improvement_ratio": 1.0588981722052624
+      },
+      {
+        "solver": "mean_field",
+        "from_cluster_size": 2,
+        "to_cluster_size": 3,
+        "sequence": "ramsey",
+        "n_bath": 6,
+        "bath_seed": 1,
+        "sample_count": 8,
+        "from_rmse": 0.04258356029233746,
+        "to_rmse": 0.04092327973217991,
+        "improvement_ratio": 1.0405705645056595
+      }
+    ],
+    "headline": "cluster sizes 2 and 3 both improve jump accuracy on subsets of the exact-anchor benchmark"
+  },
+  "runtime": {
+    "rows": [
+      {
+        "method": "exact",
+        "n_bath": 2,
+        "median_runtime_seconds": 0.0013497295003617182
+      },
+      {
+        "method": "exact",
+        "n_bath": 4,
+        "median_runtime_seconds": 0.0031967499962775037
+      },
+      {
+        "method": "exact",
+        "n_bath": 6,
+        "median_runtime_seconds": 0.0325863330217544
+      },
+      {
+        "method": "jump-cluster-1",
+        "n_bath": 2,
+        "median_runtime_seconds": 0.05600781248358544
+      },
+      {
+        "method": "jump-cluster-1",
+        "n_bath": 4,
+        "median_runtime_seconds": 0.1336966460075928
+      },
+      {
+        "method": "jump-cluster-1",
+        "n_bath": 6,
+        "median_runtime_seconds": 0.25560006250452716
+      },
+      {
+        "method": "jump-cluster-1",
+        "n_bath": 8,
+        "median_runtime_seconds": 0.41629875000217
+      },
+      {
+        "method": "jump-cluster-1",
+        "n_bath": 10,
+        "median_runtime_seconds": 0.630486229507369
+      },
+      {
+        "method": "jump-cluster-2",
+        "n_bath": 2,
+        "median_runtime_seconds": 0.03202793750097044
+      },
+      {
+        "method": "jump-cluster-2",
+        "n_bath": 4,
+        "median_runtime_seconds": 0.08921556250425056
+      },
+      {
+        "method": "jump-cluster-2",
+        "n_bath": 6,
+        "median_runtime_seconds": 0.1870454790041549
+      },
+      {
+        "method": "jump-cluster-2",
+        "n_bath": 8,
+        "median_runtime_seconds": 0.32946387550327927
+      },
+      {
+        "method": "jump-cluster-2",
+        "n_bath": 10,
+        "median_runtime_seconds": 0.5139455210010055
+      },
+      {
+        "method": "mean_field-cluster-1",
+        "n_bath": 2,
+        "median_runtime_seconds": 0.13983566650131252
+      },
+      {
+        "method": "mean_field-cluster-1",
+        "n_bath": 4,
+        "median_runtime_seconds": 0.4066376460104948
+      },
+      {
+        "method": "mean_field-cluster-1",
+        "n_bath": 6,
+        "median_runtime_seconds": 0.8177711044991156
+      },
+      {
+        "method": "mean_field-cluster-1",
+        "n_bath": 8,
+        "median_runtime_seconds": 1.379018770501716
+      },
+      {
+        "method": "mean_field-cluster-1",
+        "n_bath": 10,
+        "median_runtime_seconds": 2.091259270979208
+      },
+      {
+        "method": "mean_field-cluster-2",
+        "n_bath": 2,
+        "median_runtime_seconds": 0.0613601454970194
+      },
+      {
+        "method": "mean_field-cluster-2",
+        "n_bath": 4,
+        "median_runtime_seconds": 0.24995152099290863
+      },
+      {
+        "method": "mean_field-cluster-2",
+        "n_bath": 6,
+        "median_runtime_seconds": 0.593840145986178
+      },
+      {
+        "method": "mean_field-cluster-2",
+        "n_bath": 8,
+        "median_runtime_seconds": 1.0883907080133213
+      },
+      {
+        "method": "mean_field-cluster-2",
+        "n_bath": 10,
+        "median_runtime_seconds": 1.7257402919931337
+      }
+    ],
+    "speedups": [
+      {
+        "n_bath": 2,
+        "exact_over_jump_cluster2_speedup": 0.04214225472123585
+      },
+      {
+        "n_bath": 4,
+        "exact_over_jump_cluster2_speedup": 0.03583175296490675
+      },
+      {
+        "n_bath": 6,
+        "exact_over_jump_cluster2_speedup": 0.17421609543971145
+      }
+    ]
+  },
+  "best_jump_12_case": {
+    "solver": "jump",
+    "from_cluster_size": 1,
+    "to_cluster_size": 2,
+    "sequence": "hahn",
+    "n_bath": 6,
+    "bath_seed": 1,
+    "sample_count": 32,
+    "from_rmse": 0.04632002467109954,
+    "to_rmse": 0.04310976866527951,
+    "improvement_ratio": 1.0744670200099116
+  },
+  "best_jump_23_case": {
+    "solver": "jump",
+    "from_cluster_size": 2,
+    "to_cluster_size": 3,
+    "sequence": "hahn",
+    "n_bath": 4,
+    "bath_seed": 1,
+    "sample_count": 8,
+    "from_rmse": 0.08941971772905825,
+    "to_rmse": 0.08459665082077637,
+    "improvement_ratio": 1.0570125041770255
+  }
+}

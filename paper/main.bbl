@@ -1,0 +1,196 @@
+%apsrev4-2.bst 2019-01-14 (MD) hand-edited version of apsrev4-1.bst
+%Control: key (0)
+%Control: author (72) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (-1) disabled
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{13}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{https://doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Doherty}\ \emph {et~al.}(2013)\citenamefont
+  {Doherty}, \citenamefont {Manson}, \citenamefont {Delaney}, \citenamefont
+  {Jelezko}, \citenamefont {Wrachtrup},\ and\ \citenamefont
+  {Hollenberg}}]{Doherty2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~W.}\ \bibnamefont
+  {Doherty}}, \bibinfo {author} {\bibfnamefont {N.~B.}\ \bibnamefont {Manson}},
+  \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Delaney}}, \bibinfo
+  {author} {\bibfnamefont {F.}~\bibnamefont {Jelezko}}, \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Wrachtrup}},\ and\ \bibinfo {author}
+  {\bibfnamefont {L.~C.~L.}\ \bibnamefont {Hollenberg}},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physics Reports}\ }\textbf
+  {\bibinfo {volume} {528}},\ \bibinfo {pages} {1} (\bibinfo {year}
+  {2013})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cole}\ and\ \citenamefont
+  {Hollenberg}(2011)}]{Cole2011}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~H.}\ \bibnamefont
+  {Cole}}\ and\ \bibinfo {author} {\bibfnamefont {L.~C.~L.}\ \bibnamefont
+  {Hollenberg}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Nanotechnology}\ } (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Jerger}\ \emph {et~al.}(2023)\citenamefont {Jerger},
+  \citenamefont {Wang}, \citenamefont {Onizhuk}, \citenamefont {Soloway},
+  \citenamefont {Solomon}, \citenamefont {Egerstrom}, \citenamefont {Heremans},
+  \citenamefont {Galli}, \citenamefont {Clerk},\ and\ \citenamefont
+  {Awschalom}}]{Jerger2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~C.}\ \bibnamefont
+  {Jerger}}, \bibinfo {author} {\bibfnamefont {Y.-X.}\ \bibnamefont {Wang}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Onizhuk}}, \bibinfo
+  {author} {\bibfnamefont {B.~S.}\ \bibnamefont {Soloway}}, \bibinfo {author}
+  {\bibfnamefont {M.~T.}\ \bibnamefont {Solomon}}, \bibinfo {author}
+  {\bibfnamefont {C.}~\bibnamefont {Egerstrom}}, \bibinfo {author}
+  {\bibfnamefont {F.~J.}\ \bibnamefont {Heremans}}, \bibinfo {author}
+  {\bibfnamefont {G.}~\bibnamefont {Galli}}, \bibinfo {author} {\bibfnamefont
+  {A.~A.}\ \bibnamefont {Clerk}},\ and\ \bibinfo {author} {\bibfnamefont
+  {D.~D.}\ \bibnamefont {Awschalom}},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {PRX Quantum}\ }\textbf {\bibinfo {volume} {4}},\
+  \bibinfo {pages} {040315} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Blind}\ \emph {et~al.}(2023)\citenamefont {Blind}
+  \emph {et~al.}}]{Blind2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Blind}} \emph {et~al.},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {arXiv preprint arXiv:2301.05079}\ } (\bibinfo {year}
+  {2023})}\BibitemShut {NoStop}%
+\bibitem [{Hig(2025)}]{HighThroughput2025}%
+  \BibitemOpen
+  \href@noop {} {\bibinfo {title} {High-throughput spin-bath characterization
+  of spin-defects in semiconductors}} (\bibinfo {year} {2025}),\ \Eprint
+  {https://arxiv.org/abs/2506.19259} {arXiv:2506.19259} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Breuer}(2004)}]{Breuer2004}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-P.}\ \bibnamefont
+  {Breuer}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Physical Review A}\ } (\bibinfo {year} {2004})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Onizhuk}\ \emph {et~al.}(2021)\citenamefont
+  {Onizhuk}, \citenamefont {Miao}, \citenamefont {Blanton}, \citenamefont {Ma},
+  \citenamefont {Anderson}, \citenamefont {Bourassa}, \citenamefont
+  {Awschalom},\ and\ \citenamefont {Galli}}]{Onizhuk2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Onizhuk}}, \bibinfo {author} {\bibfnamefont {K.~C.}\ \bibnamefont {Miao}},
+  \bibinfo {author} {\bibfnamefont {J.~P.}\ \bibnamefont {Blanton}}, \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Ma}}, \bibinfo {author}
+  {\bibfnamefont {C.~P.}\ \bibnamefont {Anderson}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Bourassa}}, \bibinfo {author}
+  {\bibfnamefont {D.~D.}\ \bibnamefont {Awschalom}},\ and\ \bibinfo {author}
+  {\bibfnamefont {G.}~\bibnamefont {Galli}},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {PRX Quantum}\ }\textbf {\bibinfo {volume}
+  {2}},\ \bibinfo {pages} {010311} (\bibinfo {year} {2021})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Onizhuk}\ \emph {et~al.}(2024)\citenamefont
+  {Onizhuk}, \citenamefont {Wang}, \citenamefont {Nagura}, \citenamefont
+  {Clerk},\ and\ \citenamefont {Galli}}]{Onizhuk2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Onizhuk}}, \bibinfo {author} {\bibfnamefont {Y.-X.}\ \bibnamefont {Wang}},
+  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Nagura}}, \bibinfo
+  {author} {\bibfnamefont {A.~A.}\ \bibnamefont {Clerk}},\ and\ \bibinfo
+  {author} {\bibfnamefont {G.}~\bibnamefont {Galli}},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physical Review Letters}\
+  }\textbf {\bibinfo {volume} {132}},\ \bibinfo {pages} {250401} (\bibinfo
+  {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yang}\ and\ \citenamefont {Liu}(2008)}]{Yang2008}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Yang}}\ and\ \bibinfo {author} {\bibfnamefont {R.-B.}\ \bibnamefont {Liu}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical Review
+  B}\ }\textbf {\bibinfo {volume} {78}},\ \bibinfo {pages} {085315} (\bibinfo
+  {year} {2008})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Witzel}\ \emph {et~al.}(2010)\citenamefont {Witzel},
+  \citenamefont {Carroll}, \citenamefont {{\'C}ywi{\'n}ski},\ and\
+  \citenamefont {Sarma}}]{Witzel2010}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~M.}\ \bibnamefont
+  {Witzel}}, \bibinfo {author} {\bibfnamefont {M.~S.}\ \bibnamefont {Carroll}},
+  \bibinfo {author} {\bibfnamefont {{\L}.}~\bibnamefont {{\'C}ywi{\'n}ski}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.~D.}\ \bibnamefont {Sarma}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical Review
+  B}\ }\textbf {\bibinfo {volume} {82}},\ \bibinfo {pages} {045311} (\bibinfo
+  {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bar-Gill}\ \emph {et~al.}(2013)\citenamefont
+  {Bar-Gill}, \citenamefont {Pham}, \citenamefont {Jarmola}, \citenamefont
+  {Budker},\ and\ \citenamefont {Walsworth}}]{BarGill2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Bar-Gill}}, \bibinfo {author} {\bibfnamefont {L.~M.}\ \bibnamefont {Pham}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Jarmola}}, \bibinfo
+  {author} {\bibfnamefont {D.}~\bibnamefont {Budker}},\ and\ \bibinfo {author}
+  {\bibfnamefont {R.~L.}\ \bibnamefont {Walsworth}},\ }\href@noop {} {\bibfield
+   {journal} {\bibinfo  {journal} {Nature Communications}\ }\textbf {\bibinfo
+  {volume} {4}},\ \bibinfo {pages} {1743} (\bibinfo {year} {2013})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Abobeih}\ \emph {et~al.}(2018)\citenamefont
+  {Abobeih}, \citenamefont {Cramer}, \citenamefont {Bakker}, \citenamefont
+  {Kalb}, \citenamefont {Markham}, \citenamefont {Twitchen},\ and\
+  \citenamefont {Taminiau}}]{Abobeih2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~H.}\ \bibnamefont
+  {Abobeih}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Cramer}},
+  \bibinfo {author} {\bibfnamefont {M.~A.}\ \bibnamefont {Bakker}}, \bibinfo
+  {author} {\bibfnamefont {N.}~\bibnamefont {Kalb}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Markham}}, \bibinfo {author} {\bibfnamefont
+  {D.~J.}\ \bibnamefont {Twitchen}},\ and\ \bibinfo {author} {\bibfnamefont
+  {T.~H.}\ \bibnamefont {Taminiau}},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Nature Communications}\ }\textbf {\bibinfo {volume}
+  {9}},\ \bibinfo {pages} {2552} (\bibinfo {year} {2018})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Taminiau}\ \emph {et~al.}(2012)\citenamefont
+  {Taminiau}, \citenamefont {Wagenaar}, \citenamefont {van~der Sar},
+  \citenamefont {Jelezko}, \citenamefont {Dobrovitski},\ and\ \citenamefont
+  {Hanson}}]{Taminiau2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.~H.}\ \bibnamefont
+  {Taminiau}}, \bibinfo {author} {\bibfnamefont {J.~J.~T.}\ \bibnamefont
+  {Wagenaar}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {van~der
+  Sar}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Jelezko}},
+  \bibinfo {author} {\bibfnamefont {V.~V.}\ \bibnamefont {Dobrovitski}},\ and\
+  \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Hanson}},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physical Review Letters}\
+  }\textbf {\bibinfo {volume} {109}},\ \bibinfo {pages} {137602} (\bibinfo
+  {year} {2012})}\BibitemShut {NoStop}%
+\end{thebibliography}%
