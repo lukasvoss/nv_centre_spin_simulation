@@ -1,0 +1,17 @@
+[mcp_servers.arxiv]
+command = "uvx"
+args = [
+  "--from",
+  "arxiv-mcp-server==0.3.2",
+  "arxiv-mcp-server",
+  "--storage-path",
+  ".codex/arxiv-papers",
+]
+startup_timeout_sec = 120
+tool_timeout_sec = 120
+enabled_tools = [
+  "search_papers",
+  "download_paper",
+  "list_papers",
+  "read_paper",
+]

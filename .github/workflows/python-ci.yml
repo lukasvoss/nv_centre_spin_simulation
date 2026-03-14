@@ -1,0 +1,127 @@
+name: "Python CI"
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      - name: Check required workflow files
+        run: |
+          test -f AGENTS.md
+          test -f .codex/config.toml
+          test -f docs/implementation-worklog.md
+          test -f learning.md
+          test -f docs/novelty-matrix.md
+          test -f docs/interacting-bath-paper-scope.md
+          test -f docs/figure-spec.md
+          test -f docs/cce-positioning.md
+          test -f docs/nonequilibrium-platform-scope.md
+          test -f docs/nonequilibrium-novelty-refresh.md
+          test -f docs/nonequilibrium-supplement-plan.md
+          test -f experiments/manifests/interaction-crossover.json
+          test -f experiments/manifests/screening-main.json
+          test -f experiments/manifests/solver-validity.json
+          test -f experiments/manifests/interaction-sensitivity.json
+          test -f experiments/manifests/runtime-scaling.json
+          test -f experiments/manifests/pivot-paper-report.json
+          test -f experiments/manifests/validity-benchmark.json
+          test -f experiments/manifests/validity-benchmark-report.json
+          test -f experiments/manifests/nonequilibrium-metastability.json
+          test -f experiments/manifests/nonequilibrium-reset-phase.json
+          test -f experiments/manifests/nonequilibrium-benchmark.json
+          test -f experiments/manifests/nonequilibrium-inference.json
+          test -f experiments/manifests/nonequilibrium-robustness.json
+          test -f experiments/manifests/nonequilibrium-report.json
+          test -f experiments/manifests/nonequilibrium-paper-dataset.json
+          test -f experiments/manifests/nonequilibrium-scaling.json
+          test -f experiments/manifests/nonequilibrium-paper-report.json
+          test -f paper/main.tex
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke test NV-nitrogen CLI
+        run: |
+          python3 -m nvcentre_spin_simulation.run_benchmarks \
+            --benchmark nv-nitrogen \
+            --json-out /tmp/nv-nitrogen-results.json
+
+      - name: Smoke test NV-bath CLI
+        run: |
+          python3 -m nvcentre_spin_simulation.run_benchmarks \
+            --benchmark nv-bath \
+            --n-bath 1 \
+            --sample-sizes 1 \
+            --json-out /tmp/nv-bath-results.json \
+            --plot-out /tmp/nv-bath-results.png
+
+      - name: Smoke test paper-facing Ramsey and validity scans
+        run: |
+          python3 -m nvcentre_spin_simulation.run_benchmarks \
+            --benchmark nv-bath-ramsey-scan \
+            --n-bath-values 2 \
+            --bath-seeds 0 \
+            --n-samples 4 \
+            --r-min 5.0 \
+            --r-max 8.0 \
+            --json-out /tmp/nv-bath-ramsey-scan.json
+          python3 -m nvcentre_spin_simulation.run_benchmarks \
+            --benchmark nv-bath-validity-scan \
+            --n-bath-values 1 \
+            --bath-seeds 0 \
+            --jump-samples 4 \
+            --mean-field-samples 4 \
+            --r-min 5.0 \
+            --r-max 8.0 \
+            --json-out /tmp/nv-bath-validity-scan.json
+          python3 -m nvcentre_spin_simulation.paper_analysis \
+            --ramsey-json /tmp/nv-bath-ramsey-scan.json \
+            --validity-json /tmp/nv-bath-validity-scan.json \
+            --report-json-out /tmp/nv-bath-paper-report.json \
+            --report-md-out /tmp/nv-bath-paper-report.md \
+            --screening-plot-out /tmp/nv-bath-screening.png \
+            --validity-plot-out /tmp/nv-bath-validity.png
+
+      - name: Smoke test interacting-bath study pipeline
+        run: |
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-crossover.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-screening.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-validity.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-paper-report.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-sensitivity.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-runtime.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-pivot-report.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-validity-benchmark.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-validity-benchmark-report.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-nonequilibrium-metastability.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-nonequilibrium-reset-phase.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-nonequilibrium-benchmark.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-nonequilibrium-inference.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-nonequilibrium-robustness.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-nonequilibrium-report.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-nonequilibrium-paper-dataset.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-nonequilibrium-scaling.json
+          python3 -m nvcentre_spin_simulation.run_study --manifest experiments/manifests/ci-nonequilibrium-paper-report.json

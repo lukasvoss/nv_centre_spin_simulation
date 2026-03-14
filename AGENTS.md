@@ -60,6 +60,21 @@ Read these first when starting technical work:
 - Avoid copying MATLAB script structure directly into Python.
 - Document any inferred physics assumptions in Markdown next to the code.
 
+## Workflow Guardrails For Future Sessions
+
+These rules are mandatory for every implementation step in this repository.
+
+- Before writing code, inspect the current repo state and the relevant source papers in `literature/`.
+- Use local literature first when looking up physics or stochastic-method details.
+- Treat `literature/Breuer 2004 - Exact quantum jump approch.pdf` as the primary source for the exact quantum jump method.
+- Treat `literature/The nitrogen-vacancy colour centre in diamond.pdf`, `literature/NV-Center hamiltonian.full.pdf`, and `literature/Optimal control of a spin bath.pdf` as the primary NV-centre and bath references unless a step clearly needs other papers.
+- Before each implementation step, create or update the current step entry in `docs/implementation-worklog.md`.
+- The worklog entry must contain the plan before coding starts, and progress notes must be added in the same entry while the step is being implemented.
+- After each implementation step, add or update tests for the new behavior and make sure CI runs them.
+- Do not start a new physics feature until the previous step has a written plan entry, a completed progress note, tests, and CI coverage or an explicit CI smoke path.
+- Record every meaningful mistake, false start, broken assumption, or bug source in `learning.md`.
+- If a physics detail is uncertain, record the uncertainty in the worklog and cite the paper filenames used for the decision.
+
 ## If You Need Scientific Context
 
 Use these local sources first:
