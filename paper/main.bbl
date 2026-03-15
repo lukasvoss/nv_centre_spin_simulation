@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{13}%
+\begin{thebibliography}{19}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -101,6 +101,61 @@
   \href@noop {} {\bibinfo {title} {High-throughput spin-bath characterization
   of spin-defects in semiconductors}} (\bibinfo {year} {2025}),\ \Eprint
   {https://arxiv.org/abs/2506.19259} {arXiv:2506.19259} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {de~Lange}\ \emph {et~al.}(2012)\citenamefont
+  {de~Lange}, \citenamefont {van~der Sar}, \citenamefont {Blok}, \citenamefont
+  {Wang}, \citenamefont {Dobrovitski},\ and\ \citenamefont
+  {Hanson}}]{deLange2012}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {de~Lange}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {van~der
+  Sar}}, \bibinfo {author} {\bibfnamefont {M.~S.}\ \bibnamefont {Blok}},
+  \bibinfo {author} {\bibfnamefont {Z.-H.}\ \bibnamefont {Wang}}, \bibinfo
+  {author} {\bibfnamefont {V.~V.}\ \bibnamefont {Dobrovitski}},\ and\ \bibinfo
+  {author} {\bibfnamefont {R.}~\bibnamefont {Hanson}},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Scientific Reports}\ }\textbf
+  {\bibinfo {volume} {2}} (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gangloff}\ \emph {et~al.}(2019)\citenamefont
+  {Gangloff}, \citenamefont {{\'E}thier-Majcher}, \citenamefont {Lang},
+  \citenamefont {Denning}, \citenamefont {Bodey}, \citenamefont {Jackson},
+  \citenamefont {Clarke}, \citenamefont {Stanley}, \citenamefont {Le~Gall},\
+  and\ \citenamefont {Atat{\"u}re}}]{Gangloff2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont
+  {Gangloff}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {{\'E}thier-Majcher}}, \bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Lang}}, \bibinfo {author} {\bibfnamefont {E.~V.}\ \bibnamefont {Denning}},
+  \bibinfo {author} {\bibfnamefont {J.~H.}\ \bibnamefont {Bodey}}, \bibinfo
+  {author} {\bibfnamefont {D.~M.}\ \bibnamefont {Jackson}}, \bibinfo {author}
+  {\bibfnamefont {E.}~\bibnamefont {Clarke}}, \bibinfo {author} {\bibfnamefont
+  {M.~J.}\ \bibnamefont {Stanley}}, \bibinfo {author} {\bibfnamefont
+  {C.}~\bibnamefont {Le~Gall}},\ and\ \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Atat{\"u}re}},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Science}\ }\textbf {\bibinfo {volume} {364}} (\bibinfo
+  {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Imamoglu}\ \emph {et~al.}(1999)\citenamefont
+  {Imamoglu}, \citenamefont {Awschalom}, \citenamefont {Burkard}, \citenamefont
+  {DiVincenzo}, \citenamefont {Loss}, \citenamefont {Sherwin},\ and\
+  \citenamefont {Small}}]{Imamoglu1999}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Imamoglu}}, \bibinfo {author} {\bibfnamefont {D.~D.}\ \bibnamefont
+  {Awschalom}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Burkard}},
+  \bibinfo {author} {\bibfnamefont {D.~P.}\ \bibnamefont {DiVincenzo}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Loss}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Sherwin}},\ and\ \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Small}},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Physical Review Letters}\ }\textbf {\bibinfo
+  {volume} {83}} (\bibinfo {year} {1999})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gangloff}\ \emph {et~al.}(2022)\citenamefont
+  {Gangloff}, \citenamefont {Zaporski}, \citenamefont {Sherfield} \emph
+  {et~al.}}]{Gangloff2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont
+  {Gangloff}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Zaporski}},
+  \bibinfo {author} {\bibfnamefont {J.~H.}\ \bibnamefont {Sherfield}}, \emph
+  {et~al.},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Nature
+  Physics}\ }\textbf {\bibinfo {volume} {18}} (\bibinfo {year}
+  {2022})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Breuer}(2004)}]{Breuer2004}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-P.}\ \bibnamefont
@@ -152,6 +207,32 @@
   }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical Review
   B}\ }\textbf {\bibinfo {volume} {82}},\ \bibinfo {pages} {045311} (\bibinfo
   {year} {2010})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Schwartz}\ \emph {et~al.}(2017)\citenamefont
+  {Schwartz}, \citenamefont {Rosskopf}, \citenamefont {Schmitt}, \citenamefont
+  {Tratzmiller}, \citenamefont {Chen}, \citenamefont {McGuinness},
+  \citenamefont {Jelezko},\ and\ \citenamefont {Plenio}}]{Schwartz2017}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
+  {Schwartz}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Rosskopf}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Schmitt}}, \bibinfo
+  {author} {\bibfnamefont {B.}~\bibnamefont {Tratzmiller}}, \bibinfo {author}
+  {\bibfnamefont {Q.}~\bibnamefont {Chen}}, \bibinfo {author} {\bibfnamefont
+  {L.~P.}\ \bibnamefont {McGuinness}}, \bibinfo {author} {\bibfnamefont
+  {F.}~\bibnamefont {Jelezko}},\ and\ \bibinfo {author} {\bibfnamefont {M.~B.}\
+  \bibnamefont {Plenio}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Scientific Reports}\ }\textbf {\bibinfo {volume} {7}} (\bibinfo
+  {year} {2017})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rose}\ \emph {et~al.}(2018)\citenamefont {Rose},
+  \citenamefont {Touchette}, \citenamefont {Lesanovsky},\ and\ \citenamefont
+  {Garrahan}}]{Rose2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~C.}\ \bibnamefont
+  {Rose}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Touchette}},
+  \bibinfo {author} {\bibfnamefont {I.}~\bibnamefont {Lesanovsky}},\ and\
+  \bibinfo {author} {\bibfnamefont {J.~P.}\ \bibnamefont {Garrahan}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical Review
+  E}\ }\textbf {\bibinfo {volume} {98}} (\bibinfo {year} {2018})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Bar-Gill}\ \emph {et~al.}(2013)\citenamefont
   {Bar-Gill}, \citenamefont {Pham}, \citenamefont {Jarmola}, \citenamefont
   {Budker},\ and\ \citenamefont {Walsworth}}]{BarGill2013}%

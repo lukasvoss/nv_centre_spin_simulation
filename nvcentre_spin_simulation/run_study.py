@@ -32,14 +32,19 @@ from .interacting_experiments import (
 )
 from .nonequilibrium_analysis import (
     analyze_disorder_averaged_coherence,
+    analyze_multi_sequence_coherence,
     analyze_pulse_sequence_drift,
+    analyze_solver_t2_bias,
     build_nonequilibrium_paper_report,
     build_nonequilibrium_report,
     save_bath_size_scaling_plot,
+    save_cluster_convergence_plot,
     save_coupling_strength_table,
     save_disorder_coherence_exponent_plot,
     save_entanglement_vs_cycle_plot,
     save_lambda_sensitivity_vs_bath_size_plot,
+    save_multi_sequence_exponent_plot,
+    save_multipartite_entanglement_plot,
     save_nonequilibrium_benchmark_plot,
     save_nonequilibrium_inference_plot,
     save_nonequilibrium_metastability_plot,
@@ -52,22 +57,33 @@ from .nonequilibrium_analysis import (
     save_nonequilibrium_report_json,
     save_nonequilibrium_report_markdown,
     save_nonequilibrium_scaling_plot,
+    save_null_model_entanglement_plot,
     save_nv_bath_entanglement_plot,
     save_physical_units_comparison_plot,
+    save_secular_comparison_plot,
     save_sequence_drift_plot,
     save_solver_differentiation_plot,
+    save_solver_t2_bias_plot,
+    save_three_way_comparison_plot,
+    save_trajectory_convergence_plot,
 )
 from .nonequilibrium_experiments import (
     run_bath_state_inference_scan,
     run_breuer_cce_benchmark,
+    run_cluster_convergence_scan,
     run_disorder_averaged_coherence_scan,
     run_hyperpolarization_scan,
     run_metastability_scan,
+    run_multi_sequence_coherence_scan,
     run_nonequilibrium_paper_dataset,
     run_nonequilibrium_robustness_scan,
     run_nonequilibrium_scaling_scan,
+    run_null_model_entanglement_scan,
     run_pulse_sequence_drift_scan,
+    run_pycce_benchmark_scan,
     run_reset_rate_phase_scan,
+    run_secular_comparison_scan,
+    run_trajectory_convergence_scan,
     save_nonequilibrium_experiment_json,
 )
 
@@ -300,20 +316,19 @@ def main() -> int:
 
     if study == "nonequilibrium-disorder-coherence":
         result = _load_or_run_json_study(manifest, runner=run_disorder_averaged_coherence_scan)
+        analysis = analyze_disorder_averaged_coherence(result)
         if "plot_out" in manifest:
-            analysis = analyze_disorder_averaged_coherence(result)
             save_disorder_coherence_exponent_plot(analysis, Path(manifest["plot_out"]))
         if "solver_differentiation_plot_out" in manifest:
-            analysis = analyze_disorder_averaged_coherence(result)
             save_solver_differentiation_plot(analysis, Path(manifest["solver_differentiation_plot_out"]))
         if "lambda_sensitivity_plot_out" in manifest:
-            analysis = analyze_disorder_averaged_coherence(result)
             save_lambda_sensitivity_vs_bath_size_plot(analysis, Path(manifest["lambda_sensitivity_plot_out"]))
         if "physical_units_plot_out" in manifest:
-            analysis = analyze_disorder_averaged_coherence(result)
             save_physical_units_comparison_plot(analysis, Path(manifest["physical_units_plot_out"]))
         if "coupling_table_out" in manifest:
             save_coupling_strength_table(Path(manifest["coupling_table_out"]))
+        if "solver_t2_bias_plot_out" in manifest:
+            save_solver_t2_bias_plot(analysis, Path(manifest["solver_t2_bias_plot_out"]))
         print(f"Saved disorder-averaged coherence scan to {manifest['json_out']}")
         return 0
 
@@ -326,6 +341,49 @@ def main() -> int:
         if "nv_bath_entanglement_plot_out" in manifest:
             save_nv_bath_entanglement_plot(metastability, Path(manifest["nv_bath_entanglement_plot_out"]))
         print(f"Saved bath size scaling analysis.")
+        return 0
+
+    if study == "trajectory-convergence":
+        result = _load_or_run_json_study(manifest, runner=run_trajectory_convergence_scan)
+        if "plot_out" in manifest:
+            save_trajectory_convergence_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved trajectory convergence study to {manifest['json_out']}")
+        return 0
+
+    if study == "null-model-entanglement":
+        result = _load_or_run_json_study(manifest, runner=run_null_model_entanglement_scan)
+        if "plot_out" in manifest:
+            save_null_model_entanglement_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved null-model entanglement study to {manifest['json_out']}")
+        return 0
+
+    if study == "cluster-convergence":
+        result = _load_or_run_json_study(manifest, runner=run_cluster_convergence_scan)
+        if "plot_out" in manifest:
+            save_cluster_convergence_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved cluster convergence study to {manifest['json_out']}")
+        return 0
+
+    if study == "multi-sequence-coherence":
+        result = _load_or_run_json_study(manifest, runner=run_multi_sequence_coherence_scan)
+        analysis = analyze_multi_sequence_coherence(result)
+        if "plot_out" in manifest:
+            save_multi_sequence_exponent_plot(analysis, Path(manifest["plot_out"]))
+        print(f"Saved multi-sequence coherence study to {manifest['json_out']}")
+        return 0
+
+    if study == "pycce-benchmark":
+        result = _load_or_run_json_study(manifest, runner=run_pycce_benchmark_scan)
+        if "plot_out" in manifest:
+            save_three_way_comparison_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved PyCCE benchmark to {manifest['json_out']}")
+        return 0
+
+    if study == "secular-comparison":
+        result = _load_or_run_json_study(manifest, runner=run_secular_comparison_scan)
+        if "plot_out" in manifest:
+            save_secular_comparison_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved secular comparison study to {manifest['json_out']}")
         return 0
 
     raise ValueError(f"Unsupported study type {study!r}.")

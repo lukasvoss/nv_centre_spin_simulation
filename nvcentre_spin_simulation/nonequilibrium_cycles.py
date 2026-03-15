@@ -20,6 +20,8 @@ class BathStateDescriptor:
     mean_linear_entropy_proxy: float
     correlation_weight_proxy: float
     bath_entanglement_negativity: float = 0.0
+    three_tangle: float | None = None
+    min_bipartite_negativity: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -78,6 +80,8 @@ class ExactNonequilibriumCycleResult:
     cumulative_log_success_probability: float
     final_bath_state: np.ndarray
     nv_bath_linear_entropy: np.ndarray | None = None
+    post_cycle_three_tangle: np.ndarray | None = None
+    post_cycle_min_bipartite_negativity: np.ndarray | None = None
 
 
 def _expectation(state: np.ndarray, operator: np.ndarray) -> complex:
@@ -107,6 +111,100 @@ def _partial_transpose_negativity(rho_4x4: np.ndarray) -> float:
     rho_t = rho_4x4.reshape(2, 2, 2, 2).transpose(0, 3, 2, 1).reshape(4, 4)
     eigenvalues = np.linalg.eigvalsh(rho_t)
     return float(np.sum(np.abs(eigenvalues[eigenvalues < -1e-15])))
+
+
+def _concurrence_2qubit(rho_4x4: np.ndarray) -> float:
+    """Compute the concurrence of a 4x4 two-qubit density matrix via the Wootters formula."""
+    sigma_y = np.array([[0, -1j], [1j, 0]], dtype=np.complex128)
+    yy = np.kron(sigma_y, sigma_y)
+    rho_tilde = yy @ rho_4x4.conj() @ yy
+    product = rho_4x4 @ rho_tilde
+    eigenvalues = np.sort(np.real(np.linalg.eigvals(product)))[::-1]
+    eigenvalues = np.clip(eigenvalues, 0.0, None)
+    sqrt_eigenvalues = np.sqrt(eigenvalues)
+    concurrence = max(0.0, sqrt_eigenvalues[0] - sqrt_eigenvalues[1] - sqrt_eigenvalues[2] - sqrt_eigenvalues[3])
+    return float(concurrence)
+
+
+def _concurrence_bipartite(state: np.ndarray, n_sites: int, i: int, j: int) -> float:
+    """Concurrence of the reduced density matrix for spins i and j."""
+    rho_ij = _two_spin_reduced_density(state, i, j, n_sites)
+    return _concurrence_2qubit(rho_ij)
+
+
+def _concurrence_1_vs_rest(state: np.ndarray, qubit_index: int, n_sites: int) -> float:
+    """Concurrence of qubit_index vs all other qubits (bipartition into 1 vs n-1).
+
+    For a pure state |psi>, C_A(BC) = 2*sqrt(det(rho_A)).
+    """
+    rho_a = _single_spin_density_from_bath_state(state, qubit_index, n_sites)
+    det_val = float(np.real(np.linalg.det(rho_a)))
+    det_val = max(0.0, det_val)
+    return 2.0 * np.sqrt(det_val)
+
+
+def _three_tangle(state_3qubit: np.ndarray) -> float:
+    """Three-tangle (residual entanglement) for a pure 3-qubit state.
+
+    tau = C_A(BC)^2 - C_AB^2 - C_AC^2  (Coffman-Kundu-Wootters 2000).
+    """
+    if state_3qubit.size != 8:
+        return 0.0
+    norm_sq = float(np.real(state_3qubit.conj() @ state_3qubit))
+    if norm_sq < 1e-30:
+        return 0.0
+    state = state_3qubit / np.sqrt(norm_sq)
+    c_a_bc = _concurrence_1_vs_rest(state, 0, 3)
+    c_ab = _concurrence_bipartite(state, 3, 0, 1)
+    c_ac = _concurrence_bipartite(state, 3, 0, 2)
+    tau = c_a_bc ** 2 - c_ab ** 2 - c_ac ** 2
+    return max(0.0, float(tau))
+
+
+def _bipartite_negativity(state: np.ndarray, n_sites: int, partition_a: tuple[int, ...]) -> float:
+    """Negativity for a bipartition of a pure state into partition_a vs complement."""
+    dim_a = 2 ** len(partition_a)
+    dim_b = 2 ** (n_sites - len(partition_a))
+    # Reorder axes so partition_a indices come first
+    complement = tuple(i for i in range(n_sites) if i not in partition_a)
+    axes_order = list(partition_a) + list(complement)
+    tensor = state.reshape((2,) * n_sites)
+    tensor = np.transpose(tensor, axes_order)
+    mat = tensor.reshape(dim_a, dim_b)
+    norm_sq = float(np.real(state.conj() @ state))
+    if norm_sq < 1e-30:
+        return 0.0
+    rho_ab = np.outer(state, state.conj()) / norm_sq
+    # For a pure state, negativity from the bipartition = (sum of singular values - 1) / 2
+    singular_values = np.linalg.svd(mat / np.sqrt(norm_sq), compute_uv=False)
+    # Negativity = (trace_norm(rho^PT) - 1) / 2
+    # For a pure state, trace_norm(rho^PT) = (sum_i s_i)^2 where s_i are singular values
+    # Actually, use: negativity = sum_i (s_i^2 - 1 indicator) ... no, compute directly.
+    # Direct: form the reduced density matrix and compute its negativity via partial transpose.
+    rho_bipartite = (mat @ mat.conj().T) / norm_sq  # rho_A
+    # For pure state, negativity of bipartition = sum of (|lambda| for negative lambda of rho^PT)
+    # But rho^PT for the full pure state is more complex. Use the tensor product structure.
+    # Simpler: build the 2^n x 2^n rho matrix and partial transpose over the A partition.
+    full_tensor = np.outer(state, state.conj()) / norm_sq
+    # Reshape as (dim_a, dim_b, dim_a, dim_b) after reordering
+    reordered = state.reshape((2,) * n_sites)
+    reordered = np.transpose(reordered, axes_order).reshape(-1)
+    rho_full = np.outer(reordered, reordered.conj()) / norm_sq
+    rho_reshaped = rho_full.reshape(dim_a, dim_b, dim_a, dim_b)
+    rho_pt = rho_reshaped.transpose(2, 1, 0, 3).reshape(dim_a * dim_b, dim_a * dim_b)
+    eigenvalues = np.linalg.eigvalsh(rho_pt)
+    return float(np.sum(np.abs(eigenvalues[eigenvalues < -1e-15])))
+
+
+def _min_bipartite_negativity(state: np.ndarray, n_sites: int) -> float:
+    """Minimum bipartite negativity across all single-spin-vs-rest bipartitions."""
+    if n_sites < 2:
+        return 0.0
+    negativities = []
+    for i in range(n_sites):
+        neg = _bipartite_negativity(state, n_sites, (i,))
+        negativities.append(neg)
+    return float(min(negativities))
 
 
 def _compute_mean_entanglement_negativity_from_cluster_state(
@@ -210,12 +308,20 @@ def compute_bath_state_descriptor_from_bath_state(
         cluster_polarizations.append(float(np.mean(cluster_spin_polarizations)))
     mean_entropy = float(np.mean(spin_entropies)) if spin_entropies else 0.0
     mean_negativity = _compute_mean_entanglement_negativity_from_bath_state(bath_state, model.n_bath)
+    three_tangle_val = None
+    min_bip_neg = 0.0
+    if model.n_bath >= 3:
+        min_bip_neg = _min_bipartite_negativity(bath_state, model.n_bath)
+        if model.n_bath == 3:
+            three_tangle_val = _three_tangle(bath_state)
     return BathStateDescriptor(
         total_polarization_z=float(np.mean(spin_polarizations)) if spin_polarizations else 0.0,
         cluster_polarizations_z=np.array(cluster_polarizations, dtype=float),
         mean_linear_entropy_proxy=mean_entropy,
         correlation_weight_proxy=mean_entropy,
         bath_entanglement_negativity=mean_negativity,
+        three_tangle=three_tangle_val,
+        min_bipartite_negativity=min_bip_neg,
     )
 
 
@@ -517,6 +623,8 @@ def run_exact_nonequilibrium_cycles(
     post_bath_entropy = np.zeros(n_cycles)
     post_bath_correlation = np.zeros(n_cycles)
     post_bath_entanglement = np.zeros(n_cycles)
+    post_three_tangle = np.zeros(n_cycles) if model.n_bath == 3 else None
+    post_min_bip_neg = np.zeros(n_cycles) if model.n_bath >= 3 else None
     post_cluster_polarization = np.zeros((n_cycles, len(interacting_model.clusters)))
     keep_probability = np.zeros(n_cycles)
     nv_bath_entropy = np.zeros(n_cycles)
@@ -560,6 +668,10 @@ def run_exact_nonequilibrium_cycles(
         post_bath_entropy[cycle_index] = descriptor.mean_linear_entropy_proxy
         post_bath_correlation[cycle_index] = descriptor.correlation_weight_proxy
         post_bath_entanglement[cycle_index] = descriptor.bath_entanglement_negativity
+        if post_three_tangle is not None and descriptor.three_tangle is not None:
+            post_three_tangle[cycle_index] = descriptor.three_tangle
+        if post_min_bip_neg is not None:
+            post_min_bip_neg[cycle_index] = descriptor.min_bipartite_negativity
         post_cluster_polarization[cycle_index] = descriptor.cluster_polarizations_z
 
     return ExactNonequilibriumCycleResult(
@@ -578,4 +690,6 @@ def run_exact_nonequilibrium_cycles(
         cumulative_log_success_probability=cumulative_log_probability,
         final_bath_state=bath_state,
         nv_bath_linear_entropy=nv_bath_entropy,
+        post_cycle_three_tangle=post_three_tangle,
+        post_cycle_min_bipartite_negativity=post_min_bip_neg,
     )

@@ -1,0 +1,20 @@
+{
+  "study": "secular-comparison",
+  "json_out": "docs/secular-comparison.json",
+  "plot_out": "paper/figures/secular-comparison.png",
+  "skip_existing": false,
+  "parameters": {
+    "n_bath": 3,
+    "bath_seed": 0,
+    "B_z_values": [0.001, 0.01, 0.05, 0.1, 0.5, 1.0],
+    "r_min": 5.0,
+    "r_max": 15.0,
+    "lambda_bb": 1.0,
+    "dt": 0.05,
+    "t_max": 5.0,
+    "n_cycles": 5,
+    "sequence": "ramsey",
+    "exact_n_bath_max": 4,
+    "freq_unit_hz": 1e5
+  }
+}

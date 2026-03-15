@@ -76,6 +76,8 @@ def _exact_record(exact: ExactNonequilibriumCycleResult) -> dict[str, Any]:
         "post_cycle_bath_entanglement_negativity": exact.post_cycle_bath_entanglement_negativity.tolist(),
         "keep_probability": exact.keep_probability.tolist(),
         "nv_bath_linear_entropy": exact.nv_bath_linear_entropy.tolist() if exact.nv_bath_linear_entropy is not None else None,
+        "post_cycle_three_tangle": exact.post_cycle_three_tangle.tolist() if exact.post_cycle_three_tangle is not None else None,
+        "post_cycle_min_bipartite_negativity": exact.post_cycle_min_bipartite_negativity.tolist() if exact.post_cycle_min_bipartite_negativity is not None else None,
         "cumulative_log_success_probability": exact.cumulative_log_success_probability,
         "metrics": compute_nonequilibrium_cycle_metrics(
             exact.cycle_indices,
@@ -1356,6 +1358,497 @@ def run_disorder_averaged_coherence_scan(
         "cluster_sizes": cluster_sizes,
         "dt": dt,
         "t_max": t_max,
+        "records": records,
+    }
+
+
+def run_trajectory_convergence_scan(
+    *,
+    n_bath: int,
+    bath_seed: int,
+    sample_counts: list[int],
+    n_repeats: int,
+    n_cycles: int,
+    r_min: float,
+    r_max: float,
+    lambda_bb: float = 1.0,
+    dt: float = 0.05,
+    t_max: float = 5.0,
+    sequence: str = "ramsey",
+    cluster_max_size: int = 2,
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Run trajectory convergence study: vary sample count, repeat for statistics."""
+    records = []
+    for sample_count in sample_counts:
+        repeat_records = []
+        for repeat_idx in range(n_repeats):
+            model = build_nonequilibrium_bath_model(
+                n_bath, r_min, r_max,
+                seed=bath_seed, dt=dt, t_max=t_max,
+                lambda_bb=lambda_bb, cluster_max_size=cluster_max_size,
+                sequence=sequence, freq_unit_hz=freq_unit_hz,
+                reset_protocol=ResetProtocol(reset_probability=1.0),
+                measurement_protocol=MeasurementProtocol(
+                    mode="conditioned_projective", kept_outcome_label="ms0",
+                ),
+            )
+            traj_seed = 500_000 + 1000 * repeat_idx + sample_count
+            ensemble = run_clustered_breuer_cycle_ensemble(
+                model, n_cycles=n_cycles, n_samples=sample_count,
+                seed=traj_seed, solver="jump",
+            )
+            final_pol = float(ensemble.post_cycle_bath_polarization_z[-1])
+            final_coh = float(ensemble.pre_measurement_coherence[-1])
+            peak_neg = float(np.max(ensemble.post_cycle_bath_entanglement_negativity))
+            repeat_records.append({
+                "repeat": repeat_idx,
+                "final_polarization": final_pol,
+                "final_coherence": final_coh,
+                "peak_negativity": peak_neg,
+            })
+        records.append({
+            "sample_count": sample_count,
+            "repeats": repeat_records,
+            "mean_final_polarization": float(np.mean([r["final_polarization"] for r in repeat_records])),
+            "std_final_polarization": float(np.std([r["final_polarization"] for r in repeat_records])),
+            "mean_final_coherence": float(np.mean([r["final_coherence"] for r in repeat_records])),
+            "std_final_coherence": float(np.std([r["final_coherence"] for r in repeat_records])),
+            "mean_peak_negativity": float(np.mean([r["peak_negativity"] for r in repeat_records])),
+            "std_peak_negativity": float(np.std([r["peak_negativity"] for r in repeat_records])),
+        })
+    return {
+        "study": "trajectory-convergence",
+        "n_bath": n_bath,
+        "bath_seed": bath_seed,
+        "sample_counts": sample_counts,
+        "n_repeats": n_repeats,
+        "n_cycles": n_cycles,
+        "records": records,
+    }
+
+
+def run_null_model_entanglement_scan(
+    *,
+    n_bath_values: list[int],
+    bath_seeds: list[int],
+    coupling_scales: list[float],
+    n_cycles: int,
+    r_min: float,
+    r_max: float,
+    lambda_bb: float = 1.0,
+    dt: float = 0.05,
+    t_max: float = 5.0,
+    sequence: str = "ramsey",
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Run entanglement scan with and without NV-bath coupling (null model control)."""
+    from .nonequilibrium_cycles import run_exact_nonequilibrium_cycles
+
+    records = []
+    for n_bath in n_bath_values:
+        for bath_seed in bath_seeds:
+            for scale in coupling_scales:
+                model = build_nonequilibrium_bath_model(
+                    n_bath, r_min, r_max,
+                    seed=bath_seed, dt=dt, t_max=t_max,
+                    lambda_bb=lambda_bb, cluster_max_size=max(1, n_bath),
+                    sequence=sequence, freq_unit_hz=freq_unit_hz,
+                    nv_bath_coupling_scale=scale,
+                    reset_protocol=ResetProtocol(reset_probability=1.0),
+                    measurement_protocol=MeasurementProtocol(
+                        mode="conditioned_projective", kept_outcome_label="ms0",
+                    ),
+                )
+                if n_bath <= exact_n_bath_max:
+                    exact = run_exact_nonequilibrium_cycles(
+                        model, n_cycles=n_cycles, max_n_bath=exact_n_bath_max,
+                    )
+                    negativities = exact.post_cycle_bath_entanglement_negativity.tolist()
+                    polarizations = exact.post_cycle_bath_polarization_z.tolist()
+                else:
+                    ensemble = run_clustered_breuer_cycle_ensemble(
+                        model, n_cycles=n_cycles, n_samples=64,
+                        seed=600_000 + bath_seed, solver="jump",
+                    )
+                    negativities = ensemble.post_cycle_bath_entanglement_negativity.tolist()
+                    polarizations = ensemble.post_cycle_bath_polarization_z.tolist()
+                records.append({
+                    "n_bath": n_bath,
+                    "bath_seed": bath_seed,
+                    "coupling_scale": scale,
+                    "negativities": negativities,
+                    "polarizations": polarizations,
+                    "peak_negativity": float(np.max(negativities)),
+                    "mean_negativity": float(np.mean(negativities)),
+                })
+    return {
+        "study": "null-model-entanglement",
+        "n_bath_values": n_bath_values,
+        "bath_seeds": bath_seeds,
+        "coupling_scales": coupling_scales,
+        "n_cycles": n_cycles,
+        "records": records,
+    }
+
+
+def run_cluster_convergence_scan(
+    *,
+    n_bath_values: list[int],
+    cluster_sizes: list[int],
+    bath_seeds: list[int],
+    r_min: float,
+    r_max: float,
+    B_z: float = 0.0,
+    dt: float = 1e-2,
+    t_max: float = 5.0,
+    sequence: str = "ramsey",
+    lambda_bb: float = 1.0,
+    n_samples: int = 64,
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Sweep cluster sizes k for each N, compare T2(k)/T2(exact)."""
+    from .interacting_bath_model import build_interacting_bath_model
+    from .interacting_exact import propagate_exact_interacting_observables
+    from .clustered_breuer import run_clustered_breuer_ensemble
+    from .nonequilibrium_analysis import fit_stretched_exponential
+
+    records = []
+    for n_bath in n_bath_values:
+        for bath_seed in bath_seeds:
+            exact_t2 = None
+            if n_bath <= exact_n_bath_max:
+                model_exact = build_interacting_bath_model(
+                    n_bath, r_min, r_max,
+                    B_z=B_z, seed=bath_seed,
+                    dt=dt, t_max=t_max,
+                    lambda_bb=lambda_bb,
+                    cluster_max_size=max(cluster_sizes),
+                    sequence=sequence,
+                    freq_unit_hz=freq_unit_hz,
+                )
+                exact = propagate_exact_interacting_observables(
+                    model_exact, max_n_bath=exact_n_bath_max,
+                )
+                times = exact.times
+                fit = fit_stretched_exponential(times, exact.coherence_0m1)
+                exact_t2 = fit["T2"]
+
+            for k in cluster_sizes:
+                if k > n_bath:
+                    continue
+                model_approx = build_interacting_bath_model(
+                    n_bath, r_min, r_max,
+                    B_z=B_z, seed=bath_seed,
+                    dt=dt, t_max=t_max,
+                    lambda_bb=lambda_bb,
+                    cluster_max_size=k,
+                    sequence=sequence,
+                    freq_unit_hz=freq_unit_hz,
+                )
+                ensemble = run_clustered_breuer_ensemble(
+                    model_approx,
+                    n_samples=n_samples,
+                    seed=700_000 + 1000 * bath_seed + 100 * n_bath + k,
+                    solver="jump",
+                    workers=1,
+                )
+                approx_times = np.linspace(0.0, model_approx.t_max, model_approx.n_steps + 1)
+                approx_coherence = np.abs(ensemble.mean_rho_0m1)
+                fit_approx = fit_stretched_exponential(approx_times, approx_coherence)
+                t2_ratio = None
+                if exact_t2 is not None and np.isfinite(exact_t2) and exact_t2 > 1e-30 and np.isfinite(fit_approx["T2"]):
+                    t2_ratio = fit_approx["T2"] / exact_t2
+                records.append({
+                    "n_bath": n_bath,
+                    "bath_seed": bath_seed,
+                    "cluster_max_size": k,
+                    "exact_t2": exact_t2,
+                    "approx_t2": fit_approx["T2"],
+                    "approx_n": fit_approx["n"],
+                    "t2_ratio": t2_ratio,
+                })
+    return {
+        "study": "cluster-convergence",
+        "n_bath_values": n_bath_values,
+        "cluster_sizes": cluster_sizes,
+        "bath_seeds": bath_seeds,
+        "records": records,
+    }
+
+
+def run_multi_sequence_coherence_scan(
+    *,
+    sequences: list[str],
+    n_bath_values: list[int],
+    bath_seeds: list[int],
+    lambda_values: list[float],
+    r_min: float,
+    r_max: float,
+    B_z: float = 0.0,
+    dt: float = 1e-2,
+    t_max: float = 5.0,
+    cluster_sizes: list[int] | None = None,
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Run coherence study for multiple sequences, collect fits per sequence."""
+    from .nonequilibrium_analysis import fit_stretched_exponential
+
+    records = []
+    for n_bath in n_bath_values:
+        for bath_seed in bath_seeds:
+            for lambda_bb in lambda_values:
+                seq_results = []
+                for seq in sequences:
+                    scan = run_disorder_averaged_coherence_scan(
+                        n_bath_values=[n_bath],
+                        bath_seeds=[bath_seed],
+                        lambda_values=[lambda_bb],
+                        r_min=r_min,
+                        r_max=r_max,
+                        B_z=B_z,
+                        dt=dt,
+                        t_max=t_max,
+                        sequence=seq,
+                        cluster_sizes=cluster_sizes,
+                        exact_n_bath_max=exact_n_bath_max,
+                        freq_unit_hz=freq_unit_hz,
+                    )
+                    rec = scan["records"][0] if scan["records"] else {}
+                    fit_data = None
+                    if rec.get("exact") is not None:
+                        times = np.array(rec["exact"]["times"], dtype=float)
+                        coherence = np.array(rec["exact"]["coherence"], dtype=float)
+                        fit_data = fit_stretched_exponential(times, coherence)
+                    elif rec.get("approximations"):
+                        approx = rec["approximations"][0]
+                        times = np.array(approx["times"], dtype=float)
+                        coherence = np.array(approx["coherence"], dtype=float)
+                        fit_data = fit_stretched_exponential(times, coherence)
+                    seq_results.append({
+                        "sequence": seq,
+                        "fit": _jsonable(fit_data) if fit_data else None,
+                        "record": rec,
+                    })
+                records.append({
+                    "n_bath": n_bath,
+                    "bath_seed": bath_seed,
+                    "lambda_bb": lambda_bb,
+                    "sequence_results": seq_results,
+                })
+    return {
+        "study": "multi-sequence-coherence",
+        "sequences": sequences,
+        "n_bath_values": n_bath_values,
+        "bath_seeds": bath_seeds,
+        "lambda_values": lambda_values,
+        "records": records,
+    }
+
+
+def run_pycce_benchmark_scan(
+    *,
+    n_bath_values: list[int],
+    bath_seeds: list[int],
+    gcce_orders: list[int],
+    sequence: str = "ramsey",
+    r_min: float = 5.0,
+    r_max: float = 15.0,
+    B_z: float = 0.05,
+    dt: float = 1e-2,
+    t_max: float = 5.0,
+    lambda_bb: float = 1.0,
+    cluster_sizes: list[int] | None = None,
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Run exact vs clustered Breuer vs gCCE comparison."""
+    from .interacting_bath_model import build_interacting_bath_model
+    from .interacting_exact import propagate_exact_interacting_observables
+    from .clustered_breuer import run_clustered_breuer_ensemble
+    from .nonequilibrium_analysis import fit_stretched_exponential
+
+    cluster_sizes = cluster_sizes or [1, 2]
+    records = []
+    for n_bath in n_bath_values:
+        for bath_seed in bath_seeds:
+            rec: dict[str, Any] = {
+                "n_bath": n_bath,
+                "bath_seed": bath_seed,
+                "exact": None,
+                "approximations": [],
+                "pycce": None,
+            }
+            # Exact
+            if n_bath <= exact_n_bath_max:
+                model_exact = build_interacting_bath_model(
+                    n_bath, r_min, r_max,
+                    B_z=B_z, seed=bath_seed,
+                    dt=dt, t_max=t_max,
+                    lambda_bb=lambda_bb,
+                    cluster_max_size=max(cluster_sizes),
+                    sequence=sequence,
+                    freq_unit_hz=freq_unit_hz,
+                )
+                exact = propagate_exact_interacting_observables(
+                    model_exact, max_n_bath=exact_n_bath_max,
+                )
+                fit = fit_stretched_exponential(exact.times, exact.coherence_0m1)
+                rec["exact"] = {
+                    "times": exact.times.tolist(),
+                    "coherence": exact.coherence_0m1.tolist(),
+                    "fit": _jsonable(fit),
+                }
+            # Clustered Breuer
+            for k in cluster_sizes:
+                if k > n_bath:
+                    continue
+                model_approx = build_interacting_bath_model(
+                    n_bath, r_min, r_max,
+                    B_z=B_z, seed=bath_seed,
+                    dt=dt, t_max=t_max,
+                    lambda_bb=lambda_bb,
+                    cluster_max_size=k,
+                    sequence=sequence,
+                    freq_unit_hz=freq_unit_hz,
+                )
+                ensemble = run_clustered_breuer_ensemble(
+                    model_approx,
+                    n_samples=64,
+                    seed=800_000 + 1000 * bath_seed + 100 * n_bath + k,
+                    solver="jump",
+                    workers=1,
+                )
+                approx_times = np.linspace(0.0, model_approx.t_max, model_approx.n_steps + 1)
+                approx_coherence = np.abs(ensemble.mean_rho_0m1)
+                fit_approx = fit_stretched_exponential(approx_times, approx_coherence)
+                rec["approximations"].append({
+                    "cluster_max_size": k,
+                    "label": f"Cluster-{k}",
+                    "times": approx_times.tolist(),
+                    "coherence": approx_coherence.tolist(),
+                    "fit": _jsonable(fit_approx),
+                })
+            # PyCCE
+            try:
+                from .pycce_adapter import run_pycce_coherence
+                model_base = build_interacting_bath_model(
+                    n_bath, r_min, r_max,
+                    B_z=B_z, seed=bath_seed,
+                    dt=dt, t_max=t_max,
+                    lambda_bb=lambda_bb,
+                    cluster_max_size=1,
+                    sequence=sequence,
+                    freq_unit_hz=freq_unit_hz,
+                )
+                bath_config = model_base.base_model.bath_config
+                n_points = model_base.n_steps + 1
+                for order in gcce_orders:
+                    pycce_result = run_pycce_coherence(
+                        bath_config, B_z, order, sequence, t_max, n_points, freq_unit_hz,
+                    )
+                    pycce_times = np.array(pycce_result["times"], dtype=float)
+                    pycce_coherence = np.array(pycce_result["coherence"], dtype=float)
+                    fit_pycce = fit_stretched_exponential(pycce_times, pycce_coherence)
+                    rec["pycce"] = {
+                        "order": order,
+                        "times": pycce_times.tolist(),
+                        "coherence": pycce_coherence.tolist(),
+                        "fit": _jsonable(fit_pycce),
+                    }
+            except ImportError:
+                pass  # PyCCE not installed
+            records.append(rec)
+    return {
+        "study": "pycce-benchmark",
+        "n_bath_values": n_bath_values,
+        "bath_seeds": bath_seeds,
+        "gcce_orders": gcce_orders,
+        "sequence": sequence,
+        "records": records,
+    }
+
+
+def run_secular_comparison_scan(
+    *,
+    n_bath: int,
+    bath_seed: int,
+    B_z_values: list[float],
+    r_min: float = 5.0,
+    r_max: float = 15.0,
+    lambda_bb: float = 1.0,
+    dt: float = 0.05,
+    t_max: float = 5.0,
+    n_cycles: int = 5,
+    sequence: str = "ramsey",
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Run exact propagation with secular=True vs secular=False for each B_z."""
+    from .interacting_bath_model import build_interacting_bath_model
+    from .interacting_exact import propagate_exact_interacting_observables
+
+    records = []
+    for B_z in B_z_values:
+        rec: dict[str, Any] = {"B_z": B_z, "secular": {}, "nonsecular": {}}
+        for secular in [True, False]:
+            model = build_interacting_bath_model(
+                n_bath, r_min, r_max,
+                B_z=B_z, seed=bath_seed,
+                dt=dt, t_max=t_max,
+                lambda_bb=lambda_bb,
+                cluster_max_size=max(1, n_bath),
+                sequence=sequence,
+                freq_unit_hz=freq_unit_hz,
+                secular_approximation=secular,
+            )
+            if n_bath <= exact_n_bath_max:
+                ne_model = build_nonequilibrium_bath_model(
+                    n_bath, r_min, r_max,
+                    B_z=B_z, seed=bath_seed,
+                    dt=dt, t_max=t_max,
+                    lambda_bb=lambda_bb,
+                    cluster_max_size=max(1, n_bath),
+                    sequence=sequence,
+                    freq_unit_hz=freq_unit_hz,
+                    reset_protocol=ResetProtocol(reset_probability=1.0),
+                    measurement_protocol=MeasurementProtocol(
+                        mode="conditioned_projective", kept_outcome_label="ms0",
+                    ),
+                )
+                # Override the interacting model with the one that has the correct secular setting
+                ne_model = NonequilibriumBathModel(
+                    interacting_model=model,
+                    reset_protocol=ne_model.reset_protocol,
+                    measurement_protocol=ne_model.measurement_protocol,
+                    cycle_protocol=ne_model.cycle_protocol,
+                    prepare_state=ne_model.prepare_state,
+                    reset_target_state=ne_model.reset_target_state,
+                    initial_factor_states=ne_model.initial_factor_states,
+                    initial_bath_state=ne_model.initial_bath_state,
+                    measurement_projector=ne_model.measurement_projector,
+                    phase_flip_operator=ne_model.phase_flip_operator,
+                )
+                exact = run_exact_nonequilibrium_cycles(
+                    ne_model, n_cycles=n_cycles, max_n_bath=exact_n_bath_max,
+                )
+                key = "secular" if secular else "nonsecular"
+                rec[key] = {
+                    "final_coherence": float(exact.pre_measurement_coherence[-1]),
+                    "peak_negativity": float(np.max(exact.post_cycle_bath_entanglement_negativity)),
+                    "coherence": exact.pre_measurement_coherence.tolist(),
+                    "negativity": exact.post_cycle_bath_entanglement_negativity.tolist(),
+                }
+        records.append(rec)
+    return {
+        "study": "secular-comparison",
+        "n_bath": n_bath,
+        "bath_seed": bath_seed,
+        "B_z_values": B_z_values,
         "records": records,
     }
 

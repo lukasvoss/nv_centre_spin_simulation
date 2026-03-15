@@ -1,0 +1,443 @@
+{
+  "study": "trajectory-convergence",
+  "n_bath": 3,
+  "bath_seed": 0,
+  "sample_counts": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "n_repeats": 10,
+  "n_cycles": 8,
+  "records": [
+    {
+      "sample_count": 16,
+      "repeats": [
+        {
+          "repeat": 0,
+          "final_polarization": 0.29003147677784247,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 1,
+          "final_polarization": -0.09167432398042108,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 2,
+          "final_polarization": 0.1744926374810769,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 3,
+          "final_polarization": 0.1179710165793534,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 4,
+          "final_polarization": 0.0021755717367282212,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 5,
+          "final_polarization": 0.2970851367975926,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 6,
+          "final_polarization": 0.15967869068474877,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 7,
+          "final_polarization": 0.16746012331202653,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 8,
+          "final_polarization": 0.22163195503920818,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 9,
+          "final_polarization": -0.2545720776022236,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        }
+      ],
+      "mean_final_polarization": 0.10842802068259323,
+      "std_final_polarization": 0.1658472425944243,
+      "mean_final_coherence": 0.0,
+      "std_final_coherence": 0.0,
+      "mean_peak_negativity": 0.2500000000000001,
+      "std_peak_negativity": 3.925231146709438e-17
+    },
+    {
+      "sample_count": 32,
+      "repeats": [
+        {
+          "repeat": 0,
+          "final_polarization": -0.007115328120461266,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 1,
+          "final_polarization": 0.06922582402164834,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 2,
+          "final_polarization": 0.14038157368611773,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 3,
+          "final_polarization": 0.007443987579809429,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 4,
+          "final_polarization": 0.24223211419922644,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 5,
+          "final_polarization": 0.017181952501057418,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000017
+        },
+        {
+          "repeat": 6,
+          "final_polarization": -0.2607093662262633,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 7,
+          "final_polarization": -0.16665132567264743,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 8,
+          "final_polarization": 0.10990063267019336,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 9,
+          "final_polarization": -0.0006230441873339046,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        }
+      ],
+      "mean_final_polarization": 0.01512670204513469,
+      "std_final_polarization": 0.13751700349879972,
+      "mean_final_coherence": 0.0,
+      "std_final_coherence": 0.0,
+      "mean_peak_negativity": 0.2500000000000001,
+      "std_peak_negativity": 6.798699777552591e-17
+    },
+    {
+      "sample_count": 64,
+      "repeats": [
+        {
+          "repeat": 0,
+          "final_polarization": 0.03951216050088907,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 1,
+          "final_polarization": -0.24256474938367945,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 2,
+          "final_polarization": 0.133833889682539,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 3,
+          "final_polarization": 0.05023040036042126,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 4,
+          "final_polarization": -0.05183653127161469,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 5,
+          "final_polarization": -0.21552425274827214,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 6,
+          "final_polarization": -0.011046350946305683,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 7,
+          "final_polarization": 0.033466100346766336,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 8,
+          "final_polarization": -0.11090097050864105,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 9,
+          "final_polarization": -0.3309013261276852,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        }
+      ],
+      "mean_final_polarization": -0.07057316300955825,
+      "std_final_polarization": 0.14254900995048925,
+      "mean_final_coherence": 0.0,
+      "std_final_coherence": 0.0,
+      "mean_peak_negativity": 0.25,
+      "std_peak_negativity": 4.965068306494546e-17
+    },
+    {
+      "sample_count": 128,
+      "repeats": [
+        {
+          "repeat": 0,
+          "final_polarization": 0.037952673420210546,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 1,
+          "final_polarization": 0.003764648121308816,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 2,
+          "final_polarization": -0.0065640415278066895,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 3,
+          "final_polarization": -0.2624261167680059,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 4,
+          "final_polarization": -0.0786080457651574,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 5,
+          "final_polarization": -0.07109354454924686,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 6,
+          "final_polarization": 0.26399941023008994,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 7,
+          "final_polarization": 0.027806488707041256,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 8,
+          "final_polarization": -0.04665727464381989,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 9,
+          "final_polarization": 0.03811112846328826,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        }
+      ],
+      "mean_final_polarization": -0.009371467431209795,
+      "std_final_polarization": 0.12442614400589896,
+      "mean_final_coherence": 0.0,
+      "std_final_coherence": 0.0,
+      "mean_peak_negativity": 0.25,
+      "std_peak_negativity": 6.568167990716596e-17
+    },
+    {
+      "sample_count": 256,
+      "repeats": [
+        {
+          "repeat": 0,
+          "final_polarization": -0.19805267879942,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 1,
+          "final_polarization": 0.14987525750415442,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 2,
+          "final_polarization": 0.12465999413350552,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 3,
+          "final_polarization": -0.15526317581491503,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 4,
+          "final_polarization": -0.25664339328630964,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 5,
+          "final_polarization": -0.13427003482101918,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 6,
+          "final_polarization": 0.2536649121668489,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 7,
+          "final_polarization": -0.059890165356704786,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000002
+        },
+        {
+          "repeat": 8,
+          "final_polarization": 0.13306103832657665,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 9,
+          "final_polarization": 0.3052430489676397,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        }
+      ],
+      "mean_final_polarization": 0.016238480302035653,
+      "std_final_polarization": 0.19010599513715787,
+      "mean_final_coherence": 0.0,
+      "std_final_coherence": 0.0,
+      "mean_peak_negativity": 0.2500000000000001,
+      "std_peak_negativity": 8.95090418262362e-17
+    },
+    {
+      "sample_count": 512,
+      "repeats": [
+        {
+          "repeat": 0,
+          "final_polarization": 0.02449640367407005,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.2500000000000001
+        },
+        {
+          "repeat": 1,
+          "final_polarization": 0.10536397283549476,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 2,
+          "final_polarization": 0.1510673603650899,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 3,
+          "final_polarization": -0.009484826682711764,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 4,
+          "final_polarization": 0.028320013696069075,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 5,
+          "final_polarization": -0.21508145329269057,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 6,
+          "final_polarization": -0.02727003341877471,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 7,
+          "final_polarization": 0.1652566722965873,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        },
+        {
+          "repeat": 8,
+          "final_polarization": -0.2304503624043521,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25
+        },
+        {
+          "repeat": 9,
+          "final_polarization": 0.08699131967295089,
+          "final_coherence": 0.0,
+          "peak_negativity": 0.25000000000000006
+        }
+      ],
+      "mean_final_polarization": 0.007920906674173276,
+      "std_final_polarization": 0.1302980731485666,
+      "mean_final_coherence": 0.0,
+      "std_final_coherence": 0.0,
+      "mean_peak_negativity": 0.25,
+      "std_peak_negativity": 5.551115123125783e-17
+    }
+  ]
+}

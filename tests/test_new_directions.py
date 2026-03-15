@@ -20,7 +20,10 @@ from nvcentre_spin_simulation.nonequilibrium_bath_model import (
     build_nonequilibrium_bath_model,
 )
 from nvcentre_spin_simulation.nonequilibrium_cycles import (
+    _concurrence_2qubit,
+    _min_bipartite_negativity,
     _partial_transpose_negativity,
+    _three_tangle,
     _two_spin_reduced_density,
     run_clustered_breuer_cycle_ensemble,
     run_exact_nonequilibrium_cycles,
@@ -233,6 +236,297 @@ class TestEntanglementInMetastabilityScan(unittest.TestCase):
         self.assertIn("post_cycle_bath_entanglement_negativity", approx)
         exact = record["exact"]
         self.assertIn("post_cycle_bath_entanglement_negativity", exact)
+
+
+class TestFitUncertainty(unittest.TestCase):
+    """A1: Verify fit_stretched_exponential returns uncertainty estimates."""
+
+    def test_fit_returns_uncertainty(self) -> None:
+        t = np.linspace(0.0, 5.0, 200)
+        coherence = np.exp(-(t / 2.0) ** 3.0)
+        fit = fit_stretched_exponential(t, coherence)
+        self.assertIn("T2_err", fit)
+        self.assertIn("n_err", fit)
+        self.assertGreater(fit["T2_err"], 0.0)
+        self.assertGreater(fit["n_err"], 0.0)
+        self.assertTrue(np.isfinite(fit["T2_err"]))
+        self.assertTrue(np.isfinite(fit["n_err"]))
+
+    def test_fit_bootstrap_ci(self) -> None:
+        t = np.linspace(0.0, 5.0, 200)
+        t2_true, n_true = 2.0, 3.0
+        coherence = np.exp(-(t / t2_true) ** n_true)
+        fit = fit_stretched_exponential(t, coherence, bootstrap_ci=True, n_bootstrap=200)
+        self.assertIn("T2_ci_lo", fit)
+        self.assertIn("T2_ci_hi", fit)
+        self.assertIn("n_ci_lo", fit)
+        self.assertIn("n_ci_hi", fit)
+        self.assertAlmostEqual(fit["T2_ci_lo"], t2_true, places=1)
+        self.assertAlmostEqual(fit["T2_ci_hi"], t2_true, places=1)
+        self.assertAlmostEqual(fit["n_ci_lo"], n_true, places=1)
+        self.assertAlmostEqual(fit["n_ci_hi"], n_true, places=1)
+        # CI should be narrow for clean synthetic data
+        self.assertLess(fit["T2_ci_hi"] - fit["T2_ci_lo"], 0.5)
+        self.assertLess(fit["n_ci_hi"] - fit["n_ci_lo"], 0.5)
+
+
+class TestDisorderAnalysisSeeds(unittest.TestCase):
+    """A2: Verify analyze_disorder_averaged_coherence reports seed-level variability."""
+
+    def test_analysis_includes_seed_stats(self) -> None:
+        scan = run_disorder_averaged_coherence_scan(
+            n_bath_values=[1],
+            bath_seeds=[0, 1],
+            lambda_values=[1.0],
+            r_min=5.0,
+            r_max=5.1,
+            dt=0.05,
+            t_max=0.5,
+            sequence="ramsey",
+            cluster_sizes=[1],
+            exact_n_bath_max=4,
+        )
+        analysis = analyze_disorder_averaged_coherence(scan)
+        for row in analysis["fit_rows"]:
+            self.assertIn("T2_err", row)
+            self.assertIn("n_err", row)
+            self.assertIn("T2_seed_mean", row)
+            self.assertIn("T2_seed_std", row)
+            self.assertIn("n_seed_mean", row)
+            self.assertIn("n_seed_std", row)
+
+
+class TestNullModelCoupling(unittest.TestCase):
+    """A4: Verify nv_bath_coupling_scale parameter."""
+
+    def test_null_model_zero_coupling_zero_negativity(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_cycles import run_exact_nonequilibrium_cycles
+        model = build_nonequilibrium_bath_model(
+            2, 5.0, 5.1,
+            seed=1, dt=0.05, t_max=0.2,
+            lambda_bb=5.0, cluster_max_size=2,
+            nv_bath_coupling_scale=0.0,
+            measurement_protocol=MeasurementProtocol(
+                mode="conditioned_projective", kept_outcome_label="ms0",
+            ),
+            reset_protocol=ResetProtocol(reset_probability=1.0),
+        )
+        exact = run_exact_nonequilibrium_cycles(model, n_cycles=3, max_n_bath=4)
+        for neg in exact.post_cycle_bath_entanglement_negativity:
+            self.assertAlmostEqual(float(neg), 0.0, places=6)
+
+    def test_coupling_scale_default_unchanged(self) -> None:
+        from nvcentre_spin_simulation.interacting_bath_model import build_interacting_bath_model
+        model_default = build_interacting_bath_model(
+            2, 5.0, 5.1, seed=1, dt=0.05, t_max=0.2,
+            lambda_bb=5.0, cluster_max_size=2,
+        )
+        model_explicit = build_interacting_bath_model(
+            2, 5.0, 5.1, seed=1, dt=0.05, t_max=0.2,
+            lambda_bb=5.0, cluster_max_size=2,
+            nv_bath_coupling_scale=1.0,
+        )
+        for ch_d, ch_e in zip(model_default.channels, model_explicit.channels):
+            np.testing.assert_allclose(ch_d.right_op, ch_e.right_op, atol=1e-14)
+
+
+class TestTrajectoryConvergenceOutput(unittest.TestCase):
+    """A3: Verify trajectory convergence scan returns correct structure."""
+
+    def test_trajectory_convergence_output_structure(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_trajectory_convergence_scan
+        result = run_trajectory_convergence_scan(
+            n_bath=2, bath_seed=0,
+            sample_counts=[8, 16],
+            n_repeats=2,
+            n_cycles=2,
+            r_min=5.0, r_max=5.1,
+            lambda_bb=1.0,
+            dt=0.05, t_max=0.2,
+            cluster_max_size=2,
+        )
+        self.assertEqual(result["study"], "trajectory-convergence")
+        self.assertEqual(len(result["records"]), 2)
+        for rec in result["records"]:
+            self.assertIn("sample_count", rec)
+            self.assertIn("mean_final_polarization", rec)
+            self.assertIn("std_final_polarization", rec)
+            self.assertIn("mean_final_coherence", rec)
+            self.assertIn("std_final_coherence", rec)
+            self.assertIn("mean_peak_negativity", rec)
+            self.assertIn("std_peak_negativity", rec)
+            self.assertEqual(len(rec["repeats"]), 2)
+
+
+class TestMultipartiteEntanglement(unittest.TestCase):
+    """Multipartite entanglement observables: concurrence, three-tangle, min bipartite negativity."""
+
+    def test_concurrence_bell_state(self) -> None:
+        """Bell state (|00> + |11>)/sqrt(2) has concurrence 1."""
+        state = np.array([1.0, 0.0, 0.0, 1.0], dtype=np.complex128) / np.sqrt(2.0)
+        rho = np.outer(state, state.conj())
+        c = _concurrence_2qubit(rho)
+        self.assertAlmostEqual(c, 1.0, places=6)
+
+    def test_concurrence_product_state(self) -> None:
+        """Product state |00> has concurrence 0."""
+        state = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.complex128)
+        rho = np.outer(state, state.conj())
+        c = _concurrence_2qubit(rho)
+        self.assertAlmostEqual(c, 0.0, places=6)
+
+    def test_three_tangle_ghz(self) -> None:
+        """GHZ state (|000> + |111>)/sqrt(2) has three-tangle = 1."""
+        state = np.zeros(8, dtype=np.complex128)
+        state[0] = 1.0 / np.sqrt(2.0)
+        state[7] = 1.0 / np.sqrt(2.0)
+        tau = _three_tangle(state)
+        self.assertAlmostEqual(tau, 1.0, places=4)
+
+    def test_three_tangle_w_state(self) -> None:
+        """W state (|001> + |010> + |100>)/sqrt(3) has three-tangle = 0."""
+        state = np.zeros(8, dtype=np.complex128)
+        state[1] = 1.0 / np.sqrt(3.0)  # |001>
+        state[2] = 1.0 / np.sqrt(3.0)  # |010>
+        state[4] = 1.0 / np.sqrt(3.0)  # |100>
+        tau = _three_tangle(state)
+        self.assertAlmostEqual(tau, 0.0, places=4)
+
+    def test_three_tangle_product_state(self) -> None:
+        """Product state |000> has three-tangle = 0."""
+        state = np.zeros(8, dtype=np.complex128)
+        state[0] = 1.0
+        tau = _three_tangle(state)
+        self.assertAlmostEqual(tau, 0.0, places=10)
+
+    def test_min_bipartite_negativity_product_state(self) -> None:
+        """Product state has zero min bipartite negativity."""
+        state = np.zeros(8, dtype=np.complex128)
+        state[0] = 1.0
+        neg = _min_bipartite_negativity(state, 3)
+        self.assertAlmostEqual(neg, 0.0, places=10)
+
+    def test_min_bipartite_negativity_ghz(self) -> None:
+        """GHZ state should have positive min bipartite negativity."""
+        state = np.zeros(8, dtype=np.complex128)
+        state[0] = 1.0 / np.sqrt(2.0)
+        state[7] = 1.0 / np.sqrt(2.0)
+        neg = _min_bipartite_negativity(state, 3)
+        self.assertGreater(neg, 0.0)
+
+    def test_exact_cycles_include_multipartite(self) -> None:
+        """Exact nonequilibrium cycles for n_bath=3 include three-tangle and min bipartite negativity."""
+        model = build_nonequilibrium_bath_model(
+            3, 5.0, 5.1,
+            seed=1, dt=0.05, t_max=0.2,
+            lambda_bb=5.0, cluster_max_size=3,
+            measurement_protocol=MeasurementProtocol(
+                mode="conditioned_projective", kept_outcome_label="ms0"
+            ),
+            reset_protocol=ResetProtocol(reset_probability=1.0),
+        )
+        exact = run_exact_nonequilibrium_cycles(model, n_cycles=3, max_n_bath=4)
+        self.assertIsNotNone(exact.post_cycle_three_tangle)
+        self.assertEqual(len(exact.post_cycle_three_tangle), 3)
+        self.assertIsNotNone(exact.post_cycle_min_bipartite_negativity)
+        self.assertEqual(len(exact.post_cycle_min_bipartite_negativity), 3)
+        self.assertTrue(np.all(np.isfinite(exact.post_cycle_three_tangle)))
+        self.assertTrue(np.all(np.isfinite(exact.post_cycle_min_bipartite_negativity)))
+
+
+class TestClusterConvergence(unittest.TestCase):
+    """Cluster-size convergence study."""
+
+    def test_cluster_convergence_scan_runs(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_cluster_convergence_scan
+        result = run_cluster_convergence_scan(
+            n_bath_values=[2],
+            cluster_sizes=[1, 2],
+            bath_seeds=[0],
+            r_min=5.0,
+            r_max=5.1,
+            dt=0.05,
+            t_max=0.5,
+            n_samples=8,
+            exact_n_bath_max=4,
+        )
+        self.assertEqual(result["study"], "cluster-convergence")
+        self.assertEqual(len(result["records"]), 2)  # 2 cluster sizes
+        for rec in result["records"]:
+            self.assertIn("t2_ratio", rec)
+
+
+class TestMultiSequenceCoherence(unittest.TestCase):
+    """Multi-sequence coherence scan."""
+
+    def test_multi_sequence_scan_runs(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_multi_sequence_coherence_scan
+        from nvcentre_spin_simulation.nonequilibrium_analysis import analyze_multi_sequence_coherence
+        result = run_multi_sequence_coherence_scan(
+            sequences=["ramsey", "hahn"],
+            n_bath_values=[1],
+            bath_seeds=[0],
+            lambda_values=[1.0],
+            r_min=5.0,
+            r_max=5.1,
+            dt=0.05,
+            t_max=0.5,
+            cluster_sizes=[1],
+            exact_n_bath_max=4,
+        )
+        self.assertEqual(result["study"], "multi-sequence-coherence")
+        self.assertEqual(len(result["records"]), 1)
+        self.assertEqual(len(result["records"][0]["sequence_results"]), 2)
+        analysis = analyze_multi_sequence_coherence(result)
+        self.assertIn("exponents", analysis)
+
+
+class TestSecularComparison(unittest.TestCase):
+    """Secular vs non-secular comparison."""
+
+    def test_secular_nonsecular_agree_at_high_field(self) -> None:
+        """At high B_z, secular and non-secular should give similar results."""
+        from nvcentre_spin_simulation.interacting_bath_model import build_interacting_bath_model
+        from nvcentre_spin_simulation.interacting_exact import propagate_exact_interacting_observables
+        model_sec = build_interacting_bath_model(
+            2, 5.0, 5.1, seed=0, dt=0.05, t_max=0.5,
+            lambda_bb=1.0, cluster_max_size=2, B_z=1.0,
+            secular_approximation=True,
+        )
+        model_nonsec = build_interacting_bath_model(
+            2, 5.0, 5.1, seed=0, dt=0.05, t_max=0.5,
+            lambda_bb=1.0, cluster_max_size=2, B_z=1.0,
+            secular_approximation=False,
+        )
+        exact_sec = propagate_exact_interacting_observables(model_sec, max_n_bath=4)
+        exact_nonsec = propagate_exact_interacting_observables(model_nonsec, max_n_bath=4)
+        # At high field, coherence should be similar (within a few percent)
+        np.testing.assert_allclose(
+            exact_sec.coherence_0m1, exact_nonsec.coherence_0m1,
+            atol=0.05, rtol=0.05,
+        )
+
+
+class TestThermalBathInitialization(unittest.TestCase):
+    """Thermal bath initial state mode."""
+
+    def test_thermal_mode_produces_valid_states(self) -> None:
+        model = build_nonequilibrium_bath_model(
+            2, 5.0, 5.1,
+            seed=1, dt=0.05, t_max=0.2,
+            lambda_bb=1.0, cluster_max_size=2,
+            bath_initial_state_mode="thermal",
+            measurement_protocol=MeasurementProtocol(
+                mode="conditioned_projective", kept_outcome_label="ms0"
+            ),
+            reset_protocol=ResetProtocol(reset_probability=1.0),
+        )
+        # The bath state should be normalized
+        norm = float(np.linalg.norm(model.initial_bath_state))
+        self.assertAlmostEqual(norm, 1.0, places=10)
+        # Factor states should also be normalized
+        for state in model.initial_factor_states:
+            self.assertAlmostEqual(float(np.linalg.norm(state)), 1.0, places=10)
 
 
 if __name__ == "__main__":

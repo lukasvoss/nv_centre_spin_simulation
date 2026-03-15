@@ -515,17 +515,29 @@ def analyze_pulse_sequence_drift(scan: dict[str, Any]) -> dict[str, Any]:
 
 
 def fit_stretched_exponential(
-    times: np.ndarray, coherence: np.ndarray
+    times: np.ndarray,
+    coherence: np.ndarray,
+    *,
+    bootstrap_ci: bool = False,
+    n_bootstrap: int = 1000,
 ) -> dict[str, float]:
     """Fit coherence envelope to A*exp(-(t/T2)^n), returning T2, n, and fit quality.
 
     Normalizes by the initial amplitude so the fit works regardless of
     whether coherence starts at 1.0 or 0.5.
+
+    When ``bootstrap_ci=True``, resamples the ``(t, coherence)`` data with
+    replacement ``n_bootstrap`` times and reports 95% confidence intervals
+    for T2 and n.
     """
     times = np.asarray(times, dtype=float)
     coherence = np.asarray(coherence, dtype=float)
+    nan_result: dict[str, float] = {
+        "T2": float("nan"), "n": float("nan"), "r_squared": 0.0,
+        "T2_err": float("nan"), "n_err": float("nan"),
+    }
     if coherence.size < 2:
-        return {"T2": float("nan"), "n": float("nan"), "r_squared": 0.0}
+        return nan_result
     # Normalize by initial amplitude
     amplitude = float(coherence[0]) if abs(coherence[0]) > 1e-30 else 1.0
     coherence_norm = coherence / amplitude
@@ -533,30 +545,73 @@ def fit_stretched_exponential(
     t_fit = times[mask]
     c_fit = coherence_norm[mask]
     if t_fit.size < 3:
-        return {"T2": float("nan"), "n": float("nan"), "r_squared": 0.0}
+        return nan_result
 
     def model(t: np.ndarray, t2: float, n: float) -> np.ndarray:
         return np.exp(-np.power(t / t2, n))
 
     try:
-        popt, _ = curve_fit(
+        popt, pcov = curve_fit(
             model, t_fit, c_fit,
             p0=[float(t_fit[-1]) * 0.5, 2.0],
             bounds=([1e-10, 0.1], [100.0 * float(t_fit[-1]), 10.0]),
             maxfev=5000,
         )
         t2_fit, n_fit = float(popt[0]), float(popt[1])
+        perr = np.sqrt(np.diag(pcov))
+        t2_err, n_err = float(perr[0]), float(perr[1])
         residuals = c_fit - model(t_fit, t2_fit, n_fit)
         ss_res = float(np.sum(residuals ** 2))
         ss_tot = float(np.sum((c_fit - np.mean(c_fit)) ** 2))
         r_squared = 1.0 - ss_res / ss_tot if ss_tot > 1e-30 else 0.0
     except (RuntimeError, ValueError):
         t2_fit, n_fit, r_squared = float("nan"), float("nan"), 0.0
-    return {"T2": t2_fit, "n": n_fit, "r_squared": r_squared}
+        t2_err, n_err = float("nan"), float("nan")
+
+    result: dict[str, float] = {
+        "T2": t2_fit, "n": n_fit, "r_squared": r_squared,
+        "T2_err": t2_err, "n_err": n_err,
+    }
+
+    if bootstrap_ci and np.isfinite(t2_fit):
+        rng = np.random.default_rng(0)
+        t2_samples = []
+        n_samples = []
+        for _ in range(n_bootstrap):
+            indices = rng.choice(len(t_fit), size=len(t_fit), replace=True)
+            t_boot = t_fit[indices]
+            c_boot = c_fit[indices]
+            order = np.argsort(t_boot)
+            t_boot, c_boot = t_boot[order], c_boot[order]
+            try:
+                bp, _ = curve_fit(
+                    model, t_boot, c_boot,
+                    p0=[t2_fit, n_fit],
+                    bounds=([1e-10, 0.1], [100.0 * float(t_fit[-1]), 10.0]),
+                    maxfev=5000,
+                )
+                t2_samples.append(float(bp[0]))
+                n_samples.append(float(bp[1]))
+            except (RuntimeError, ValueError):
+                continue
+        if len(t2_samples) >= 10:
+            t2_arr = np.array(t2_samples)
+            n_arr = np.array(n_samples)
+            result["T2_ci_lo"] = float(np.percentile(t2_arr, 2.5))
+            result["T2_ci_hi"] = float(np.percentile(t2_arr, 97.5))
+            result["n_ci_lo"] = float(np.percentile(n_arr, 2.5))
+            result["n_ci_hi"] = float(np.percentile(n_arr, 97.5))
+
+    return result
 
 
 def analyze_disorder_averaged_coherence(scan: dict[str, Any]) -> dict[str, Any]:
-    """Disorder-average coherence traces and fit stretched exponential exponents."""
+    """Disorder-average coherence traces and fit stretched exponential exponents.
+
+    In addition to fitting the mean trace, also fits each individual seed
+    trace and reports seed-level variability (``T2_seed_mean``,
+    ``T2_seed_std``, ``n_seed_mean``, ``n_seed_std``).
+    """
     results_by_key: dict[tuple[int, float, str, int], list[np.ndarray]] = {}
     times_by_key: dict[tuple[int, float, str, int], np.ndarray] = {}
     for record in scan["records"]:
@@ -581,6 +636,17 @@ def analyze_disorder_averaged_coherence(scan: dict[str, Any]) -> dict[str, Any]:
         mean_coherence = np.mean(stacked, axis=0)
         times = times_by_key[key]
         fit = fit_stretched_exponential(times, mean_coherence)
+
+        # Per-seed fits for disorder variability
+        seed_t2s = []
+        seed_ns = []
+        for trace in traces:
+            seed_fit = fit_stretched_exponential(times, trace)
+            if np.isfinite(seed_fit["T2"]):
+                seed_t2s.append(seed_fit["T2"])
+            if np.isfinite(seed_fit["n"]):
+                seed_ns.append(seed_fit["n"])
+
         fit_rows.append({
             "n_bath": n_bath,
             "lambda_bb": lambda_bb,
@@ -590,6 +656,12 @@ def analyze_disorder_averaged_coherence(scan: dict[str, Any]) -> dict[str, Any]:
             "T2": fit["T2"],
             "n_exponent": fit["n"],
             "r_squared": fit["r_squared"],
+            "T2_err": fit["T2_err"],
+            "n_err": fit["n_err"],
+            "T2_seed_mean": float(np.mean(seed_t2s)) if seed_t2s else float("nan"),
+            "T2_seed_std": float(np.std(seed_t2s)) if len(seed_t2s) > 1 else float("nan"),
+            "n_seed_mean": float(np.mean(seed_ns)) if seed_ns else float("nan"),
+            "n_seed_std": float(np.std(seed_ns)) if len(seed_ns) > 1 else float("nan"),
         })
     return {
         "fit_rows": fit_rows,
@@ -969,12 +1041,22 @@ def save_disorder_coherence_exponent_plot(analysis: dict[str, Any], path: Path) 
         rows_sorted = sorted(rows, key=lambda r: r["lambda_bb"])
         lambdas = [r["lambda_bb"] for r in rows_sorted]
         exponents = [r["n_exponent"] for r in rows_sorted]
-        axis.plot(
-            lambdas, exponents,
-            marker="o", linewidth=1.5,
-            color=colors.get(label, "#64748b"),
-            label=label,
-        )
+        yerr = [r.get("n_seed_std", 0.0) or 0.0 for r in rows_sorted]
+        has_err = any(e > 0 for e in yerr)
+        if has_err:
+            axis.errorbar(
+                lambdas, exponents, yerr=yerr,
+                marker="o", linewidth=1.5, capsize=3,
+                color=colors.get(label, "#64748b"),
+                label=label,
+            )
+        else:
+            axis.plot(
+                lambdas, exponents,
+                marker="o", linewidth=1.5,
+                color=colors.get(label, "#64748b"),
+                label=label,
+            )
     axis.axhline(3.0, color="#b45309", linestyle="--", linewidth=1.0, label="n=3 (dilute 3D)")
     axis.set_xlabel(r"$\lambda_{\mathrm{bb}}$")
     axis.set_ylabel("Stretched-exponential exponent n")
@@ -1157,8 +1239,13 @@ def save_lambda_sensitivity_vs_bath_size_plot(coherence_analysis: dict[str, Any]
             continue
         lambdas = [r["lambda_bb"] for r in rows]
         exponents = [r["n_exponent"] for r in rows]
+        yerr = [r.get("n_seed_std", 0.0) or 0.0 for r in rows]
         c = colors_list[ci % len(colors_list)]
-        axis.plot(lambdas, exponents, "o-", color=c, linewidth=1.5, label=f"N={n_bath}")
+        if any(e > 0 for e in yerr):
+            axis.errorbar(lambdas, exponents, yerr=yerr, fmt="o-", color=c,
+                          linewidth=1.5, capsize=3, label=f"N={n_bath}")
+        else:
+            axis.plot(lambdas, exponents, "o-", color=c, linewidth=1.5, label=f"N={n_bath}")
 
     # If no exact data, fall back to cluster data
     if not exact_rows:
@@ -1173,8 +1260,13 @@ def save_lambda_sensitivity_vs_bath_size_plot(coherence_analysis: dict[str, Any]
                 continue
             lambdas = [r["lambda_bb"] for r in rows]
             exponents = [r["n_exponent"] for r in rows]
+            yerr = [r.get("n_seed_std", 0.0) or 0.0 for r in rows]
             c = colors_list[ci % len(colors_list)]
-            axis.plot(lambdas, exponents, "o--", color=c, linewidth=1.5, label=f"N={n_bath} (cluster-2)")
+            if any(e > 0 for e in yerr):
+                axis.errorbar(lambdas, exponents, yerr=yerr, fmt="o--", color=c,
+                              linewidth=1.5, capsize=3, label=f"N={n_bath} (cluster-2)")
+            else:
+                axis.plot(lambdas, exponents, "o--", color=c, linewidth=1.5, label=f"N={n_bath} (cluster-2)")
 
     axis.axhline(3.0, color="#b45309", linestyle="--", linewidth=1.0, label="n=3 (dilute 3D)")
     axis.set_xlabel(r"$\lambda_{\mathrm{bb}}$")
@@ -1251,14 +1343,23 @@ def save_physical_units_comparison_plot(analysis: dict[str, Any], path: Path, fr
     for label, rows in sorted(grouped.items()):
         # Average T2 across lambda values for each n_bath
         nbath_t2: dict[int, list[float]] = {}
+        nbath_t2_err: dict[int, list[float]] = {}
         for r in rows:
             if np.isfinite(r["T2"]) and r["T2"] > 0:
                 nbath_t2.setdefault(r["n_bath"], []).append(r["T2"])
+                err = r.get("T2_seed_std", r.get("T2_err", 0.0)) or 0.0
+                nbath_t2_err.setdefault(r["n_bath"], []).append(err)
         if not nbath_t2:
             continue
         n_baths = sorted(nbath_t2.keys())
         t2_us = [sim_time_to_microseconds(float(np.mean(nbath_t2[n])), freq_unit_hz) for n in n_baths]
-        axis.plot(n_baths, t2_us, marker="o", linewidth=1.8, color=colors.get(label, "#64748b"), label=label)
+        t2_us_err = [sim_time_to_microseconds(float(np.mean(nbath_t2_err.get(n, [0.0]))), freq_unit_hz) for n in n_baths]
+        has_err = any(e > 0 for e in t2_us_err)
+        if has_err:
+            axis.errorbar(n_baths, t2_us, yerr=t2_us_err, marker="o", linewidth=1.8,
+                          capsize=3, color=colors.get(label, "#64748b"), label=label)
+        else:
+            axis.plot(n_baths, t2_us, marker="o", linewidth=1.8, color=colors.get(label, "#64748b"), label=label)
 
     # Experimental reference bands
     axis.axhspan(10, 600, alpha=0.08, color="#b45309", label="Natural abundance diamond")
@@ -1269,6 +1370,136 @@ def save_physical_units_comparison_plot(analysis: dict[str, Any], path: Path, fr
     axis.set_yscale("log")
     axis.set_title("Coherence time in physical units")
     axis.legend(fontsize=7, loc="upper right")
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_trajectory_convergence_plot(scan: dict[str, Any], path: Path) -> None:
+    """3-panel plot: polarization, coherence, negativity with error bars vs sample count."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    figure, axes = plt.subplots(1, 3, figsize=(14.0, 4.5))
+    sample_counts = [r["sample_count"] for r in scan["records"]]
+    quantities = [
+        ("mean_final_polarization", "std_final_polarization", "Final polarization"),
+        ("mean_final_coherence", "std_final_coherence", "Final coherence"),
+        ("mean_peak_negativity", "std_peak_negativity", "Peak negativity"),
+    ]
+    colors = ["#0f766e", "#1d4ed8", "#a16207"]
+    for ax, (mean_key, std_key, ylabel), color in zip(axes, quantities, colors):
+        means = [r[mean_key] for r in scan["records"]]
+        stds = [r[std_key] for r in scan["records"]]
+        ax.errorbar(sample_counts, means, yerr=stds, marker="o", linewidth=1.5,
+                    color=color, capsize=4)
+        ax.set_xlabel("Sample count")
+        ax.set_ylabel(ylabel)
+        ax.set_xscale("log", base=2)
+    axes[0].set_title("(a) Polarization convergence")
+    axes[1].set_title("(b) Coherence convergence")
+    axes[2].set_title("(c) Negativity convergence")
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_null_model_entanglement_plot(scan: dict[str, Any], path: Path) -> None:
+    """2-panel plot: coupled vs decoupled negativity per cycle."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    coupled = [r for r in scan["records"] if r["coupling_scale"] == 1.0]
+    decoupled = [r for r in scan["records"] if r["coupling_scale"] == 0.0]
+
+    figure, axes = plt.subplots(1, 2, figsize=(11.0, 4.5), sharey=True)
+    colors = ["#0f766e", "#1d4ed8", "#a16207", "#9a3412", "#475569"]
+    for panel_records, ax, title in [
+        (coupled, axes[0], "Coupled (scale=1.0)"),
+        (decoupled, axes[1], "Decoupled (scale=0.0)"),
+    ]:
+        nbath_traces: dict[int, list[list[float]]] = {}
+        for r in panel_records:
+            nbath_traces.setdefault(r["n_bath"], []).append(r["negativities"])
+        for ci, (n_bath, traces) in enumerate(sorted(nbath_traces.items())):
+            stacked = np.array(traces, dtype=float)
+            mean = np.mean(stacked, axis=0)
+            cycles = np.arange(1, len(mean) + 1)
+            c = colors[ci % len(colors)]
+            ax.plot(cycles, mean, "o-", color=c, linewidth=1.5, label=f"N={n_bath}")
+            if stacked.shape[0] > 1:
+                std = np.std(stacked, axis=0)
+                ax.fill_between(cycles, mean - std, mean + std, alpha=0.15, color=c)
+        ax.set_xlabel("Cycle")
+        ax.set_title(title)
+        ax.legend(fontsize=7)
+    axes[0].set_ylabel("Bath entanglement negativity")
+    figure.suptitle("Null-model entanglement control")
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def analyze_solver_t2_bias(analysis: dict[str, Any]) -> dict[str, Any]:
+    """Extract T2(exact) vs T2(clustered) per N, compute bias ratio."""
+    exact_t2: dict[tuple[int, float], float] = {}
+    cluster_t2: dict[tuple[int, float, int], float] = {}
+    for row in analysis["fit_rows"]:
+        if not np.isfinite(row["T2"]) or row["T2"] <= 0:
+            continue
+        key_base = (row["n_bath"], row["lambda_bb"])
+        if row["solver_type"] == "exact":
+            exact_t2[key_base] = row["T2"]
+        else:
+            cluster_t2[(*key_base, row["cluster_max_size"])] = row["T2"]
+    pairs = []
+    for (n_bath, lambda_bb, csize), ct2 in cluster_t2.items():
+        et2 = exact_t2.get((n_bath, lambda_bb))
+        if et2 is not None:
+            pairs.append({
+                "n_bath": n_bath,
+                "lambda_bb": lambda_bb,
+                "cluster_max_size": csize,
+                "T2_exact": et2,
+                "T2_cluster": ct2,
+                "bias_ratio": ct2 / et2,
+            })
+    return {"pairs": pairs}
+
+
+def save_solver_t2_bias_plot(analysis: dict[str, Any], path: Path) -> None:
+    """Scatter T2(exact) vs T2(clustered) colored by N, plus identity line."""
+    bias = analyze_solver_t2_bias(analysis)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    figure, axis = plt.subplots(figsize=(6.5, 5.5))
+    if not bias["pairs"]:
+        axis.text(0.5, 0.5, "No exact-vs-cluster pairs available",
+                  ha="center", va="center", transform=axis.transAxes)
+    else:
+        n_baths = sorted(set(p["n_bath"] for p in bias["pairs"]))
+        colors_list = ["#0f766e", "#1d4ed8", "#a16207", "#9a3412", "#475569", "#7c2d12"]
+        for ci, n_bath in enumerate(n_baths):
+            subset = [p for p in bias["pairs"] if p["n_bath"] == n_bath]
+            axis.scatter(
+                [p["T2_exact"] for p in subset],
+                [p["T2_cluster"] for p in subset],
+                color=colors_list[ci % len(colors_list)],
+                label=f"N={n_bath}", s=40, edgecolors="black", linewidths=0.4,
+            )
+        all_t2 = [p["T2_exact"] for p in bias["pairs"]] + [p["T2_cluster"] for p in bias["pairs"]]
+        lo, hi = min(all_t2) * 0.8, max(all_t2) * 1.2
+        axis.plot([lo, hi], [lo, hi], "k--", linewidth=1.0, label="identity")
+        axis.set_xlim(lo, hi)
+        axis.set_ylim(lo, hi)
+    axis.set_xlabel(r"$T_2$ (exact)")
+    axis.set_ylabel(r"$T_2$ (clustered)")
+    axis.set_title("Solver T2 bias: exact vs clustered")
+    axis.legend(fontsize=7)
     figure.tight_layout()
     figure.savefig(path, dpi=180, bbox_inches="tight")
     plt.close(figure)
@@ -1420,3 +1651,221 @@ def save_nonequilibrium_robustness_table_tex(report: dict[str, Any], path: Path)
         )
     lines.extend([r"\hline", r"\end{tabular}"])
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def save_multipartite_entanglement_plot(scan: dict[str, Any], path: Path) -> None:
+    """Multi-panel: pairwise negativity, three-tangle, min bipartite negativity vs cycle."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    records = scan.get("records", [])
+    if not records:
+        return
+
+    figure, axes = plt.subplots(1, 3, figsize=(14, 4.5))
+
+    for record in records:
+        exact = record.get("exact")
+        if exact is None:
+            continue
+        n_bath = record.get("n_bath", "?")
+        label = f"N={n_bath}, seed={record.get('bath_seed', '?')}"
+        cycles = np.array(exact.get("cycle_indices", []), dtype=float)
+        if cycles.size == 0:
+            continue
+
+        neg = exact.get("post_cycle_bath_entanglement_negativity")
+        if neg is not None:
+            axes[0].plot(cycles, neg, marker="o", markersize=3, label=label)
+
+        tangle = exact.get("post_cycle_three_tangle")
+        if tangle is not None:
+            axes[1].plot(cycles, tangle, marker="s", markersize=3, label=label)
+
+        min_bip = exact.get("post_cycle_min_bipartite_negativity")
+        if min_bip is not None:
+            axes[2].plot(cycles, min_bip, marker="^", markersize=3, label=label)
+
+    titles = ["Pairwise Negativity", "Three-Tangle", "Min Bipartite Negativity"]
+    for ax, title in zip(axes, titles):
+        ax.set_xlabel("Cycle")
+        ax.set_ylabel(title)
+        ax.set_title(title)
+        if ax.get_legend_handles_labels()[1]:
+            ax.legend(fontsize=7)
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_cluster_convergence_plot(scan: dict[str, Any], path: Path) -> None:
+    """T2(k)/T2(exact) vs cluster size k, one line per N_bath."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    figure, axis = plt.subplots(figsize=(6.5, 4.5))
+    records = scan.get("records", [])
+    grouped: dict[int, dict[int, list[float]]] = {}
+    for rec in records:
+        n_bath = int(rec["n_bath"])
+        k = int(rec["cluster_max_size"])
+        ratio = rec.get("t2_ratio")
+        if ratio is not None and np.isfinite(ratio):
+            grouped.setdefault(n_bath, {}).setdefault(k, []).append(ratio)
+    colors = ["#0f766e", "#1d4ed8", "#a16207", "#dc2626", "#7c3aed"]
+    for idx, (n_bath, by_k) in enumerate(sorted(grouped.items())):
+        ks = sorted(by_k.keys())
+        means = [float(np.mean(by_k[k])) for k in ks]
+        stds = [float(np.std(by_k[k])) for k in ks]
+        color = colors[idx % len(colors)]
+        axis.errorbar(ks, means, yerr=stds, marker="o", linewidth=1.5, capsize=3,
+                      color=color, label=f"N={n_bath}")
+    axis.axhline(1.0, color="#64748b", linestyle="--", linewidth=1.0, label="Exact")
+    axis.set_xlabel("Cluster size k")
+    axis.set_ylabel(r"$T_2(k) / T_2(\mathrm{exact})$")
+    axis.set_title("Cluster-Size Convergence")
+    axis.legend()
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def analyze_multi_sequence_coherence(scan: dict[str, Any]) -> dict[str, Any]:
+    """Analyze multi-sequence coherence scan for per-sequence exponents."""
+    sequence_fits: dict[str, list[dict[str, float]]] = {}
+    for record in scan.get("records", []):
+        for seq_result in record.get("sequence_results", []):
+            seq = str(seq_result["sequence"])
+            fit_data = seq_result.get("fit")
+            if fit_data is not None:
+                sequence_fits.setdefault(seq, []).append(fit_data)
+    exponents: dict[str, dict[str, float]] = {}
+    for seq, fits in sequence_fits.items():
+        n_vals = [f["n"] for f in fits if np.isfinite(f.get("n", float("nan")))]
+        t2_vals = [f["T2"] for f in fits if np.isfinite(f.get("T2", float("nan")))]
+        exponents[seq] = {
+            "n_exponent": float(np.mean(n_vals)) if n_vals else float("nan"),
+            "n_err": float(np.std(n_vals)) if len(n_vals) > 1 else 0.0,
+            "T2_mean": float(np.mean(t2_vals)) if t2_vals else float("nan"),
+            "T2_std": float(np.std(t2_vals)) if len(t2_vals) > 1 else 0.0,
+            "n_seeds": len(n_vals),
+        }
+    return {
+        "sequences": scan.get("sequences", []),
+        "exponents": exponents,
+    }
+
+
+def save_multi_sequence_exponent_plot(analysis: dict[str, Any], path: Path) -> None:
+    """Plot stretched-exponential exponent n by sequence, with reference lines."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    figure, axis = plt.subplots(figsize=(6.5, 4.5))
+    sequences = analysis.get("sequences", [])
+    exponents = analysis.get("exponents", {})
+    colors = {"ramsey": "#0f766e", "hahn": "#1d4ed8", "cpmg-2": "#a16207", "cpmg-4": "#dc2626"}
+    for idx, seq in enumerate(sequences):
+        entry = exponents.get(seq, {})
+        n_val = entry.get("n_exponent", float("nan"))
+        n_err = entry.get("n_err", 0.0)
+        color = colors.get(seq, "#64748b")
+        axis.bar(idx, n_val, yerr=n_err, color=color, capsize=4, label=seq, alpha=0.8)
+    axis.axhline(1.0, color="#b45309", linestyle="--", linewidth=1.0, alpha=0.6, label="n=1")
+    axis.axhline(2.0, color="#0ea5e9", linestyle="--", linewidth=1.0, alpha=0.6, label="n=2")
+    axis.axhline(3.0, color="#ef4444", linestyle="--", linewidth=1.0, alpha=0.6, label="n=3")
+    axis.set_xticks(range(len(sequences)))
+    axis.set_xticklabels(sequences, rotation=30, ha="right")
+    axis.set_ylabel("Stretched-exponential exponent n")
+    axis.set_title("Multi-Sequence Decoherence Exponent")
+    axis.legend(fontsize=7)
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_three_way_comparison_plot(scan: dict[str, Any], path: Path) -> None:
+    """2-panel: (a) coherence traces, (b) T2 bar chart exact vs gCCE vs clustered."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    figure, axes = plt.subplots(1, 2, figsize=(12, 4.5))
+    records = scan.get("records", [])
+    if not records:
+        figure.savefig(path, dpi=180, bbox_inches="tight")
+        plt.close(figure)
+        return
+
+    rec = records[0]
+    if rec.get("exact") is not None:
+        t = np.array(rec["exact"]["times"], dtype=float)
+        c = np.array(rec["exact"]["coherence"], dtype=float)
+        axes[0].plot(t, c, linewidth=2, label="Exact", color="#0f766e")
+    for approx in rec.get("approximations", []):
+        t = np.array(approx["times"], dtype=float)
+        c = np.array(approx["coherence"], dtype=float)
+        label = approx.get("label", f"k={approx.get('cluster_max_size', '?')}")
+        axes[0].plot(t, c, linewidth=1.5, linestyle="--", label=label)
+    if rec.get("pycce") is not None:
+        t = np.array(rec["pycce"]["times"], dtype=float)
+        c = np.array(rec["pycce"]["coherence"], dtype=float)
+        axes[0].plot(t, c, linewidth=1.5, linestyle=":", label=f"gCCE-{rec['pycce'].get('order', '?')}", color="#dc2626")
+    axes[0].set_xlabel("Time")
+    axes[0].set_ylabel("Coherence")
+    axes[0].set_title("Coherence Traces")
+    axes[0].legend(fontsize=7)
+
+    solver_t2s: dict[str, list[float]] = {}
+    for rec in records:
+        if rec.get("exact") is not None and rec["exact"].get("fit") is not None:
+            solver_t2s.setdefault("Exact", []).append(rec["exact"]["fit"]["T2"])
+        for approx in rec.get("approximations", []):
+            if approx.get("fit") is not None:
+                label = f"Cluster-{approx.get('cluster_max_size', '?')}"
+                solver_t2s.setdefault(label, []).append(approx["fit"]["T2"])
+        if rec.get("pycce") is not None and rec["pycce"].get("fit") is not None:
+            label = f"gCCE-{rec['pycce'].get('order', '?')}"
+            solver_t2s.setdefault(label, []).append(rec["pycce"]["fit"]["T2"])
+    labels = list(solver_t2s.keys())
+    means = [float(np.mean(solver_t2s[l])) for l in labels]
+    stds = [float(np.std(solver_t2s[l])) if len(solver_t2s[l]) > 1 else 0.0 for l in labels]
+    axes[1].bar(range(len(labels)), means, yerr=stds, capsize=4, alpha=0.8)
+    axes[1].set_xticks(range(len(labels)))
+    axes[1].set_xticklabels(labels, rotation=30, ha="right")
+    axes[1].set_ylabel(r"$T_2$")
+    axes[1].set_title(r"$T_2$ Comparison")
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_secular_comparison_plot(scan: dict[str, Any], path: Path) -> None:
+    """Plot secular vs non-secular coherence and entanglement vs B_z."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    figure, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+    records = scan.get("records", [])
+    b_z_vals, coherence_diff, entanglement_diff = [], [], []
+    for rec in records:
+        b_z_vals.append(rec.get("B_z", 0.0))
+        sec = rec.get("secular", {})
+        nonsec = rec.get("nonsecular", {})
+        coherence_diff.append(abs(sec.get("final_coherence", 0.0) - nonsec.get("final_coherence", 0.0)))
+        entanglement_diff.append(abs(sec.get("peak_negativity", 0.0) - nonsec.get("peak_negativity", 0.0)))
+    axes[0].plot(b_z_vals, coherence_diff, marker="o", color="#0f766e")
+    axes[0].set_xlabel(r"$B_z$ (T)")
+    axes[0].set_ylabel("Coherence difference")
+    axes[0].set_title("Secular vs Non-secular: Coherence")
+    axes[1].plot(b_z_vals, entanglement_diff, marker="s", color="#1d4ed8")
+    axes[1].set_xlabel(r"$B_z$ (T)")
+    axes[1].set_ylabel("Negativity difference")
+    axes[1].set_title("Secular vs Non-secular: Entanglement")
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)

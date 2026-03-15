@@ -88,6 +88,7 @@ def build_nonequilibrium_bath_model(
     measurement_protocol: MeasurementProtocol | None = None,
     prepare_state_label: str = "ramsey-0-1",
     bath_initial_state_mode: str = "random-z-product",
+    nv_bath_coupling_scale: float = 1.0,
 ) -> NonequilibriumBathModel:
     reset_protocol = reset_protocol or ResetProtocol()
     measurement_protocol = measurement_protocol or MeasurementProtocol()
@@ -105,6 +106,7 @@ def build_nonequilibrium_bath_model(
         lambda_bb=lambda_bb,
         cluster_max_size=cluster_max_size,
         sequence=sequence,
+        nv_bath_coupling_scale=nv_bath_coupling_scale,
     )
     projector = None
     if measurement_protocol.mode == "conditioned_projective":
@@ -137,6 +139,11 @@ def _build_single_spin_bath_state(mode: str, rng: np.random.Generator) -> np.nda
         return np.array([1.0, 1.0], dtype=np.complex128) / np.sqrt(2.0)
     if mode == "random-z-product":
         return np.array([1.0, 0.0], dtype=np.complex128) if rng.random() < 0.5 else np.array([0.0, 1.0], dtype=np.complex128)
+    if mode == "thermal":
+        # Random pure state from infinite-temperature ensemble (Haar-random on Bloch sphere)
+        theta = np.arccos(1.0 - 2.0 * rng.random())
+        phi = 2.0 * np.pi * rng.random()
+        return np.array([np.cos(theta / 2), np.exp(1j * phi) * np.sin(theta / 2)], dtype=np.complex128)
     raise ValueError(f"Unsupported bath initial state mode {mode!r}.")
 
 

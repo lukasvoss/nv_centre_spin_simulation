@@ -1,0 +1,19 @@
+{
+  "study": "multi-sequence-coherence",
+  "json_out": "docs/multi-sequence-coherence.json",
+  "plot_out": "paper/figures/multi-sequence-exponent.png",
+  "skip_existing": false,
+  "parameters": {
+    "sequences": ["ramsey", "hahn", "cpmg-2", "cpmg-4"],
+    "n_bath_values": [2, 3, 4],
+    "bath_seeds": [0, 1, 2, 3],
+    "lambda_values": [1.0],
+    "r_min": 5.0,
+    "r_max": 15.0,
+    "dt": 0.01,
+    "t_max": 5.0,
+    "cluster_sizes": [1, 2],
+    "exact_n_bath_max": 4,
+    "freq_unit_hz": 1e5
+  }
+}

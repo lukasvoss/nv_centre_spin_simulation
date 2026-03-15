@@ -1,0 +1,19 @@
+{
+  "study": "null-model-entanglement",
+  "parameters": {
+    "n_bath_values": [2, 3, 4],
+    "bath_seeds": [0, 1, 2],
+    "coupling_scales": [0.0, 1.0],
+    "n_cycles": 8,
+    "r_min": 2.0,
+    "r_max": 2.05,
+    "lambda_bb": 1.0,
+    "dt": 0.05,
+    "t_max": 5.0,
+    "sequence": "ramsey",
+    "exact_n_bath_max": 4,
+    "freq_unit_hz": 1e5
+  },
+  "json_out": "docs/null-model-entanglement.json",
+  "plot_out": "paper/figures/null-model-entanglement.png"
+}

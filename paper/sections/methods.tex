@@ -21,3 +21,11 @@ To connect with established decoherence theory, we fit the disorder-averaged NV 
 \subsection{Robustness Protocol}
 
 To test whether the story extends beyond one favorable disorder realization, we run a robustness scan across four neighboring shell windows. For each slice, we regenerate the metastability, benchmark, and inference summaries and evaluate a gate set: a visible polarization span, at least one cluster-refinement win over the independent-bath baseline, and held-out inference accuracy above $0.6$.
+
+\subsection{Cluster-Size Convergence}
+
+To assess the quality of the cluster approximation, we sweep the maximum cluster size $k = 1, 2, 3, 4$ for bath sizes $N = 2$--$6$ and compare the fitted coherence time against the exact-propagation reference. Specifically, we compute the ratio $T_2^{(k)} / T_2^{(\mathrm{exact})}$ as a function of $k$ and $N$. A ratio approaching unity indicates that the cluster approximation faithfully captures the decoherence timescale, while systematic deviations reveal the regime where intra-bath correlations beyond the cluster boundary contribute materially to the dynamics.
+
+\subsection{Multi-Sequence Exponent Comparison}
+
+We run the stretched-exponential coherence fitting for each of the four sensing sequences (Ramsey, Hahn, CPMG-2, CPMG-4) independently and compare the fitted decoherence exponents $n$. If the exponent is sequence-independent, the decoherence functional form is determined by the bath geometry alone; if it varies, the spectral filter of the decoupling sequence modifies the effective noise statistics. This comparison complements the drift analysis by probing whether the nonequilibrium bath response alters the \emph{shape} of the coherence decay, not just its timescale.

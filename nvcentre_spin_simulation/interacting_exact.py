@@ -44,36 +44,61 @@ def build_full_interacting_hamiltonian(model: InteractingBathModel) -> np.ndarra
             operators.append(base.h_bath[other_index] if other_index == spin_index else identity_bath)
         h_full = h_full + _kron_all(operators)
 
+    coupling_scale = getattr(model, 'nv_bath_coupling_scale', 1.0)
     for spin_index in range(base.n_bath):
         for axis in range(3):
             operators = [base.system_ops[axis]]
             for other_index in range(base.n_bath):
                 operators.append(base.bath_ops[other_index][axis] if other_index == spin_index else identity_bath)
-            h_full = h_full + _kron_all(operators)
+            h_full = h_full + coupling_scale * _kron_all(operators)
 
     ix = 0.5 * base.hbar * np.array([[0.0, 1.0], [1.0, 0.0]], dtype=np.complex128)
     iy = 0.5 * base.hbar * np.array([[0.0, -1.0j], [1.0j, 0.0]], dtype=np.complex128)
     iz = 0.5 * base.hbar * np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128)
     single_spin_ops = (ix, iy, iz)
 
+    use_secular = getattr(model, 'secular_approximation', True)
+
     for left in range(base.n_bath):
         for right in range(left + 1, base.n_bath):
             coupling = model.bath_pair_couplings[left, right]
-            if abs(coupling) < 1e-30:
+            if abs(coupling) < 1e-30 and use_secular:
                 continue
-            pair_axis_terms = []
-            for operator in single_spin_ops:
-                factors = [identity_system]
-                for spin_index in range(base.n_bath):
-                    if spin_index == left:
-                        factors.append(operator)
-                    elif spin_index == right:
-                        factors.append(operator)
-                    else:
-                        factors.append(identity_bath)
-                pair_axis_terms.append(_kron_all(factors))
-            h_full = h_full + coupling * pair_axis_terms[2]
-            h_full = h_full - 0.5 * coupling * (pair_axis_terms[0] + pair_axis_terms[1])
+            # Build all 9 spin operator pair products for this pair
+            pair_ops = {}
+            for a_idx, a_op in enumerate(single_spin_ops):
+                for b_idx, b_op in enumerate(single_spin_ops):
+                    factors = [identity_system]
+                    for spin_index in range(base.n_bath):
+                        if spin_index == left:
+                            factors.append(a_op)
+                        elif spin_index == right:
+                            factors.append(b_op)
+                        else:
+                            factors.append(identity_bath)
+                    pair_ops[(a_idx, b_idx)] = _kron_all(factors)
+
+            if use_secular:
+                # Secular: d * (Iz*Iz - 0.5*(Ix*Ix + Iy*Iy))
+                h_full = h_full + coupling * pair_ops[(2, 2)]
+                h_full = h_full - 0.5 * coupling * (pair_ops[(0, 0)] + pair_ops[(1, 1)])
+            else:
+                # Full dipolar: sum_{a,b} strength * T_{a,b} * I_a * I_b
+                full_strengths = getattr(model, 'full_dipolar_strengths', None)
+                full_dir_tensors = getattr(model, 'full_dipolar_dir_tensors', None)
+                if full_strengths is not None and full_dir_tensors is not None:
+                    strength = full_strengths[left, right]
+                    if abs(strength) < 1e-30:
+                        continue
+                    for a_idx in range(3):
+                        for b_idx in range(3):
+                            coeff = strength * full_dir_tensors[left, right, a_idx, b_idx]
+                            if abs(coeff) > 1e-30:
+                                h_full = h_full + coeff * pair_ops[(a_idx, b_idx)]
+                else:
+                    # Fallback to secular if full dipolar data not available
+                    h_full = h_full + coupling * pair_ops[(2, 2)]
+                    h_full = h_full - 0.5 * coupling * (pair_ops[(0, 0)] + pair_ops[(1, 1)])
 
     return h_full
 

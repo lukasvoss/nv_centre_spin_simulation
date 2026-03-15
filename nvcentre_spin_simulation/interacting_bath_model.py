@@ -46,6 +46,10 @@ class InteractingBathModel:
     initial_states: tuple[np.ndarray, ...]
     channels: tuple[InteractingChannel, ...]
     factor_labels: tuple[str, ...]
+    nv_bath_coupling_scale: float = 1.0
+    secular_approximation: bool = True
+    full_dipolar_strengths: np.ndarray | None = None
+    full_dipolar_dir_tensors: np.ndarray | None = None
 
     @property
     def dt(self) -> float:
@@ -114,6 +118,37 @@ def compute_secular_bath_couplings(
     return couplings
 
 
+def compute_full_dipolar_bath_couplings(
+    positions: np.ndarray,
+    *,
+    lambda_bb: float = 1.0,
+    freq_unit_hz: float = 1e9,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Full dipolar 13C-13C coupling: returns (coupling_strengths, direction_tensors).
+
+    coupling_strengths: (n_bath, n_bath) prefactor array
+    direction_tensors: (n_bath, n_bath, 3, 3) direction cosine tensor
+    """
+    n_bath = positions.shape[0]
+    couplings = np.zeros((n_bath, n_bath), dtype=float)
+    dir_tensors = np.zeros((n_bath, n_bath, 3, 3), dtype=float)
+    for left in range(n_bath):
+        for right in range(left + 1, n_bath):
+            delta = positions[right] - positions[left]
+            distance = float(np.linalg.norm(delta))
+            direction = delta / distance
+            prefactor = dipolar_prefactor_nuclear_nuclear(distance, unit_freq_hz=freq_unit_hz)
+            strength = lambda_bb * prefactor
+            couplings[left, right] = strength
+            couplings[right, left] = strength
+            # Full dipolar tensor: T_ab = (3*n_a*n_b - delta_ab) for the direction-dependent part
+            for a in range(3):
+                for b in range(3):
+                    dir_tensors[left, right, a, b] = 3.0 * direction[a] * direction[b] - (1.0 if a == b else 0.0)
+                    dir_tensors[right, left, a, b] = dir_tensors[left, right, a, b]
+    return couplings, dir_tensors
+
+
 def _build_cluster(cluster_id: int, spin_indices: tuple[int, ...], base_model: NVBathModel, bath_pair_couplings: np.ndarray) -> BathCluster:
     n_sites = len(spin_indices)
     dim = 2 ** n_sites
@@ -171,6 +206,8 @@ def build_interacting_bath_model(
     cluster_max_size: int = 1,
     sequence: str = "ramsey",
     pulse_params: dict[str, Any] | None = None,
+    nv_bath_coupling_scale: float = 1.0,
+    secular_approximation: bool = True,
 ) -> InteractingBathModel:
     """Build an interacting-bath model with deterministic bath clusters."""
     base_model = build_nv_bath_model(
@@ -197,6 +234,14 @@ def build_interacting_bath_model(
         lambda_bb=lambda_bb,
         freq_unit_hz=freq_unit_hz,
     )
+    full_dipolar_strengths = None
+    full_dipolar_dir_tensors = None
+    if not secular_approximation:
+        full_dipolar_strengths, full_dipolar_dir_tensors = compute_full_dipolar_bath_couplings(
+            base_model.bath_config.positions,
+            lambda_bb=lambda_bb,
+            freq_unit_hz=freq_unit_hz,
+        )
     partition = build_cluster_partition(bath_pair_couplings, cluster_max_size=cluster_max_size)
     clusters = tuple(
         _build_cluster(cluster_id, spin_indices, base_model, bath_pair_couplings)
@@ -220,7 +265,7 @@ def build_interacting_bath_model(
                     left_factor=0,
                     right_factor=factor_index,
                     left_op=system_op,
-                    right_op=cluster.coupling_ops[axis],
+                    right_op=nv_bath_coupling_scale * cluster.coupling_ops[axis],
                     label=f"system-cluster:{cluster.cluster_id}:axis-{axis}",
                 )
             )
@@ -261,5 +306,9 @@ def build_interacting_bath_model(
         initial_states=tuple(initial_states),
         channels=tuple(channels),
         factor_labels=tuple(factor_labels),
+        nv_bath_coupling_scale=nv_bath_coupling_scale,
+        secular_approximation=secular_approximation,
+        full_dipolar_strengths=full_dipolar_strengths,
+        full_dipolar_dir_tensors=full_dipolar_dir_tensors,
     )
 
