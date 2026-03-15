@@ -14,7 +14,7 @@
     "t_max": 5.0,
     "sequence": "ramsey",
     "n_samples": 64,
-    "exact_n_bath_max": 4,
+    "exact_n_bath_max": 6,
     "freq_unit_hz": 1e5
   }
 }

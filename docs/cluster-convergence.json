@@ -1,0 +1,599 @@
+{
+  "study": "cluster-convergence",
+  "n_bath_values": [
+    4,
+    6,
+    8,
+    10
+  ],
+  "cluster_sizes": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "bath_seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "records": [
+    {
+      "n_bath": 4,
+      "bath_seed": 0,
+      "cluster_max_size": 1,
+      "exact_t2": 3.539327177411467,
+      "approx_t2": 0.32054798656607103,
+      "approx_n": 1.114820374118632,
+      "t2_ratio": 0.0905674922092136
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 0,
+      "cluster_max_size": 2,
+      "exact_t2": 3.539327177411467,
+      "approx_t2": 0.38553607534040957,
+      "approx_n": 1.0168969625416397,
+      "t2_ratio": 0.1089291992559943
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 0,
+      "cluster_max_size": 3,
+      "exact_t2": 3.539327177411467,
+      "approx_t2": 0.3917619742873244,
+      "approx_n": 1.3046934360031615,
+      "t2_ratio": 0.11068826210461974
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 0,
+      "cluster_max_size": 4,
+      "exact_t2": 3.539327177411467,
+      "approx_t2": 0.6028428142886483,
+      "approx_n": 0.9667667724913593,
+      "t2_ratio": 0.1703269531384621
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 1,
+      "cluster_max_size": 1,
+      "exact_t2": 5.243448969295921,
+      "approx_t2": 1.2251339183214305,
+      "approx_n": 0.8705329651394691,
+      "t2_ratio": 0.23365039413856237
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 1,
+      "cluster_max_size": 2,
+      "exact_t2": 5.243448969295921,
+      "approx_t2": 1.4162956174276895,
+      "approx_n": 0.9668519915108442,
+      "t2_ratio": 0.27010763825892
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 1,
+      "cluster_max_size": 3,
+      "exact_t2": 5.243448969295921,
+      "approx_t2": 1.4690335646309813,
+      "approx_n": 1.0487774466434316,
+      "t2_ratio": 0.2801655119050849
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 1,
+      "cluster_max_size": 4,
+      "exact_t2": 5.243448969295921,
+      "approx_t2": 2.07198190757,
+      "approx_n": 1.152197398086667,
+      "t2_ratio": 0.39515630259832996
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 2,
+      "cluster_max_size": 1,
+      "exact_t2": 6.620203342421833,
+      "approx_t2": 0.5617413977322778,
+      "approx_n": 0.8630243946128614,
+      "t2_ratio": 0.08485258966785438
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 2,
+      "cluster_max_size": 2,
+      "exact_t2": 6.620203342421833,
+      "approx_t2": 1.0901539941279739,
+      "approx_n": 1.0305375215573023,
+      "t2_ratio": 0.1646707718390367
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 2,
+      "cluster_max_size": 3,
+      "exact_t2": 6.620203342421833,
+      "approx_t2": 0.9229023048677375,
+      "approx_n": 1.1927337791945287,
+      "t2_ratio": 0.13940694222394037
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 2,
+      "cluster_max_size": 4,
+      "exact_t2": 6.620203342421833,
+      "approx_t2": 1.1221970345489256,
+      "approx_n": 0.9875888061911293,
+      "t2_ratio": 0.1695109615981068
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 3,
+      "cluster_max_size": 1,
+      "exact_t2": 5.602909709868516,
+      "approx_t2": 0.647098119664707,
+      "approx_n": 0.8178967637761188,
+      "t2_ratio": 0.11549322640787164
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 3,
+      "cluster_max_size": 2,
+      "exact_t2": 5.602909709868516,
+      "approx_t2": 0.8310220509794437,
+      "approx_n": 0.8757554650427097,
+      "t2_ratio": 0.14831972921422382
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 3,
+      "cluster_max_size": 3,
+      "exact_t2": 5.602909709868516,
+      "approx_t2": 0.8889338251339911,
+      "approx_n": 1.167375423285389,
+      "t2_ratio": 0.15865574695381834
+    },
+    {
+      "n_bath": 4,
+      "bath_seed": 3,
+      "cluster_max_size": 4,
+      "exact_t2": 5.602909709868516,
+      "approx_t2": 1.0778289396094685,
+      "approx_n": 1.074780971076266,
+      "t2_ratio": 0.1923695000315759
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 0,
+      "cluster_max_size": 1,
+      "exact_t2": 1.5248795865444738,
+      "approx_t2": 0.2594057716734452,
+      "approx_n": 0.9227776496903812,
+      "t2_ratio": 0.17011557762490875
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 0,
+      "cluster_max_size": 2,
+      "exact_t2": 1.5248795865444738,
+      "approx_t2": 0.2431154931717551,
+      "approx_n": 0.7881881909898124,
+      "t2_ratio": 0.15943258426239318
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 0,
+      "cluster_max_size": 3,
+      "exact_t2": 1.5248795865444738,
+      "approx_t2": 0.26467624514377347,
+      "approx_n": 0.9015184469306421,
+      "t2_ratio": 0.17357189871205222
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 0,
+      "cluster_max_size": 4,
+      "exact_t2": 1.5248795865444738,
+      "approx_t2": 0.2565067442433907,
+      "approx_n": 0.9707746411314717,
+      "t2_ratio": 0.16821442591717034
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 1,
+      "cluster_max_size": 1,
+      "exact_t2": 14.471692048693313,
+      "approx_t2": 0.7624972121340197,
+      "approx_n": 0.9566169112346379,
+      "t2_ratio": 0.052688877677083204
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 1,
+      "cluster_max_size": 2,
+      "exact_t2": 14.471692048693313,
+      "approx_t2": 1.025173069691968,
+      "approx_n": 0.8237584254607487,
+      "t2_ratio": 0.07083988978224103
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 1,
+      "cluster_max_size": 3,
+      "exact_t2": 14.471692048693313,
+      "approx_t2": 0.7237418880860623,
+      "approx_n": 1.2220053962206516,
+      "t2_ratio": 0.05001086850458588
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 1,
+      "cluster_max_size": 4,
+      "exact_t2": 14.471692048693313,
+      "approx_t2": 0.9560244002836372,
+      "approx_n": 0.9454413193497896,
+      "t2_ratio": 0.06606168767735485
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 2,
+      "cluster_max_size": 1,
+      "exact_t2": 4.104417434705434,
+      "approx_t2": 0.4614116607205324,
+      "approx_n": 0.9048744760767279,
+      "t2_ratio": 0.11241830736294176
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 2,
+      "cluster_max_size": 2,
+      "exact_t2": 4.104417434705434,
+      "approx_t2": 0.5284947121039613,
+      "approx_n": 1.039799074541732,
+      "t2_ratio": 0.12876241769056082
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 2,
+      "cluster_max_size": 3,
+      "exact_t2": 4.104417434705434,
+      "approx_t2": 0.8910112474073323,
+      "approx_n": 1.1228479534752303,
+      "t2_ratio": 0.21708592305287253
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 2,
+      "cluster_max_size": 4,
+      "exact_t2": 4.104417434705434,
+      "approx_t2": 0.8793054109405957,
+      "approx_n": 1.065341741256215,
+      "t2_ratio": 0.214233913808453
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 3,
+      "cluster_max_size": 1,
+      "exact_t2": 6.91389825123687,
+      "approx_t2": 0.40068737018022715,
+      "approx_n": 1.088989699118277,
+      "t2_ratio": 0.05795390033524802
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 3,
+      "cluster_max_size": 2,
+      "exact_t2": 6.91389825123687,
+      "approx_t2": 0.44199957888540464,
+      "approx_n": 1.160300454712447,
+      "t2_ratio": 0.06392914139376185
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 3,
+      "cluster_max_size": 3,
+      "exact_t2": 6.91389825123687,
+      "approx_t2": 0.5877635798462895,
+      "approx_n": 1.5066672103347187,
+      "t2_ratio": 0.08501189321684634
+    },
+    {
+      "n_bath": 6,
+      "bath_seed": 3,
+      "cluster_max_size": 4,
+      "exact_t2": 6.91389825123687,
+      "approx_t2": 0.5513441606593091,
+      "approx_n": 1.1145148779940277,
+      "t2_ratio": 0.07974432666270086
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 0,
+      "cluster_max_size": 1,
+      "exact_t2": null,
+      "approx_t2": 0.28982803500600074,
+      "approx_n": 1.2202518190053178,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 0,
+      "cluster_max_size": 2,
+      "exact_t2": null,
+      "approx_t2": 0.3501510863921556,
+      "approx_n": 1.2599171401029507,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 0,
+      "cluster_max_size": 3,
+      "exact_t2": null,
+      "approx_t2": 0.4139893235629336,
+      "approx_n": 0.937531800643358,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 0,
+      "cluster_max_size": 4,
+      "exact_t2": null,
+      "approx_t2": 0.49364947006480897,
+      "approx_n": 1.4307909970283175,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 1,
+      "cluster_max_size": 1,
+      "exact_t2": null,
+      "approx_t2": 0.5005212689946801,
+      "approx_n": 0.6379659888334711,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 1,
+      "cluster_max_size": 2,
+      "exact_t2": null,
+      "approx_t2": 0.5173571729964386,
+      "approx_n": 0.8012690861073203,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 1,
+      "cluster_max_size": 3,
+      "exact_t2": null,
+      "approx_t2": 0.5924953387848975,
+      "approx_n": 0.8027413022815224,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 1,
+      "cluster_max_size": 4,
+      "exact_t2": null,
+      "approx_t2": 0.8953559508493055,
+      "approx_n": 0.9575428920225426,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 2,
+      "cluster_max_size": 1,
+      "exact_t2": null,
+      "approx_t2": 0.3147905865379323,
+      "approx_n": 1.0295544657681919,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 2,
+      "cluster_max_size": 2,
+      "exact_t2": null,
+      "approx_t2": 0.399952275972266,
+      "approx_n": 0.8590279424781971,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 2,
+      "cluster_max_size": 3,
+      "exact_t2": null,
+      "approx_t2": 0.4702435019419005,
+      "approx_n": 1.1029789281414497,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 2,
+      "cluster_max_size": 4,
+      "exact_t2": null,
+      "approx_t2": 0.3791701661303572,
+      "approx_n": 0.9617703530744817,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 3,
+      "cluster_max_size": 1,
+      "exact_t2": null,
+      "approx_t2": 0.26308584290074516,
+      "approx_n": 0.8468595724704175,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 3,
+      "cluster_max_size": 2,
+      "exact_t2": null,
+      "approx_t2": 0.3699802441168658,
+      "approx_n": 0.8589673095484869,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 3,
+      "cluster_max_size": 3,
+      "exact_t2": null,
+      "approx_t2": 0.5008565398612289,
+      "approx_n": 0.9630179378160125,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 8,
+      "bath_seed": 3,
+      "cluster_max_size": 4,
+      "exact_t2": null,
+      "approx_t2": 0.6041463724704131,
+      "approx_n": 1.1640641713692266,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 0,
+      "cluster_max_size": 1,
+      "exact_t2": null,
+      "approx_t2": 0.21850807226600685,
+      "approx_n": 0.7627812058265392,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 0,
+      "cluster_max_size": 2,
+      "exact_t2": null,
+      "approx_t2": 0.24209790244564772,
+      "approx_n": 0.9284503866973715,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 0,
+      "cluster_max_size": 3,
+      "exact_t2": null,
+      "approx_t2": 0.45604970196577216,
+      "approx_n": 1.40949517838139,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 0,
+      "cluster_max_size": 4,
+      "exact_t2": null,
+      "approx_t2": 0.4088000280197192,
+      "approx_n": 0.9978570176453923,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 1,
+      "cluster_max_size": 1,
+      "exact_t2": null,
+      "approx_t2": 0.31957092464982173,
+      "approx_n": 1.0213326187619711,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 1,
+      "cluster_max_size": 2,
+      "exact_t2": null,
+      "approx_t2": 0.4194435555069717,
+      "approx_n": 1.2739975460065873,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 1,
+      "cluster_max_size": 3,
+      "exact_t2": null,
+      "approx_t2": 0.3859208225765227,
+      "approx_n": 1.015602635447702,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 1,
+      "cluster_max_size": 4,
+      "exact_t2": null,
+      "approx_t2": 0.48840939976591086,
+      "approx_n": 1.04425197122693,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 2,
+      "cluster_max_size": 1,
+      "exact_t2": null,
+      "approx_t2": 0.28564524165287797,
+      "approx_n": 0.8664540930528107,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 2,
+      "cluster_max_size": 2,
+      "exact_t2": null,
+      "approx_t2": 0.34314380965065167,
+      "approx_n": 0.8221012344739742,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 2,
+      "cluster_max_size": 3,
+      "exact_t2": null,
+      "approx_t2": 0.5170003642840665,
+      "approx_n": 0.9037410575432592,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 2,
+      "cluster_max_size": 4,
+      "exact_t2": null,
+      "approx_t2": 0.4509428279474864,
+      "approx_n": 0.9908405627951825,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 3,
+      "cluster_max_size": 1,
+      "exact_t2": null,
+      "approx_t2": 0.25891073145718674,
+      "approx_n": 0.9091969957167553,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 3,
+      "cluster_max_size": 2,
+      "exact_t2": null,
+      "approx_t2": 0.3217237886213296,
+      "approx_n": 1.0001083862290567,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 3,
+      "cluster_max_size": 3,
+      "exact_t2": null,
+      "approx_t2": 0.2548048230236611,
+      "approx_n": 0.8066119797816784,
+      "t2_ratio": null
+    },
+    {
+      "n_bath": 10,
+      "bath_seed": 3,
+      "cluster_max_size": 4,
+      "exact_t2": null,
+      "approx_t2": 0.5204117432738757,
+      "approx_n": 0.8780279608930052,
+      "t2_ratio": null
+    }
+  ]
+}
