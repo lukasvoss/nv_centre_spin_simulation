@@ -731,5 +731,90 @@ class TestResetProbabilityDensityMatrix(unittest.TestCase):
                             f"Non-finite coherence at p={p}")
 
 
+class TestBathConfigThreading(unittest.TestCase):
+    """Phase 1A: Verify bath_config parameter threads through model builders."""
+
+    def test_build_nv_bath_model_with_bath_config(self) -> None:
+        from nvcentre_spin_simulation.experimental_geometry import load_experimental_bath
+        from nvcentre_spin_simulation.nv_bath_model import build_nv_bath_model
+        config = load_experimental_bath(
+            "data/experimental/van-de-stolpe-like-4spin.csv", freq_unit_hz=1e5,
+        )
+        model = build_nv_bath_model(
+            config.n_bath, 0.0, 100.0,
+            dt=0.05, t_max=0.2, bath_config=config, freq_unit_hz=1e5,
+        )
+        self.assertEqual(model.n_bath, 4)
+        np.testing.assert_allclose(model.bath_config.positions, config.positions)
+
+    def test_build_nv_bath_model_without_bath_config_unchanged(self) -> None:
+        from nvcentre_spin_simulation.nv_bath_model import build_nv_bath_model
+        model = build_nv_bath_model(2, 5.0, 5.1, seed=0, dt=0.05, t_max=0.2)
+        self.assertEqual(model.n_bath, 2)
+        self.assertIsNotNone(model.bath_config)
+
+
+class TestBzEntanglementCrossover(unittest.TestCase):
+    """Phase 1B: Smoke test for B_z entanglement crossover runner."""
+
+    def test_bz_crossover_smoke(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_bz_entanglement_crossover
+        result = run_bz_entanglement_crossover(
+            n_bath=2,
+            bath_seeds=[0],
+            B_z_values=[0.0, 1.0],
+            n_cycles=2,
+            r_min=5.0, r_max=5.1,
+            dt=0.05, t_max=0.2,
+            lambda_bb=5.0,
+            exact_n_bath_max=4,
+        )
+        self.assertEqual(result["study"], "bz-entanglement-crossover")
+        self.assertEqual(len(result["records"]), 2)
+        for rec in result["records"]:
+            self.assertIn("mean_peak_negativity", rec)
+            self.assertIn("std_peak_negativity", rec)
+            self.assertTrue(np.isfinite(rec["mean_peak_negativity"]))
+
+    def test_bz_crossover_entanglement_decreases_with_field(self) -> None:
+        """At higher B_z, entanglement should decrease (Ising no-go)."""
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_bz_entanglement_crossover
+        result = run_bz_entanglement_crossover(
+            n_bath=2,
+            bath_seeds=[0],
+            B_z_values=[0.0, 10.0],
+            n_cycles=4,
+            r_min=5.0, r_max=10.0,
+            dt=0.02, t_max=1.0,
+            lambda_bb=5.0,
+            exact_n_bath_max=4,
+        )
+        neg_low_field = result["records"][0]["mean_peak_negativity"]
+        neg_high_field = result["records"][1]["mean_peak_negativity"]
+        self.assertGreaterEqual(neg_low_field, neg_high_field - 0.01,
+                                "Entanglement should be higher at low B_z")
+
+
+class TestExperimentalGeometryComparison(unittest.TestCase):
+    """Phase 1C: Smoke test for experimental geometry comparison."""
+
+    def test_experimental_geometry_smoke(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_experimental_geometry_comparison
+        result = run_experimental_geometry_comparison(
+            csv_path="data/experimental/van-de-stolpe-like-4spin.csv",
+            random_seeds=[0, 1],
+            n_cycles=2,
+            dt=0.05, t_max=0.2,
+            lambda_bb=5.0,
+            exact_n_bath_max=6,
+        )
+        self.assertEqual(result["study"], "experimental-geometry")
+        self.assertEqual(result["n_bath"], 4)
+        self.assertIn("experimental", result)
+        self.assertEqual(len(result["random_records"]), 2)
+        exp_exact = result["experimental"]["exact"]
+        self.assertIn("post_cycle_bath_entanglement_negativity", exp_exact)
+
+
 if __name__ == "__main__":
     unittest.main()

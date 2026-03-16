@@ -23,44 +23,44 @@ Control: production of article title (-1) disabled
 Control: page (0) single
 Control: year (1) truncated
 Control: production of eprint (0) enabled
-You've used 23 entries,
+You've used 26 entries,
             6079 wiz_defined-function locations,
-            1771 strings with 19799 characters,
-and the built_in function-call counts, 28114 in all, are:
-= -- 1762
-> -- 978
-< -- 164
-+ -- 304
-- -- 252
-* -- 4587
-:= -- 2511
-add.period$ -- 23
-call.type$ -- 23
-change.case$ -- 93
-chr.to.int$ -- 23
-cite$ -- 25
-duplicate$ -- 2500
-empty$ -- 1915
-format.name$ -- 575
-if$ -- 5743
+            1787 strings with 20488 characters,
+and the built_in function-call counts, 31828 in all, are:
+= -- 1998
+> -- 1110
+< -- 186
++ -- 344
+- -- 286
+* -- 5194
+:= -- 2840
+add.period$ -- 26
+call.type$ -- 26
+change.case$ -- 105
+chr.to.int$ -- 26
+cite$ -- 28
+duplicate$ -- 2832
+empty$ -- 2168
+format.name$ -- 654
+if$ -- 6507
 int.to.chr$ -- 1
-int.to.str$ -- 31
-missing$ -- 376
-newline$ -- 121
-num.names$ -- 66
-pop$ -- 1053
+int.to.str$ -- 34
+missing$ -- 427
+newline$ -- 130
+num.names$ -- 75
+pop$ -- 1192
 preamble$ -- 1
-purify$ -- 115
+purify$ -- 130
 quote$ -- 0
-skip$ -- 1138
+skip$ -- 1289
 stack$ -- 0
-substring$ -- 436
-swap$ -- 2503
-text.length$ -- 124
+substring$ -- 488
+swap$ -- 2838
+text.length$ -- 141
 text.prefix$ -- 0
 top$ -- 8
-type$ -- 379
+type$ -- 429
 warning$ -- 0
-while$ -- 52
+while$ -- 59
 width$ -- 0
-write$ -- 232
+write$ -- 256

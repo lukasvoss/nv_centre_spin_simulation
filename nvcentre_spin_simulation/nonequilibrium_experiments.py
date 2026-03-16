@@ -2060,6 +2060,145 @@ def run_bath_state_engineering_scan(
     }
 
 
+def run_bz_entanglement_crossover(
+    *,
+    n_bath: int = 3,
+    bath_seeds: list[int],
+    B_z_values: list[float],
+    n_cycles: int = 12,
+    r_min: float = 5.0,
+    r_max: float = 15.0,
+    lambda_bb: float = 1.0,
+    dt: float = 1e-2,
+    t_max: float = 5.0,
+    sequence: str = "ramsey",
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Sweep B_z values, run exact cycles, record negativity trajectories."""
+    from .nonequilibrium_cycles import run_exact_nonequilibrium_cycles
+
+    records = []
+    for B_z in B_z_values:
+        seed_records = []
+        for bath_seed in bath_seeds:
+            model = build_nonequilibrium_bath_model(
+                n_bath, r_min, r_max,
+                seed=bath_seed, dt=dt, t_max=t_max,
+                lambda_bb=lambda_bb, cluster_max_size=max(1, n_bath),
+                sequence=sequence, freq_unit_hz=freq_unit_hz,
+                B_z=B_z,
+                reset_protocol=ResetProtocol(reset_probability=1.0),
+                measurement_protocol=MeasurementProtocol(
+                    mode="conditioned_projective", kept_outcome_label="ms0",
+                ),
+            )
+            exact = run_exact_nonequilibrium_cycles(
+                model, n_cycles=n_cycles, max_n_bath=exact_n_bath_max,
+            )
+            seed_records.append({
+                "bath_seed": bath_seed,
+                "exact": _exact_record(exact),
+                "descriptors": _summarize_nonequilibrium_descriptors(model),
+            })
+        negativities = [
+            np.max(sr["exact"]["post_cycle_bath_entanglement_negativity"])
+            for sr in seed_records
+        ]
+        records.append({
+            "B_z": B_z,
+            "seed_records": seed_records,
+            "mean_peak_negativity": float(np.mean(negativities)),
+            "std_peak_negativity": float(np.std(negativities)),
+        })
+    return {
+        "study": "bz-entanglement-crossover",
+        "n_bath": n_bath,
+        "bath_seeds": bath_seeds,
+        "B_z_values": B_z_values,
+        "n_cycles": n_cycles,
+        "records": records,
+    }
+
+
+def run_experimental_geometry_comparison(
+    *,
+    csv_path: str,
+    random_seeds: list[int],
+    n_cycles: int = 12,
+    B_z: float = 0.0,
+    lambda_bb: float = 1.0,
+    dt: float = 1e-2,
+    t_max: float = 5.0,
+    sequence: str = "ramsey",
+    exact_n_bath_max: int = 6,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Compare experimental geometry to random geometries at same n_bath."""
+    from .experimental_geometry import load_experimental_bath
+    from .nonequilibrium_cycles import run_exact_nonequilibrium_cycles
+
+    exp_config = load_experimental_bath(csv_path, freq_unit_hz=freq_unit_hz)
+    n_bath = exp_config.n_bath
+
+    # Run experimental geometry
+    model_exp = build_nonequilibrium_bath_model(
+        n_bath, 0.0, 100.0,  # r_min/r_max unused when bath_config is provided
+        seed=0, dt=dt, t_max=t_max,
+        lambda_bb=lambda_bb, cluster_max_size=max(1, n_bath),
+        sequence=sequence, freq_unit_hz=freq_unit_hz,
+        B_z=B_z,
+        reset_protocol=ResetProtocol(reset_probability=1.0),
+        measurement_protocol=MeasurementProtocol(
+            mode="conditioned_projective", kept_outcome_label="ms0",
+        ),
+        bath_config=exp_config,
+    )
+    exact_exp = run_exact_nonequilibrium_cycles(
+        model_exp, n_cycles=n_cycles, max_n_bath=exact_n_bath_max,
+    )
+    exp_record = {
+        "label": "experimental",
+        "exact": _exact_record(exact_exp),
+        "descriptors": _summarize_nonequilibrium_descriptors(model_exp),
+    }
+
+    # Run random geometries for comparison
+    r_max = float(np.max(exp_config.distances)) * 1.2
+    r_min = max(1.0, float(np.min(exp_config.distances)) * 0.8)
+    random_records = []
+    for seed in random_seeds:
+        model_rand = build_nonequilibrium_bath_model(
+            n_bath, r_min, r_max,
+            seed=seed, dt=dt, t_max=t_max,
+            lambda_bb=lambda_bb, cluster_max_size=max(1, n_bath),
+            sequence=sequence, freq_unit_hz=freq_unit_hz,
+            B_z=B_z,
+            reset_protocol=ResetProtocol(reset_probability=1.0),
+            measurement_protocol=MeasurementProtocol(
+                mode="conditioned_projective", kept_outcome_label="ms0",
+            ),
+        )
+        exact_rand = run_exact_nonequilibrium_cycles(
+            model_rand, n_cycles=n_cycles, max_n_bath=exact_n_bath_max,
+        )
+        random_records.append({
+            "label": f"random-seed-{seed}",
+            "seed": seed,
+            "exact": _exact_record(exact_rand),
+            "descriptors": _summarize_nonequilibrium_descriptors(model_rand),
+        })
+
+    return {
+        "study": "experimental-geometry",
+        "csv_path": str(csv_path),
+        "n_bath": n_bath,
+        "n_cycles": n_cycles,
+        "experimental": exp_record,
+        "random_records": random_records,
+    }
+
+
 def save_nonequilibrium_experiment_json(result: dict[str, Any], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(_jsonable(result), indent=2) + "\n", encoding="utf-8")

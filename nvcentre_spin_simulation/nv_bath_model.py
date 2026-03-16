@@ -67,6 +67,7 @@ def build_nv_bath_model(
     t_max: float = 1.0,
     freq_unit_hz: float = 1e9,
     nv_state: str = "ms0",
+    bath_config: BathConfiguration | None = None,
 ) -> NVBathModel:
     """Build the NV + 13C bath model.
 
@@ -89,8 +90,9 @@ def build_nv_bath_model(
     freq_unit_hz : float
         Frequency unit for coupling tensors (default 1e9 for GHz).
     """
-    rng = np.random.default_rng(seed)
-    bath_config = build_bath_configuration(n_bath, r_min, r_max, rng, freq_unit_hz=freq_unit_hz)
+    if bath_config is None:
+        rng = np.random.default_rng(seed)
+        bath_config = build_bath_configuration(n_bath, r_min, r_max, rng, freq_unit_hz=freq_unit_hz)
 
     # NV electronic spin operators (S=1)
     sx_e, sy_e, sz_e = spin_matrices(1.0, hbar=hbar)

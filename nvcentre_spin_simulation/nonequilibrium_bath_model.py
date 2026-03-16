@@ -89,6 +89,7 @@ def build_nonequilibrium_bath_model(
     prepare_state_label: str = "ramsey-0-1",
     bath_initial_state_mode: str = "random-z-product",
     nv_bath_coupling_scale: float = 1.0,
+    bath_config: "BathConfiguration | None" = None,
 ) -> NonequilibriumBathModel:
     reset_protocol = reset_protocol or ResetProtocol()
     measurement_protocol = measurement_protocol or MeasurementProtocol()
@@ -107,6 +108,7 @@ def build_nonequilibrium_bath_model(
         cluster_max_size=cluster_max_size,
         sequence=sequence,
         nv_bath_coupling_scale=nv_bath_coupling_scale,
+        bath_config=bath_config,
     )
     projector = None
     if measurement_protocol.mode == "conditioned_projective":

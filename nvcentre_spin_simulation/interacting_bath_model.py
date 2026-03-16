@@ -208,6 +208,7 @@ def build_interacting_bath_model(
     pulse_params: dict[str, Any] | None = None,
     nv_bath_coupling_scale: float = 1.0,
     secular_approximation: bool = True,
+    bath_config: "BathConfiguration | None" = None,
 ) -> InteractingBathModel:
     """Build an interacting-bath model with deterministic bath clusters."""
     base_model = build_nv_bath_model(
@@ -221,6 +222,7 @@ def build_interacting_bath_model(
         t_max=t_max,
         freq_unit_hz=freq_unit_hz,
         nv_state=nv_state,
+        bath_config=bath_config,
     )
     pulse_params = pulse_params or {}
     pulse_sequence = build_pulse_sequence(

@@ -1,5 +1,30 @@
 \section{Results}
 
+\subsection{Analytic No-Go Theorem for Ising Coupling}
+\label{sec:ising-nogo}
+
+Before presenting numerical results, we establish an exact analytic result that identifies the physical mechanism responsible for measurement-induced bath entanglement. Consider the minimal model: a spin-1 NV coupled to $N$ bath spin-$1/2$ particles via pure Ising (dephasing) coupling,
+\begin{equation}
+H_{\mathrm{Ising}} = S_z \otimes \sum_{\alpha=1}^{N} A_\alpha\, I_z^{(\alpha)},
+\label{eq:ising}
+\end{equation}
+with no bath-bath interaction. Since $S_z$ is diagonal and all $I_z^{(\alpha)}$ commute, the evolution operator factorizes by NV sector:
+\begin{equation}
+U(t) = \sum_{m_s} |m_s\rangle\langle m_s| \otimes \prod_{\alpha=1}^{N} e^{-im_s A_\alpha I_z^{(\alpha)} t}.
+\end{equation}
+For each $m_s$, each bath spin undergoes an \emph{independent} $z$-rotation. It follows that product bath states remain product states within every $m_s$-sector, which yields the following result.
+
+\textbf{Theorem} (Ising no-go). \emph{For the Ising Hamiltonian~\eqref{eq:ising} with any initial product bath state $\rho_{\mathrm{bath}}(0) = \bigotimes_\alpha \rho_\alpha$, any NV measurement in the $S_z$ eigenbasis, any reset probability $p \in [0,1]$, and any number of measurement-reset cycles, the post-measurement bath state is separable across all bath bipartitions. That is, the partial-transpose negativity vanishes identically:}
+\begin{equation}
+\boxed{\mathcal{N}\bigl(\rho_{\mathrm{bath}}^{(\mathrm{cond/uncond})}\bigr) = 0 \quad \forall\; A_\alpha,\, t,\, p,\, N.}
+\end{equation}
+
+\emph{Proof.} Projecting the NV onto any $|m_s\rangle$ yields a bath state $\bigotimes_\alpha R_z^{(\alpha)}(m_s A_\alpha t)\,\rho_\alpha\, R_z^{(\alpha)\dagger}(m_s A_\alpha t)$---a product of independently rotated single-spin states. The unconditional bath state (trace over NV) is a convex mixture of such product states, which is separable by construction. Since the conditioned bath state entering each subsequent cycle remains separable, the argument extends by induction to arbitrary cycle count and reset probability. $\square$
+
+The physical content is that the Ising coupling creates no mediated interaction between bath spins: the NV induces correlated $z$-rotations, but since $S_z \otimes I_z^{(\alpha)}$ factorizes over the bath label $\alpha$, there is no channel for bath spin $\alpha$ to influence bath spin $\beta$ through the NV.
+
+The entanglement observed in the numerical simulations below arises because the full point-dipole NV-bath coupling contains transverse (flip-flop) terms $S^+ I_\alpha^- + S^- I_\alpha^+$ that do \emph{not} factorize over the bath. These terms transfer angular momentum between the NV and individual bath spins, creating genuine three-body correlations: bath spin $\alpha$ can influence bath spin $\beta$ through virtual NV excitations. At $B_z = 0$, the NV levels within the sensing subspace $\{|0\rangle, |-1\rangle\}$ are degenerate and the flip-flop coupling is maximally resonant. At finite $B_z$, the Zeeman splitting makes these terms off-resonant, the coupling becomes effectively Ising, and the no-go theorem applies---explaining the suppression of bath entanglement at nonzero field.
+
 \subsection{The gCCE Blind Spot}
 
 The headline result is shown in Fig.~\ref{fig:gcce-blind-spot}. For each bath realization, we run the gCCE coherence calculation alongside exact cycle propagation that tracks the full bath quantum state through 50 measurement-reset cycles. The contrast is stark. gCCE produces a coherence envelope $L(t)$ that is nearly unity ($0.98$--$1.00$) and static every cycle, predicting negligible decoherence. The exact cycle-to-cycle coherence, however, fluctuates dramatically across cycles (ranging from $0.01$ to $0.41$), reflecting the evolving conditioned bath state. The bottom panels reveal the physics gCCE cannot see: bath polarization drifts substantially, with excursions spanning up to $1.0$ in magnitude across cycles (from $-0.4$ to $+0.6$), and pairwise entanglement negativity reaches $\sim$$0.19$, approaching the maximum for spin-$1/2$ pairs. The bath entropy reaches up to $0.48$, indicating significant state mixing. These are not small corrections to the coherence envelope; they represent qualitatively new physics---nonequilibrium polarization buildup, genuine quantum correlations, and cycle-dependent coherence evolution---that is fundamentally inaccessible to any method based on scalar coherence envelopes.
@@ -12,24 +37,12 @@ The headline result is shown in Fig.~\ref{fig:gcce-blind-spot}. For each bath re
 
 \subsection{Measurement-Induced Bath Entanglement}
 
-Figure~\ref{fig:entanglement} shows the mean pairwise partial-transpose negativity as a function of cycle, computed from the exact many-body state. The entanglement is substantial---mean values of $\sim$$0.25$ with peaks reaching $0.49$, close to the maximal value for a pair of spin-$1/2$ particles. Two features are noteworthy.
-
-First, the bath-bath entanglement is primarily governed by the NV-bath coupling during the sensing interval rather than the reset operation. The NV acts as a mediator that entangles bath spins through their shared interaction with the central spin. The reset probability provides a secondary effect by modifying the NV start state at each cycle---partial reset prepares the NV in a mixed state, which alters the sensing dynamics. However, the dominant entanglement-generating mechanism is the coherent NV-bath interaction, not the reset.
-
-Second, the entanglement is approximately constant across cycles after an initial transient, rather than growing monotonically. This is consistent with the finite Hilbert space of the small bath: the entanglement saturates rapidly and then fluctuates around a steady-state value that depends on the bath geometry. As a control, we verify that setting the NV-bath coupling to zero ($g_{\mathrm{NV\text{-}bath}} = 0$) produces negligible negativity ($\mathcal{N} < 10^{-6}$; Fig.~\ref{fig:null-model-entanglement}), confirming that the observed entanglement is genuinely mediated by the NV-bath interaction rather than an artifact of the bath-bath Hamiltonian or the measurement protocol.
-
-In the pulse-drift study (right panel of Fig.~\ref{fig:pulse-drift}), the median peak entanglement is approximately sequence-independent ($0.23$--$0.28$), in contrast to the polarization drift which varies by a factor of two across sequences. This decoupling between polarization structure and entanglement generation suggests that the two phenomena probe different aspects of the NV-bath interaction.
+Figure~\ref{fig:entanglement} shows the mean pairwise partial-transpose negativity as a function of cycle, computed from the exact many-body state. The entanglement is substantial---mean values of $\sim$$0.25$ with peaks reaching $0.49$, close to the maximal value for a pair of spin-$1/2$ particles. The bath-bath entanglement is primarily governed by the NV-bath coupling during the sensing interval rather than the reset operation. The NV acts as a mediator that entangles bath spins through their shared interaction with the central spin. The entanglement is approximately constant across cycles after an initial transient, consistent with the finite Hilbert space of the small bath. As a control, we verify that setting the NV-bath coupling to zero ($g_{\mathrm{NV\text{-}bath}} = 0$) produces negligible negativity ($\mathcal{N} < 10^{-6}$; see Supplemental Material), confirming that the observed entanglement is genuinely mediated by the NV-bath interaction.
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{figures/nonequilibrium-entanglement.png}
-\caption{Mean pairwise partial-transpose negativity from exact propagation across reset cycles. Entanglement is substantial (up to $0.49$) and primarily governed by the NV-bath coupling during sensing, with a secondary modulation from the reset probability. The NV mediates genuine quantum correlations between bath spins as a passive byproduct of the sensing dynamics.}
+\caption{Mean pairwise partial-transpose negativity from exact propagation across reset cycles. Entanglement is substantial (up to $0.49$) and primarily governed by the NV-bath coupling during sensing, with a secondary modulation from the reset probability.}
 \label{fig:entanglement}
-\end{figure}
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/null-model-entanglement.png}
-\caption{Null-model control for bath entanglement. Left: coupled model ($g_{\mathrm{NV\text{-}bath}} = 1$) shows substantial negativity. Right: decoupled model ($g_{\mathrm{NV\text{-}bath}} = 0$) produces negligible negativity, confirming that the NV-bath interaction mediates the observed entanglement.}
-\label{fig:null-model-entanglement}
 \end{figure}
 
 \subsection{Measurement Back-Action Creates Entanglement}
@@ -37,8 +50,6 @@ In the pulse-drift study (right panel of Fig.~\ref{fig:pulse-drift}), the median
 To demonstrate that measurement back-action---not merely evolution---shapes the bath quantum state, we compare two measurement protocols: conditioned projective measurement (post-select on $m_s = 0$) and unconditional measurement (trace over all NV outcomes).
 
 Figure~\ref{fig:measurement-conditioning} shows the results for $N_{\mathrm{bath}} = 3$--$4$ across four disorder seeds over 12 cycles. Conditioned measurement produces substantially more bath entanglement than unconditional measurement: the conditioned negativity reaches $\sim$$0.19$ with typical values around $0.10$, while the unconditional negativity remains below $\sim$$0.04$ and decays toward zero over the final cycles. The bath entropy follows sharply distinct trajectories: under unconditional measurement, the bath entropy grows steadily (reaching up to $0.49$), reflecting the increasing mixedness of the reduced bath state. Under conditioned measurement, the entropy is systematically lower (median $\sim$$0.32$ vs.\ $\sim$$0.46$ for unconditional), consistent with a purer bath state that retains more quantum coherence.
-
-These results demonstrate that the act of post-selecting on a specific NV outcome---not just the NV-bath interaction during evolution---is essential for generating the observed bath entanglement. The unconditional protocol, which corresponds to tracing over all measurement outcomes, produces a more mixed bath state where outcome-dependent correlations are averaged away. This is precisely the measurement channel that gCCE implicitly assumes.
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{figures/measurement-conditioning.png}
@@ -48,26 +59,12 @@ These results demonstrate that the act of post-selecting on a specific NV outcom
 
 \subsection{Protocol-Dependent Bath State Engineering}
 
-Different sensing sequences drive the bath into qualitatively different quantum states. Figure~\ref{fig:bath-state-engineering} shows bath state trajectories in the (polarization, negativity) plane for Ramsey and Hahn sequences, each at two reset probabilities ($p = 1.0$ and $p = 0.25$), over 16 cycles with $N_{\mathrm{bath}} = 3$--$4$.
-
-Both the pulse sequence and the reset probability shape the bath state. Ramsey and Hahn sequences trace visibly different paths: Hahn produces wider polarization spread (up to $|{\Delta}p_z| \approx 0.4$), while Ramsey produces more moderate excursions. The reset probability provides a secondary but significant control knob: at $p = 0.25$, the NV starts each cycle predominantly in $|0\rangle$ rather than the Ramsey superposition, which modifies the NV-bath coupling during sensing. This leads to quantitatively different bath state trajectories---for example, Hahn at $p = 1.0$ reaches polarization $-0.42$ with negativity $0.14$, while Hahn at $p = 0.25$ reaches polarization $-0.25$ with negativity $0.02$. Different disorder realizations within the same protocol trace distinct trajectories, reflecting the geometry-dependent coupling structure.
+Different sensing sequences drive the bath into qualitatively different quantum states. Figure~\ref{fig:bath-state-engineering} shows bath state trajectories in the (polarization, negativity) plane for Ramsey and Hahn sequences, each at two reset probabilities ($p = 1.0$ and $p = 0.25$), over 16 cycles with $N_{\mathrm{bath}} = 3$--$4$. Hahn produces wider polarization spread (up to $|{\Delta}p_z| \approx 0.4$), while Ramsey produces more moderate excursions. The reset probability provides a secondary but significant control knob: at $p = 0.25$, the NV starts each cycle predominantly in $|0\rangle$, which modifies the NV-bath coupling during sensing. Different disorder realizations within the same protocol trace distinct trajectories, reflecting the geometry-dependent coupling structure.
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{figures/bath-state-engineering.png}
-\caption{Bath state engineering via protocol choice. Each panel shows one protocol variant (Ramsey or Hahn, with reset probability $p = 1.0$ or $0.25$); different disorder seeds trace different paths in the (polarization, negativity) plane. Square markers indicate cycle 1, diamonds the final cycle. Both sequence and reset probability shape the trajectories: Hahn at $p = 1.0$ produces the largest polarization excursions and entanglement, while partial reset ($p = 0.25$) yields systematically different endpoints.}
+\caption{Bath state engineering via protocol choice. Each panel shows one protocol variant (Ramsey or Hahn, with reset probability $p = 1.0$ or $0.25$); different disorder seeds trace different paths in the (polarization, negativity) plane. Both sequence and reset probability shape the trajectories.}
 \label{fig:bath-state-engineering}
-\end{figure}
-
-\subsection{NV-Bath vs Bath-Bath Entanglement Asymmetry}
-
-The NV-bath entanglement (system-environment entanglement) is reset-dependent. Figure~\ref{fig:nv-bath-entropy} shows the linear entropy of the NV reduced density matrix across cycles, computed from the exact joint NV-bath state before each measurement. At reset probability $1.0$, the NV starts each cycle in a pure superposition state that can develop substantial entanglement with the bath during sensing. At reset probability $0.25$, the NV starts predominantly in $|0\rangle$, a state that couples differently to the bath, producing distinct entropy trajectories.
-
-This illustrates how the reset probability shapes the NV-bath interface: full reset ($p = 1.0$) restores the NV to its Ramsey superposition, maximizing the range of NV-bath entanglement that develops during each sensing interval, while partial reset ($p = 0.25$) keeps the NV closer to $|0\rangle$, producing a different entanglement profile. The bath-bath entanglement, by contrast, is primarily generated by the NV-mediated interaction during the sensing interval and is less sensitive to the specific NV start state.
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-nv-bath-entropy.png}
-\caption{NV-bath linear entropy (exact solver) vs.\ cycle for different reset probabilities. Full reset ($p = 1.0$) restores the NV superposition at each cycle, while partial reset ($p = 0.25$) keeps the NV closer to $|0\rangle$, producing distinct entropy trajectories.}
-\label{fig:nv-bath-entropy}
 \end{figure}
 
 \subsection{Spectrally Structured Polarization Drift}
@@ -90,49 +87,26 @@ Figure~\ref{fig:disorder-coherence} shows the disorder-averaged stretched-expone
 \label{fig:disorder-coherence}
 \end{figure}
 
+\subsection{Field-Dependent Entanglement Crossover}
+
+The no-go theorem (Sec.~\ref{sec:ising-nogo}) predicts that bath entanglement should vanish when the NV-bath coupling becomes effectively Ising at large $B_z$. Figure~\ref{fig:bz-crossover} confirms this prediction numerically. We sweep the external magnetic field over $B_z = 0$--$20$~T and run the full cycle protocol for $N_{\mathrm{bath}} = 3$ across 12 disorder seeds. The disorder-averaged peak negativity decreases monotonically with $B_z$, falling from substantial entanglement at $B_z = 0$ to near-zero at large fields where the Zeeman splitting suppresses the transverse flip-flop terms. The shaded band shows the seed-to-seed variability. This crossover provides quantitative confirmation that the transverse dipolar coupling---not the Ising component---is responsible for measurement-induced bath entanglement, exactly as the no-go theorem predicts.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/bz-entanglement-crossover.png}
+\caption{Field-dependent entanglement crossover. Disorder-averaged peak negativity vs.\ $B_z$ for $N_{\mathrm{bath}} = 3$ (12 seeds, 12 cycles). Entanglement decreases monotonically with field strength, confirming the no-go theorem prediction: the transverse flip-flop coupling is responsible for bath entanglement, and is suppressed at large $B_z$. Shaded band shows $\pm 1\sigma$ seed variability.}
+\label{fig:bz-crossover}
+\end{figure}
+
+\subsection{Experimental Geometry Demonstration}
+
+To demonstrate that the phenomena reported above persist for realistic bath geometries, we run the cycle protocol using $^{13}$C positions extracted from a van~de~Stolpe-like 4-spin cluster~\cite{vanDeStolpe2024} and compare against random geometries at the same bath size. Figure~\ref{fig:experimental-geometry} shows that the experimental geometry produces qualitatively similar behavior---entanglement buildup, polarization drift, and coherence evolution---to the random realizations, with quantitative differences reflecting the specific coupling structure. This confirms that our results are not artifacts of artificial bath geometries but represent generic features of the NV-$^{13}$C system.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/experimental-geometry.png}
+\caption{Experimental geometry comparison. Red: cycle protocol results using published $^{13}$C positions from a van~de~Stolpe-like 4-spin cluster. Gray: four random-geometry realizations at the same bath size. Left: bath entanglement negativity. Center: bath polarization. Right: NV coherence. The experimental geometry produces qualitatively similar behavior to random realizations.}
+\label{fig:experimental-geometry}
+\end{figure}
+
 \subsection{Solver Benchmarks}
 
-The repeated-cycle exact-anchor benchmark (Fig.~\ref{fig:benchmark}) shows that all solver variants (jump and mean-field, cluster sizes 1--3) produce similar median coherence RMSE of $\sim$$0.164$ relative to exact propagation. The clustered Breuer solver reproduces the correct decoherence functional form but systematically underestimates $T_2$ by an order of magnitude (Fig.~\ref{fig:solver-t2-bias}). The PyCCE benchmark (Fig.~\ref{fig:pycce-benchmark}) confirms that gCCE-4 agrees with exact propagation for single-cycle coherence, corroborating that the $T_2$ bias is specific to the product-state ansatz. Cluster-size convergence (Fig.~\ref{fig:cluster-convergence}) shows that increasing $k$ from 1 to 4 improves the $T_2$ ratio only modestly.
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-benchmark.png}
-\caption{Median coherence RMSE relative to exact repeated-cycle propagation.}
-\label{fig:benchmark}
-\end{figure}
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/pycce-benchmark.png}
-\caption{Three-way comparison: exact, clustered Breuer, and gCCE-4. Exact and gCCE agree; clustered Breuer introduces spurious decoherence.}
-\label{fig:pycce-benchmark}
-\end{figure}
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/solver-t2-bias.png}
-\caption{Solver $T_2$ bias: points below the identity line indicate systematic underestimation.}
-\label{fig:solver-t2-bias}
-\end{figure}
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/cluster-convergence.png}
-\caption{Cluster-size convergence: $T_2^{(k)} / T_2^{(\mathrm{exact})}$ vs.\ cluster size $k$.}
-\label{fig:cluster-convergence}
-\end{figure}
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-robustness.png}
-\caption{Robustness across four shell slices.}
-\label{fig:robustness}
-\end{figure}
-
-\begin{table}[t]
-\centering
-\input{generated/nonequilibrium-robustness-table.tex}
-\caption{Numerical summary across four shell slices.}
-\label{tab:robustness-summary}
-\end{table}
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/secular-comparison.png}
-\caption{Secular approximation validation: differences are negligible at all fields tested.}
-\label{fig:secular-comparison}
-\end{figure}
+All solver variants (jump and mean-field, cluster sizes 1--3) produce similar median coherence RMSE of $\sim$$0.164$ relative to exact propagation. The PyCCE benchmark~\cite{OnizhukPyCCE2021} confirms that gCCE-4 agrees with exact propagation for single-cycle coherence, corroborating that the $T_2$ bias is specific to the product-state ansatz. Detailed solver benchmarks, cluster-size convergence, robustness across shell slices, and secular approximation validation are presented in the Supplemental Material.

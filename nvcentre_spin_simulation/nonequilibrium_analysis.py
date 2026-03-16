@@ -2052,6 +2052,93 @@ def save_bath_state_engineering_plot(scan: dict[str, Any], path: Path) -> None:
     plt.close(figure)
 
 
+def save_bz_entanglement_crossover_plot(scan: dict[str, Any], path: Path) -> None:
+    """Plot negativity vs B_z with disorder shading."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    figure, ax = plt.subplots(1, 1, figsize=(6, 4.5))
+    records = scan.get("records", [])
+    b_z_vals = [rec["B_z"] for rec in records]
+    mean_neg = [rec["mean_peak_negativity"] for rec in records]
+    std_neg = [rec["std_peak_negativity"] for rec in records]
+    mean_neg = np.array(mean_neg)
+    std_neg = np.array(std_neg)
+
+    ax.plot(b_z_vals, mean_neg, marker="o", color="#0f766e", linewidth=1.5, zorder=3)
+    ax.fill_between(
+        b_z_vals,
+        np.clip(mean_neg - std_neg, 0.0, None),
+        mean_neg + std_neg,
+        alpha=0.25,
+        color="#0f766e",
+    )
+    ax.set_xlabel(r"$B_z$ (T)")
+    ax.set_ylabel("Peak negativity (disorder avg.)")
+    ax.set_title(r"$B_z$ Entanglement Crossover")
+    ax.axhline(0.0, color="gray", linestyle="--", linewidth=0.5)
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_experimental_geometry_comparison_plot(scan: dict[str, Any], path: Path) -> None:
+    """Plot experimental vs random geometry observables."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    figure, axes = plt.subplots(1, 3, figsize=(14, 4.5))
+
+    exp = scan.get("experimental", {})
+    random_records = scan.get("random_records", [])
+
+    exp_exact = exp.get("exact", {})
+    exp_cycles = exp_exact.get("cycle_indices", [])
+    exp_neg = exp_exact.get("post_cycle_bath_entanglement_negativity", [])
+    exp_pol = exp_exact.get("post_cycle_bath_polarization_z", [])
+    exp_coh = exp_exact.get("pre_measurement_coherence", [])
+
+    # Panel 1: Negativity
+    axes[0].plot(exp_cycles, exp_neg, "o-", color="#dc2626", label="Experimental", linewidth=1.5, zorder=3)
+    for rec in random_records:
+        r_exact = rec.get("exact", {})
+        r_cycles = r_exact.get("cycle_indices", [])
+        r_neg = r_exact.get("post_cycle_bath_entanglement_negativity", [])
+        axes[0].plot(r_cycles, r_neg, "s--", color="#6b7280", alpha=0.5, linewidth=0.8)
+    axes[0].set_xlabel("Cycle")
+    axes[0].set_ylabel("Negativity")
+    axes[0].set_title("Bath Entanglement")
+    axes[0].legend(fontsize=8)
+
+    # Panel 2: Polarization
+    axes[1].plot(exp_cycles, exp_pol, "o-", color="#dc2626", label="Experimental", linewidth=1.5, zorder=3)
+    for rec in random_records:
+        r_exact = rec.get("exact", {})
+        r_cycles = r_exact.get("cycle_indices", [])
+        r_pol = r_exact.get("post_cycle_bath_polarization_z", [])
+        axes[1].plot(r_cycles, r_pol, "s--", color="#6b7280", alpha=0.5, linewidth=0.8)
+    axes[1].set_xlabel("Cycle")
+    axes[1].set_ylabel(r"$\langle I_z \rangle$")
+    axes[1].set_title("Bath Polarization")
+
+    # Panel 3: Coherence
+    axes[2].plot(exp_cycles, exp_coh, "o-", color="#dc2626", label="Experimental", linewidth=1.5, zorder=3)
+    for rec in random_records:
+        r_exact = rec.get("exact", {})
+        r_cycles = r_exact.get("cycle_indices", [])
+        r_coh = r_exact.get("pre_measurement_coherence", [])
+        axes[2].plot(r_cycles, r_coh, "s--", color="#6b7280", alpha=0.5, linewidth=0.8)
+    axes[2].set_xlabel("Cycle")
+    axes[2].set_ylabel("Coherence")
+    axes[2].set_title("NV Coherence")
+
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
 def save_secular_comparison_plot(scan: dict[str, Any], path: Path) -> None:
     """Plot secular vs non-secular coherence and entanglement vs B_z."""
     path.parent.mkdir(parents=True, exist_ok=True)

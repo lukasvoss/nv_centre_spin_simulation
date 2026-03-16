@@ -39,10 +39,12 @@ from .nonequilibrium_analysis import (
     build_nonequilibrium_report,
     save_bath_size_scaling_plot,
     save_bath_state_engineering_plot,
+    save_bz_entanglement_crossover_plot,
     save_cluster_convergence_plot,
     save_coupling_strength_table,
     save_disorder_coherence_exponent_plot,
     save_entanglement_vs_cycle_plot,
+    save_experimental_geometry_comparison_plot,
     save_gcce_blind_spot_plot,
     save_lambda_sensitivity_vs_bath_size_plot,
     save_measurement_conditioning_plot,
@@ -74,8 +76,10 @@ from .nonequilibrium_experiments import (
     run_bath_state_engineering_scan,
     run_bath_state_inference_scan,
     run_breuer_cce_benchmark,
+    run_bz_entanglement_crossover,
     run_cluster_convergence_scan,
     run_disorder_averaged_coherence_scan,
+    run_experimental_geometry_comparison,
     run_gcce_blind_spot_comparison,
     run_hyperpolarization_scan,
     run_measurement_conditioning_comparison,
@@ -411,6 +415,20 @@ def main() -> int:
         if "plot_out" in manifest:
             save_bath_state_engineering_plot(result, Path(manifest["plot_out"]))
         print(f"Saved bath state engineering scan to {manifest['json_out']}")
+        return 0
+
+    if study == "bz-entanglement-crossover":
+        result = _load_or_run_json_study(manifest, runner=run_bz_entanglement_crossover)
+        if "plot_out" in manifest:
+            save_bz_entanglement_crossover_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved B_z entanglement crossover study to {manifest['json_out']}")
+        return 0
+
+    if study == "experimental-geometry":
+        result = _load_or_run_json_study(manifest, runner=run_experimental_geometry_comparison)
+        if "plot_out" in manifest:
+            save_experimental_geometry_comparison_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved experimental geometry comparison to {manifest['json_out']}")
         return 0
 
     raise ValueError(f"Unsupported study type {study!r}.")
