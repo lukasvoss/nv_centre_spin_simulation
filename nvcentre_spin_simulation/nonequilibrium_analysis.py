@@ -2052,6 +2052,56 @@ def save_bath_state_engineering_plot(scan: dict[str, Any], path: Path) -> None:
     plt.close(figure)
 
 
+def predict_nv_frequency_shift(
+    coupling_tensors: np.ndarray,
+    per_spin_polarization_z: np.ndarray,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, float]:
+    """Predict the NV frequency shift from bath polarization drift.
+
+    Computes delta_omega = sum_alpha A_alpha^{zz} * <I_z^(alpha)>.
+
+    Parameters
+    ----------
+    coupling_tensors : (n_bath, 3, 3) array
+        NV-bath dipolar coupling tensors in simulation frequency units.
+    per_spin_polarization_z : (n_bath,) array
+        Per-spin z-polarization <I_z^(alpha)>.
+    freq_unit_hz : float
+        Simulation frequency unit in Hz (default 1e5).
+
+    Returns
+    -------
+    dict with keys: shift_sim_units, shift_khz, ramsey_phase_rad.
+    """
+    coupling_tensors = np.asarray(coupling_tensors)
+    per_spin_polarization_z = np.asarray(per_spin_polarization_z)
+    n_bath = coupling_tensors.shape[0]
+    if per_spin_polarization_z.shape != (n_bath,):
+        raise ValueError(
+            f"per_spin_polarization_z shape {per_spin_polarization_z.shape} "
+            f"does not match n_bath={n_bath}"
+        )
+    # A_zz component of each coupling tensor
+    a_zz = coupling_tensors[:, 2, 2]
+    shift_sim = float(np.sum(a_zz * per_spin_polarization_z))
+    shift_hz = shift_sim * freq_unit_hz
+    shift_khz = shift_hz / 1e3
+    # Ramsey phase: delta_phi = delta_omega * t_max
+    # Use t_max from the simulation (default 5.0 sim units = 5/freq_unit_hz seconds)
+    # Express as phase per sim-unit-time, then for typical t_max=5.0:
+    # delta_omega in rad/s = shift_sim * 2*pi*freq_unit_hz
+    # delta_phi = delta_omega * t_max_seconds = shift_sim * 2*pi*freq_unit_hz * (5.0/freq_unit_hz)
+    #           = shift_sim * 2*pi * 5.0
+    t_max_sim = 5.0  # typical sensing time in simulation units
+    ramsey_phase = shift_sim * 2.0 * np.pi * t_max_sim
+    return {
+        "shift_sim_units": shift_sim,
+        "shift_khz": shift_khz,
+        "ramsey_phase_rad": ramsey_phase,
+    }
+
+
 def save_bz_entanglement_crossover_plot(scan: dict[str, Any], path: Path) -> None:
     """Plot negativity vs B_z with disorder shading."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -2074,6 +2124,10 @@ def save_bz_entanglement_crossover_plot(scan: dict[str, Any], path: Path) -> Non
         alpha=0.25,
         color="#0f766e",
     )
+    ax.set_xscale("symlog", linthresh=1e-7)
+    ax.axvline(6e-6, color="#dc2626", linestyle="--", linewidth=1.0, alpha=0.7, zorder=2)
+    ax.text(6e-6, ax.get_ylim()[1] * 0.92, r"$B^* \approx 6\;\mu$T", color="#dc2626",
+            fontsize=8, ha="left", va="top")
     ax.set_xlabel(r"$B_z$ (T)")
     ax.set_ylabel("Peak negativity (disorder avg.)")
     ax.set_title(r"$B_z$ Entanglement Crossover")

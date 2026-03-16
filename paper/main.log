@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.8.7)  17 MAR 2026 00:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.8.7)  17 MAR 2026 01:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -438,8 +438,8 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 17.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 (./sections/introduction.tex
-Underfull \hbox (badness 1721) in paragraph at lines 11--12
-[]\OT1/cmr/m/n/10 The present pa-per demon-strates three classes of
+Underfull \hbox (badness 1314) in paragraph at lines 14--15
+ \OT1/cmr/m/n/10 an ex-act proof that pure Ising cou-pling can-
  []
 
 [1{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}])
@@ -459,6 +459,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 13--13
  []
 
 )) (./sections/methods.tex [2]
+
+LaTeX Warning: A float is stuck (cannot be placed) on input line 6.
+
+
+LaTeX Warning: A float is stuck (cannot be placed) on input line 6.
+
+
+Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
+
+
 Overfull \hbox (40.3308pt too wide) in paragraph at lines 15--27
  []$[]$ 
  []
@@ -473,76 +483,76 @@ Underfull \hbox (badness 1062) in paragraph at lines 17--18
 \OT1/cmr/m/it/10 measurement-reset cy-cles, the post-measurement bath
  []
 
-<figures/gcce-blind-spot.png, id=242, 859.6115pt x 568.9255pt>
+[4]
+<figures/gcce-blind-spot.png, id=257, 859.6115pt x 568.9255pt>
 File: figures/gcce-blind-spot.png Graphic file (type png)
 <use figures/gcce-blind-spot.png>
-Package pdftex.def Info: figures/gcce-blind-spot.png  used on input line 33.
+Package pdftex.def Info: figures/gcce-blind-spot.png  used on input line 35.
 (pdftex.def)             Requested size: 246.0pt x 162.8052pt.
-[4]
+<figures/nonequilibrium-entanglement.png, id=260, 462.1265pt x 315.9805pt>
+File: figures/nonequilibrium-entanglement.png Graphic file (type png)
+<use figures/nonequilibrium-entanglement.png>
+Package pdftex.def Info: figures/nonequilibrium-entanglement.png  used on input
+ line 45.
+(pdftex.def)             Requested size: 246.0pt x 168.20172pt.
+<figures/measurement-conditioning.png, id=262, 1076.4215pt x 356.532pt>
+File: figures/measurement-conditioning.png Graphic file (type png)
+<use figures/measurement-conditioning.png>
+Package pdftex.def Info: figures/measurement-conditioning.png  used on input li
+ne 57.
+(pdftex.def)             Requested size: 246.0pt x 81.47836pt.
+ [5 <./figures/gcce-blind-spot.png> <./figures/nonequilibrium-entanglement.png>
+]
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 41.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 65.
 
 
-LaTeX Warning: A float is stuck (cannot be placed) on input line 41.
+LaTeX Warning: A float is stuck (cannot be placed) on input line 65.
 
 
 Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
 
-<figures/nonequilibrium-entanglement.png, id=255, 462.1265pt x 315.9805pt>
-File: figures/nonequilibrium-entanglement.png Graphic file (type png)
-<use figures/nonequilibrium-entanglement.png>
-Package pdftex.def Info: figures/nonequilibrium-entanglement.png  used on input
- line 43.
-(pdftex.def)             Requested size: 246.0pt x 168.20172pt.
-<figures/measurement-conditioning.png, id=257, 1076.4215pt x 356.532pt>
-File: figures/measurement-conditioning.png Graphic file (type png)
-<use figures/measurement-conditioning.png>
-Package pdftex.def Info: figures/measurement-conditioning.png  used on input li
-ne 55.
-(pdftex.def)             Requested size: 246.0pt x 81.47836pt.
-[5 <./figures/gcce-blind-spot.png> <./figures/nonequilibrium-entanglement.png> 
-<./figures/measurement-conditioning.png>]
-<figures/bath-state-engineering.png, id=269, 859.6115pt x 710.655pt>
+<figures/bath-state-engineering.png, id=273, 859.6115pt x 710.655pt>
 File: figures/bath-state-engineering.png Graphic file (type png)
 <use figures/bath-state-engineering.png>
 Package pdftex.def Info: figures/bath-state-engineering.png  used on input line
- 65.
+ 67.
 (pdftex.def)             Requested size: 246.0pt x 203.3629pt.
-<figures/nonequilibrium-pulse-drift.png, id=271, 859.6115pt x 337.6615pt>
+<figures/nonequilibrium-pulse-drift.png, id=275, 859.6115pt x 337.6615pt>
 File: figures/nonequilibrium-pulse-drift.png Graphic file (type png)
 <use figures/nonequilibrium-pulse-drift.png>
 Package pdftex.def Info: figures/nonequilibrium-pulse-drift.png  used on input 
-line 75.
+line 77.
 (pdftex.def)             Requested size: 246.0pt x 96.6261pt.
 
-Underfull \hbox (badness 3460) in paragraph at lines 82--83
+Underfull \hbox (badness 3460) in paragraph at lines 84--85
 []\OT1/cmr/m/n/10 Figure []6[] shows the disorder-averaged stretched-
  []
 
-<figures/nonequilibrium-disorder-coherence.png, id=273, 462.1265pt x 314.776pt>
+<figures/nonequilibrium-disorder-coherence.png, id=277, 462.1265pt x 314.776pt>
 
 File: figures/nonequilibrium-disorder-coherence.png Graphic file (type png)
 <use figures/nonequilibrium-disorder-coherence.png>
 Package pdftex.def Info: figures/nonequilibrium-disorder-coherence.png  used on
- input line 85.
+ input line 87.
 (pdftex.def)             Requested size: 246.0pt x 167.56055pt.
-<figures/bz-entanglement-crossover.png, id=276, 433.62pt x 289.08pt>
+[6 <./figures/measurement-conditioning.png> <./figures/bath-state-engineering.p
+ng> <./figures/nonequilibrium-pulse-drift.png> <./figures/nonequilibrium-disord
+er-coherence.png>]
+<figures/bz-entanglement-crossover.png, id=290, 425.9915pt x 311.9655pt>
 File: figures/bz-entanglement-crossover.png Graphic file (type png)
 <use figures/bz-entanglement-crossover.png>
 Package pdftex.def Info: figures/bz-entanglement-crossover.png  used on input l
-ine 95.
-(pdftex.def)             Requested size: 246.0pt x 164.00096pt.
-[6 <./figures/bath-state-engineering.png> <./figures/nonequilibrium-pulse-drift
-.png> <./figures/nonequilibrium-disorder-coherence.png>]
-<figures/experimental-geometry.png, id=289, 433.62pt x 289.08pt>
+ine 97.
+(pdftex.def)             Requested size: 246.0pt x 180.15468pt.
+<figures/experimental-geometry.png, id=293, 1004.1515pt x 315.9805pt>
 File: figures/experimental-geometry.png Graphic file (type png)
 <use figures/experimental-geometry.png>
 Package pdftex.def Info: figures/experimental-geometry.png  used on input line 
-105.
-(pdftex.def)             Requested size: 246.0pt x 164.00096pt.
-)
-(./sections/discussion.tex [7 <./figures/bz-entanglement-crossover.png> <./figu
-res/experimental-geometry.png>]
+107.
+(pdftex.def)             Requested size: 246.0pt x 77.40866pt.
+) (./sections/discussion.tex [7 <./figures/bz-entanglement-crossover.png> <./fi
+gures/experimental-geometry.png>]
 Underfull \hbox (badness 1360) in paragraph at lines 13--14
 []\OT1/cmr/m/n/10 Measurement-induced en-tan-gle-ment gen-er-a-tion has
  []
@@ -553,18 +563,18 @@ Underfull \hbox (badness 1253) in paragraph at lines 9--28
  []
 
 (./sections/supplemental.tex
-<figures/nonequilibrium-benchmark.png, id=331, 461.725pt x 316.382pt>
+<figures/nonequilibrium-benchmark.png, id=338, 461.725pt x 316.382pt>
 File: figures/nonequilibrium-benchmark.png Graphic file (type png)
 <use figures/nonequilibrium-benchmark.png>
 Package pdftex.def Info: figures/nonequilibrium-benchmark.png  used on input li
 ne 11.
 (pdftex.def)             Requested size: 246.0pt x 168.56511pt.
-<figures/pycce-benchmark.png, id=332, 859.6115pt x 315.9805pt>
+<figures/pycce-benchmark.png, id=339, 859.6115pt x 315.9805pt>
 File: figures/pycce-benchmark.png Graphic file (type png)
 <use figures/pycce-benchmark.png>
 Package pdftex.def Info: figures/pycce-benchmark.png  used on input line 17.
 (pdftex.def)             Requested size: 246.0pt x 90.4218pt.
-<figures/solver-t2-bias.png, id=333, 460.119pt x 387.046pt>
+<figures/solver-t2-bias.png, id=340, 460.119pt x 387.046pt>
 File: figures/solver-t2-bias.png Graphic file (type png)
 <use figures/solver-t2-bias.png>
 Package pdftex.def Info: figures/solver-t2-bias.png  used on input line 23.
@@ -573,7 +583,7 @@ Package pdftex.def Info: figures/solver-t2-bias.png  used on input line 23.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figures/cluster-convergence.png, id=334, 460.922pt x 315.9805pt>
+<figures/cluster-convergence.png, id=341, 460.922pt x 315.9805pt>
 File: figures/cluster-convergence.png Graphic file (type png)
 <use figures/cluster-convergence.png>
 Package pdftex.def Info: figures/cluster-convergence.png  used on input line 29
@@ -582,7 +592,7 @@ Package pdftex.def Info: figures/cluster-convergence.png  used on input line 29
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figures/nonequilibrium-robustness.png, id=335, 497.86pt x 338.063pt>
+<figures/nonequilibrium-robustness.png, id=342, 497.86pt x 338.063pt>
 File: figures/nonequilibrium-robustness.png Graphic file (type png)
 <use figures/nonequilibrium-robustness.png>
 Package pdftex.def Info: figures/nonequilibrium-robustness.png  used on input l
@@ -595,7 +605,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figures/secular-comparison.png, id=336, 787.3415pt x 314.776pt>
+<figures/secular-comparison.png, id=343, 787.3415pt x 314.776pt>
 File: figures/secular-comparison.png Graphic file (type png)
 <use figures/secular-comparison.png>
 Package pdftex.def Info: figures/secular-comparison.png  used on input line 52.
@@ -604,7 +614,7 @@ Package pdftex.def Info: figures/secular-comparison.png  used on input line 52.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<figures/null-model-entanglement.png, id=337, 787.3415pt x 321.2pt>
+<figures/null-model-entanglement.png, id=344, 787.3415pt x 321.2pt>
 File: figures/null-model-entanglement.png Graphic file (type png)
 <use figures/null-model-entanglement.png>
 Package pdftex.def Info: figures/null-model-entanglement.png  used on input lin
@@ -623,11 +633,20 @@ LaTeX Warning: A float is stuck (cannot be placed) on input line 68.
 
 Class revtex4-2 Warning: Deferred float stuck during \clearpage processing.
 
-<figures/nonequilibrium-nv-bath-entropy.png, id=349, 462.1265pt x 315.9805pt>
+<figures/experimental-geometry-6spin.png, id=356, 1004.1515pt x 315.9805pt>
+File: figures/experimental-geometry-6spin.png Graphic file (type png)
+<use figures/experimental-geometry-6spin.png>
+Package pdftex.def Info: figures/experimental-geometry-6spin.png  used on input
+ line 70.
+(pdftex.def)             Requested size: 246.0pt x 77.40866pt.
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<figures/nonequilibrium-nv-bath-entropy.png, id=358, 462.1265pt x 315.9805pt>
 File: figures/nonequilibrium-nv-bath-entropy.png Graphic file (type png)
 <use figures/nonequilibrium-nv-bath-entropy.png>
 Package pdftex.def Info: figures/nonequilibrium-nv-bath-entropy.png  used on in
-put line 70.
+put line 80.
 (pdftex.def)             Requested size: 246.0pt x 168.20172pt.
 )
 
@@ -649,23 +668,24 @@ Underfull \hbox (badness 2285) in paragraph at lines 145--150
  []\OT1/cmr/m/n/9 High-throughput spin-bath char-ac-ter-i-za-tion of spin-
  []
 
-) [11 <./figures/secular-comparison.png> <./figures/null-model-entanglement.png
-> <./figures/nonequilibrium-nv-bath-entropy.png>] (./main.aux)
+[11 <./figures/secular-comparison.png> <./figures/null-model-entanglement.png> 
+<./figures/experimental-geometry-6spin.png> <./figures/nonequilibrium-nv-bath-e
+ntropy.png>]) [12] (./main.aux)
  ***********
 LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-07-20>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: EAE6D1D4F2CD8D9E5310A47794DD855A;7881.
+(rerunfilecheck)             Checksum: BE3C3C612B213EFE2CCEA2BFB92C49F1;8084.
  ) 
 Here is how much of TeX's memory you used:
- 12170 strings out of 473579
- 184555 string characters out of 5728229
- 1961957 words of memory out of 5000000
- 34784 multiletter control sequences out of 15000+600000
+ 12182 strings out of 473579
+ 184951 string characters out of 5728229
+ 1954957 words of memory out of 5000000
+ 34792 multiletter control sequences out of 15000+600000
  573096 words of font info for 91 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,12n,79p,1864b,632s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,1864b,685s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></
@@ -682,15 +702,16 @@ ve/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/
 4/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2024/t
 exmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2024/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf
--dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2024/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/f
-onts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (11 pages, 3433888 bytes).
+-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2024/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2024/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/fon
+ts/type1/public/amsfonts/symbols/msam10.pfb>
+Output written on main.pdf (12 pages, 3935536 bytes).
 PDF statistics:
- 483 PDF objects out of 1000 (max. 8388607)
- 391 compressed objects within 4 object streams
- 107 named destinations out of 1000 (max. 500000)
- 377 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 505 PDF objects out of 1000 (max. 8388607)
+ 407 compressed objects within 5 object streams
+ 111 named destinations out of 1000 (max. 500000)
+ 390 words of extra memory for PDF output out of 10000 (max. 10000000)
 

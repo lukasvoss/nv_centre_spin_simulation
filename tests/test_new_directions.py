@@ -10,6 +10,7 @@ from nvcentre_spin_simulation.nonequilibrium_analysis import (
     analyze_disorder_averaged_coherence,
     analyze_pulse_sequence_drift,
     fit_stretched_exponential,
+    predict_nv_frequency_shift,
     save_disorder_coherence_exponent_plot,
     save_entanglement_vs_cycle_plot,
     save_sequence_drift_plot,
@@ -814,6 +815,41 @@ class TestExperimentalGeometryComparison(unittest.TestCase):
         self.assertEqual(len(result["random_records"]), 2)
         exp_exact = result["experimental"]["exact"]
         self.assertIn("post_cycle_bath_entanglement_negativity", exp_exact)
+
+
+class TestPredictNvFrequencyShift(unittest.TestCase):
+    """Phase 2A: NV frequency shift prediction from bath polarization."""
+
+    def test_known_2spin_coupling(self) -> None:
+        """Hand-calculated shift for 2 spins with known A_zz and polarization."""
+        # Two bath spins with A_zz = 10.0 and 5.0 (simulation units)
+        coupling_tensors = np.zeros((2, 3, 3))
+        coupling_tensors[0, 2, 2] = 10.0  # A_zz for spin 0
+        coupling_tensors[1, 2, 2] = 5.0   # A_zz for spin 1
+        polarization_z = np.array([0.3, -0.1])
+        # delta_omega = 10.0*0.3 + 5.0*(-0.1) = 3.0 - 0.5 = 2.5 sim units
+        result = predict_nv_frequency_shift(coupling_tensors, polarization_z)
+        self.assertAlmostEqual(result["shift_sim_units"], 2.5, places=10)
+        # shift_khz = 2.5 * 1e5 / 1e3 = 250.0 kHz
+        self.assertAlmostEqual(result["shift_khz"], 250.0, places=6)
+        # ramsey_phase = 2.5 * 2*pi * 5.0 = 25*pi ~ 78.54
+        self.assertAlmostEqual(result["ramsey_phase_rad"], 2.5 * 2.0 * np.pi * 5.0, places=6)
+
+    def test_zero_polarization_gives_zero_shift(self) -> None:
+        coupling_tensors = np.zeros((3, 3, 3))
+        coupling_tensors[0, 2, 2] = 100.0
+        coupling_tensors[1, 2, 2] = 50.0
+        coupling_tensors[2, 2, 2] = 25.0
+        polarization_z = np.zeros(3)
+        result = predict_nv_frequency_shift(coupling_tensors, polarization_z)
+        self.assertAlmostEqual(result["shift_sim_units"], 0.0, places=10)
+        self.assertAlmostEqual(result["shift_khz"], 0.0, places=10)
+
+    def test_shape_mismatch_raises(self) -> None:
+        coupling_tensors = np.zeros((2, 3, 3))
+        polarization_z = np.array([0.1, 0.2, 0.3])  # wrong length
+        with self.assertRaises(ValueError):
+            predict_nv_frequency_shift(coupling_tensors, polarization_z)
 
 
 if __name__ == "__main__":
