@@ -4,7 +4,29 @@ The numerical workflow starts from Breuer's product-state jump formulation \cite
 
 Cluster construction is deterministic. For each bath realization, we form a weighted graph from $|d_{\alpha\beta}|$, sort the edges by strength, and greedily merge bath spins subject to a maximum cluster size. Intra-cluster dynamics are treated exactly within the local cluster Hamiltonian. Inter-cluster couplings are handled by the clustered Breuer propagation.
 
-Repeated-cycle propagation is implemented in two ways. First, an exact small-bath cycle propagator evolves the full many-body state through coherent evolution, conditioned measurement, and reset whenever the Hilbert-space dimension remains manageable. Second, a clustered stochastic ensemble propagator evolves the system and bath clusters through the same cycle structure. Exact anchors are therefore available for every paper-level claim in the small-bath regime.
+Repeated-cycle propagation is implemented in three ways. First, an exact small-bath cycle propagator evolves the full many-body state through coherent evolution, conditioned projective measurement, and reset whenever the Hilbert-space dimension remains manageable. Second, an exact unconditional-measurement propagator traces over all NV outcomes (no post-selection), propagating the bath density matrix $\rho_{\mathrm{bath}} = \sum_m \langle m | \rho_{\mathrm{full}} | m \rangle$ through each cycle. Third, a clustered stochastic ensemble propagator evolves the system and bath clusters through the same cycle structure. Exact anchors are therefore available for every paper-level claim in the small-bath regime.
+
+\subsection{Capability Comparison}
+
+Table~\ref{tab:capability} summarizes what each computational approach can and cannot compute. The key distinction is that the cycle protocol provides access to the full bath quantum state at every cycle, while gCCE outputs only the scalar coherence envelope.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lccc}
+\hline
+Observable & Exact cycle & Clustered Breuer & gCCE \\
+\hline
+Coherence $L(t)$ & \checkmark & \checkmark~(biased) & \checkmark~(accurate) \\
+Conditioned bath state & \checkmark & Approximate & \textbf{No} \\
+Bath-bath entanglement & \checkmark & Intra-cluster & \textbf{No} \\
+Bath polarization drift & \checkmark & Approximate & \textbf{No} \\
+NV-bath entanglement & \checkmark & No & \textbf{No} \\
+Measurement back-action & \checkmark & Approximate & \textbf{No} \\
+\hline
+\end{tabular}
+\caption{Observable accessibility by method. gCCE computes coherence accurately and scalably, but is structurally unable to access conditioned bath states or entanglement dynamics.}
+\label{tab:capability}
+\end{table}
 
 \subsection{Pulse-Sequence-Resolved Drift}
 

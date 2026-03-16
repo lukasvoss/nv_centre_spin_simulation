@@ -1853,6 +1853,213 @@ def run_secular_comparison_scan(
     }
 
 
+def run_gcce_blind_spot_comparison(
+    *,
+    n_bath_values: list[int],
+    bath_seeds: list[int],
+    n_cycles: int = 12,
+    r_min: float = 5.0,
+    r_max: float = 15.0,
+    B_z: float = 0.05,
+    lambda_bb: float = 1.0,
+    dt: float = 1e-2,
+    t_max: float = 5.0,
+    sequence: str = "ramsey",
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+    gcce_order: int = 2,
+) -> dict[str, Any]:
+    """Compare gCCE coherence (static) vs cycle-protocol bath observables (evolving)."""
+    from .nonequilibrium_cycles import run_exact_nonequilibrium_cycles
+    from .interacting_bath_model import build_interacting_bath_model
+
+    records = []
+    for n_bath in n_bath_values:
+        for bath_seed in bath_seeds:
+            model = build_nonequilibrium_bath_model(
+                n_bath, r_min, r_max,
+                seed=bath_seed, dt=dt, t_max=t_max,
+                lambda_bb=lambda_bb, cluster_max_size=max(1, n_bath),
+                sequence=sequence, freq_unit_hz=freq_unit_hz,
+                B_z=B_z,
+                reset_protocol=ResetProtocol(reset_probability=1.0),
+                measurement_protocol=MeasurementProtocol(
+                    mode="conditioned_projective", kept_outcome_label="ms0",
+                ),
+            )
+            # Run exact cycles
+            exact = None
+            if n_bath <= exact_n_bath_max:
+                exact = run_exact_nonequilibrium_cycles(
+                    model, n_cycles=n_cycles, max_n_bath=exact_n_bath_max,
+                )
+            # Run gCCE (single-shot, same coherence for every cycle)
+            pycce_result = None
+            try:
+                from .pycce_adapter import run_pycce_coherence
+                model_base = build_interacting_bath_model(
+                    n_bath, r_min, r_max,
+                    B_z=B_z, seed=bath_seed,
+                    dt=dt, t_max=t_max,
+                    lambda_bb=lambda_bb,
+                    cluster_max_size=1,
+                    sequence=sequence,
+                    freq_unit_hz=freq_unit_hz,
+                )
+                bath_config = model_base.base_model.bath_config
+                n_points = model_base.n_steps + 1
+                pycce_result = run_pycce_coherence(
+                    bath_config, B_z, gcce_order, sequence, t_max, n_points, freq_unit_hz,
+                )
+            except ImportError:
+                pass
+
+            rec: dict[str, Any] = {
+                "n_bath": n_bath,
+                "bath_seed": bath_seed,
+                "exact": _exact_record(exact) if exact is not None else None,
+                "pycce": pycce_result,
+                "descriptors": _summarize_nonequilibrium_descriptors(model),
+            }
+            records.append(rec)
+    return {
+        "study": "gcce-blind-spot",
+        "n_bath_values": n_bath_values,
+        "bath_seeds": bath_seeds,
+        "n_cycles": n_cycles,
+        "gcce_order": gcce_order,
+        "records": records,
+    }
+
+
+def run_measurement_conditioning_comparison(
+    *,
+    n_bath_values: list[int],
+    bath_seeds: list[int],
+    n_cycles: int = 12,
+    r_min: float = 5.0,
+    r_max: float = 15.0,
+    B_z: float = 0.0,
+    lambda_bb: float = 1.0,
+    dt: float = 1e-2,
+    t_max: float = 5.0,
+    sequence: str = "ramsey",
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Compare conditioned, unconditional, and no-measurement cycle protocols."""
+    from .nonequilibrium_cycles import (
+        run_exact_nonequilibrium_cycles,
+        run_exact_unconditional_cycles,
+    )
+
+    records = []
+    for n_bath in n_bath_values:
+        if n_bath > exact_n_bath_max:
+            continue
+        for bath_seed in bath_seeds:
+            # Conditioned measurement
+            model_cond = build_nonequilibrium_bath_model(
+                n_bath, r_min, r_max,
+                seed=bath_seed, dt=dt, t_max=t_max,
+                lambda_bb=lambda_bb, cluster_max_size=max(1, n_bath),
+                sequence=sequence, freq_unit_hz=freq_unit_hz,
+                B_z=B_z,
+                reset_protocol=ResetProtocol(reset_probability=1.0),
+                measurement_protocol=MeasurementProtocol(
+                    mode="conditioned_projective", kept_outcome_label="ms0",
+                ),
+            )
+            conditioned = run_exact_nonequilibrium_cycles(
+                model_cond, n_cycles=n_cycles, max_n_bath=exact_n_bath_max,
+            )
+
+            # Unconditional measurement
+            unconditional = run_exact_unconditional_cycles(
+                model_cond, n_cycles=n_cycles, max_n_bath=exact_n_bath_max,
+            )
+
+            records.append({
+                "n_bath": n_bath,
+                "bath_seed": bath_seed,
+                "conditioned": _exact_record(conditioned),
+                "unconditional": _exact_record(unconditional),
+            })
+    return {
+        "study": "measurement-conditioning",
+        "n_bath_values": n_bath_values,
+        "bath_seeds": bath_seeds,
+        "n_cycles": n_cycles,
+        "records": records,
+    }
+
+
+def run_bath_state_engineering_scan(
+    *,
+    n_bath_values: list[int],
+    bath_seeds: list[int],
+    n_cycles: int = 16,
+    r_min: float = 5.0,
+    r_max: float = 15.0,
+    B_z: float = 0.0,
+    lambda_bb: float = 1.0,
+    dt: float = 1e-2,
+    t_max: float = 5.0,
+    reset_probabilities: list[float] | None = None,
+    sequences: list[str] | None = None,
+    exact_n_bath_max: int = 4,
+    freq_unit_hz: float = 1e5,
+) -> dict[str, Any]:
+    """Run exact cycles with protocol variants to show bath state engineering."""
+    from .nonequilibrium_cycles import run_exact_nonequilibrium_cycles
+
+    reset_probabilities = reset_probabilities or [1.0, 0.25]
+    sequences = sequences or ["ramsey", "hahn"]
+
+    records = []
+    for n_bath in n_bath_values:
+        if n_bath > exact_n_bath_max:
+            continue
+        for bath_seed in bath_seeds:
+            protocol_results = []
+            for seq in sequences:
+                for p_reset in reset_probabilities:
+                    model = build_nonequilibrium_bath_model(
+                        n_bath, r_min, r_max,
+                        seed=bath_seed, dt=dt, t_max=t_max,
+                        lambda_bb=lambda_bb, cluster_max_size=max(1, n_bath),
+                        sequence=seq, freq_unit_hz=freq_unit_hz,
+                        B_z=B_z,
+                        reset_protocol=ResetProtocol(reset_probability=p_reset),
+                        measurement_protocol=MeasurementProtocol(
+                            mode="conditioned_projective", kept_outcome_label="ms0",
+                        ),
+                    )
+                    exact = run_exact_nonequilibrium_cycles(
+                        model, n_cycles=n_cycles, max_n_bath=exact_n_bath_max,
+                    )
+                    protocol_results.append({
+                        "sequence": seq,
+                        "reset_probability": p_reset,
+                        "label": f"{seq}/p={p_reset}",
+                        "exact": _exact_record(exact),
+                    })
+            records.append({
+                "n_bath": n_bath,
+                "bath_seed": bath_seed,
+                "protocols": protocol_results,
+            })
+    return {
+        "study": "bath-state-engineering",
+        "n_bath_values": n_bath_values,
+        "bath_seeds": bath_seeds,
+        "n_cycles": n_cycles,
+        "sequences": sequences,
+        "reset_probabilities": reset_probabilities,
+        "records": records,
+    }
+
+
 def save_nonequilibrium_experiment_json(result: dict[str, Any], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(_jsonable(result), indent=2) + "\n", encoding="utf-8")

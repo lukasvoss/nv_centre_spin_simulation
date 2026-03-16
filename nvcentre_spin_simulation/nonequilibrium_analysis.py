@@ -1843,6 +1843,215 @@ def save_three_way_comparison_plot(scan: dict[str, Any], path: Path) -> None:
     plt.close(figure)
 
 
+def save_gcce_blind_spot_plot(scan: dict[str, Any], path: Path) -> None:
+    """2-row figure: top = gCCE coherence (flat); bottom = bath polarization + negativity evolving."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    records = scan.get("records", [])
+    if not records:
+        return
+
+    figure, axes = plt.subplots(2, 2, figsize=(12, 8))
+
+    colors = ["#0f766e", "#1d4ed8", "#a16207", "#dc2626", "#7c3aed", "#64748b"]
+    for idx, rec in enumerate(records):
+        color = colors[idx % len(colors)]
+        n_bath = rec.get("n_bath", "?")
+        seed = rec.get("bath_seed", "?")
+        label = f"N={n_bath}, seed={seed}"
+
+        # Top-left: gCCE coherence (same every cycle)
+        pycce = rec.get("pycce")
+        if pycce is not None:
+            t = np.array(pycce["times"], dtype=float)
+            c = np.array(pycce["coherence"], dtype=float)
+            axes[0, 0].plot(t, c, linewidth=1.5, color=color, alpha=0.6)
+
+        # Top-right: Exact cycle coherence (evolves)
+        exact = rec.get("exact")
+        if exact is not None:
+            cycles = np.array(exact.get("cycle_indices", []), dtype=float)
+            coherence = np.array(exact.get("pre_measurement_coherence", []), dtype=float)
+            if cycles.size:
+                axes[0, 1].plot(cycles, coherence, marker="o", markersize=3,
+                                linewidth=1.5, color=color, label=label)
+
+        # Bottom-left: Bath polarization (evolves)
+        if exact is not None:
+            pol = np.array(exact.get("post_cycle_bath_polarization_z", []), dtype=float)
+            if cycles.size and pol.size:
+                axes[1, 0].plot(cycles, pol, marker="s", markersize=3,
+                                linewidth=1.5, color=color, label=label)
+
+        # Bottom-right: Bath entanglement negativity (evolves)
+        if exact is not None:
+            neg = np.array(exact.get("post_cycle_bath_entanglement_negativity", []), dtype=float)
+            if cycles.size and neg.size:
+                axes[1, 1].plot(cycles, neg, marker="^", markersize=3,
+                                linewidth=1.5, color=color, label=label)
+
+    axes[0, 0].set_xlabel("Time")
+    axes[0, 0].set_ylabel("Coherence")
+    axes[0, 0].set_title("gCCE Coherence (static per cycle)")
+
+    axes[0, 1].set_xlabel("Cycle")
+    axes[0, 1].set_ylabel("Coherence")
+    axes[0, 1].set_title("Exact Cycle Coherence (evolving)")
+    if axes[0, 1].get_legend_handles_labels()[1]:
+        axes[0, 1].legend(fontsize=7)
+
+    axes[1, 0].set_xlabel("Cycle")
+    axes[1, 0].set_ylabel("Bath polarization")
+    axes[1, 0].set_title("Bath Polarization Drift (invisible to gCCE)")
+    if axes[1, 0].get_legend_handles_labels()[1]:
+        axes[1, 0].legend(fontsize=7)
+
+    axes[1, 1].set_xlabel("Cycle")
+    axes[1, 1].set_ylabel("Negativity")
+    axes[1, 1].set_title("Bath Entanglement (invisible to gCCE)")
+    if axes[1, 1].get_legend_handles_labels()[1]:
+        axes[1, 1].legend(fontsize=7)
+
+    figure.suptitle("The gCCE Blind Spot: Bath Evolves While gCCE Stays Static", fontsize=12)
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_measurement_conditioning_plot(scan: dict[str, Any], path: Path) -> None:
+    """3-panel: conditioned vs unconditional negativity, polarization, entropy through cycles."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    records = scan.get("records", [])
+    if not records:
+        return
+
+    figure, axes = plt.subplots(1, 3, figsize=(15, 5))
+
+    colors = ["#0f766e", "#1d4ed8", "#a16207", "#dc2626"]
+    for idx, rec in enumerate(records):
+        color = colors[idx % len(colors)]
+        n_bath = rec.get("n_bath", "?")
+        seed = rec.get("bath_seed", "?")
+        base_label = f"N={n_bath},s={seed}"
+
+        for mode_key, style, mode_label in [
+            ("conditioned", "-", "Cond"),
+            ("unconditional", "--", "Uncond"),
+        ]:
+            data = rec.get(mode_key)
+            if data is None:
+                continue
+            cycles = np.array(data.get("cycle_indices", []), dtype=float)
+            if cycles.size == 0:
+                continue
+            label = f"{base_label} {mode_label}"
+
+            # Negativity
+            neg = np.array(data.get("post_cycle_bath_entanglement_negativity", []), dtype=float)
+            if neg.size:
+                axes[0].plot(cycles, neg, linestyle=style, marker="o", markersize=3,
+                             linewidth=1.5, color=color, label=label)
+
+            # Polarization
+            pol = np.array(data.get("post_cycle_bath_polarization_z", []), dtype=float)
+            if pol.size:
+                axes[1].plot(cycles, pol, linestyle=style, marker="s", markersize=3,
+                             linewidth=1.5, color=color, label=label)
+
+            # Entropy
+            ent = np.array(data.get("post_cycle_bath_entropy_proxy", []), dtype=float)
+            if ent.size:
+                axes[2].plot(cycles, ent, linestyle=style, marker="^", markersize=3,
+                             linewidth=1.5, color=color, label=label)
+
+    axes[0].set_xlabel("Cycle")
+    axes[0].set_ylabel("Negativity")
+    axes[0].set_title("Bath Entanglement: Conditioned vs Unconditional")
+    if axes[0].get_legend_handles_labels()[1]:
+        axes[0].legend(fontsize=6)
+
+    axes[1].set_xlabel("Cycle")
+    axes[1].set_ylabel("Bath polarization")
+    axes[1].set_title("Polarization Drift")
+    if axes[1].get_legend_handles_labels()[1]:
+        axes[1].legend(fontsize=6)
+
+    axes[2].set_xlabel("Cycle")
+    axes[2].set_ylabel("Linear entropy")
+    axes[2].set_title("Bath Entropy")
+    if axes[2].get_legend_handles_labels()[1]:
+        axes[2].legend(fontsize=6)
+
+    figure.suptitle("Measurement Back-Action: Conditioned vs Unconditional", fontsize=12)
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_bath_state_engineering_plot(scan: dict[str, Any], path: Path) -> None:
+    """2x2 grid: protocol-dependent bath state trajectories in (polarization, negativity) space."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    records = scan.get("records", [])
+    if not records:
+        return
+
+    # Collect all protocol labels
+    protocol_labels = []
+    if records:
+        for p in records[0].get("protocols", []):
+            protocol_labels.append(p.get("label", "?"))
+
+    n_protocols = len(protocol_labels)
+    ncols = min(n_protocols, 2)
+    nrows = (n_protocols + ncols - 1) // ncols if n_protocols > 0 else 1
+    figure, axes = plt.subplots(nrows, ncols, figsize=(6 * ncols, 5 * nrows), squeeze=False)
+
+    seed_colors = ["#0f766e", "#1d4ed8", "#a16207", "#dc2626", "#7c3aed", "#64748b"]
+
+    for p_idx, p_label in enumerate(protocol_labels):
+        ax = axes[p_idx // ncols, p_idx % ncols]
+        ax.set_title(p_label, fontsize=10)
+        ax.set_xlabel("Bath polarization")
+        ax.set_ylabel("Bath negativity")
+
+        for rec_idx, rec in enumerate(records):
+            color = seed_colors[rec_idx % len(seed_colors)]
+            n_bath = rec.get("n_bath", "?")
+            seed = rec.get("bath_seed", "?")
+            protocols = rec.get("protocols", [])
+            if p_idx >= len(protocols):
+                continue
+            p_data = protocols[p_idx].get("exact")
+            if p_data is None:
+                continue
+            pol = np.array(p_data.get("post_cycle_bath_polarization_z", []), dtype=float)
+            neg = np.array(p_data.get("post_cycle_bath_entanglement_negativity", []), dtype=float)
+            if pol.size and neg.size:
+                ax.plot(pol, neg, marker="o", markersize=3, linewidth=1.0, color=color,
+                        label=f"N={n_bath},s={seed}", alpha=0.8)
+                ax.plot(pol[0], neg[0], "s", markersize=6, color=color)  # start marker
+                ax.plot(pol[-1], neg[-1], "D", markersize=6, color=color)  # end marker
+        if ax.get_legend_handles_labels()[1]:
+            ax.legend(fontsize=6)
+
+    # Hide empty subplots
+    for p_idx in range(n_protocols, nrows * ncols):
+        axes[p_idx // ncols, p_idx % ncols].set_visible(False)
+
+    figure.suptitle("Bath State Engineering: Protocol-Dependent Trajectories", fontsize=12)
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
 def save_secular_comparison_plot(scan: dict[str, Any], path: Path) -> None:
     """Plot secular vs non-secular coherence and entanglement vs B_z."""
     path.parent.mkdir(parents=True, exist_ok=True)

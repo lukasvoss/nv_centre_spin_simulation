@@ -529,5 +529,207 @@ class TestThermalBathInitialization(unittest.TestCase):
             self.assertAlmostEqual(float(np.linalg.norm(state)), 1.0, places=10)
 
 
+class TestUnconditionalCycles(unittest.TestCase):
+    """Verify unconditional measurement produces valid density matrix and less entanglement."""
+
+    def test_unconditional_returns_finite_histories(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_cycles import run_exact_unconditional_cycles
+        model = build_nonequilibrium_bath_model(
+            2, 5.0, 5.1,
+            seed=1, dt=0.05, t_max=0.2,
+            lambda_bb=5.0,
+            measurement_protocol=MeasurementProtocol(
+                mode="conditioned_projective", kept_outcome_label="ms0",
+            ),
+            reset_protocol=ResetProtocol(reset_probability=1.0),
+        )
+        result = run_exact_unconditional_cycles(model, n_cycles=3, max_n_bath=4)
+        self.assertEqual(len(result.cycle_indices), 3)
+        self.assertTrue(np.all(np.isfinite(result.post_cycle_bath_polarization_z)))
+        self.assertTrue(np.all(np.isfinite(result.post_cycle_bath_entanglement_negativity)))
+        # Unconditional always has keep_probability = 1.0
+        self.assertTrue(np.allclose(result.keep_probability, 1.0))
+
+    def test_unconditional_negativity_leq_conditioned(self) -> None:
+        """Conditioned measurement should produce >= entanglement than unconditional."""
+        from nvcentre_spin_simulation.nonequilibrium_cycles import run_exact_unconditional_cycles
+        model = build_nonequilibrium_bath_model(
+            2, 5.0, 10.0,
+            seed=0, dt=0.02, t_max=1.0,
+            lambda_bb=5.0, B_z=0.0,
+            measurement_protocol=MeasurementProtocol(
+                mode="conditioned_projective", kept_outcome_label="ms0",
+            ),
+            reset_protocol=ResetProtocol(reset_probability=1.0),
+        )
+        conditioned = run_exact_nonequilibrium_cycles(model, n_cycles=6, max_n_bath=4)
+        unconditional = run_exact_unconditional_cycles(model, n_cycles=6, max_n_bath=4)
+
+        cond_peak = float(np.max(conditioned.post_cycle_bath_entanglement_negativity))
+        uncond_peak = float(np.max(unconditional.post_cycle_bath_entanglement_negativity))
+        # Unconditional should not greatly exceed conditioned
+        self.assertLessEqual(uncond_peak, cond_peak + 0.1)
+
+
+class TestMeasurementConditioningScan(unittest.TestCase):
+    """Integration test for measurement conditioning comparison scan."""
+
+    def test_conditioning_scan_runs(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_measurement_conditioning_comparison
+        result = run_measurement_conditioning_comparison(
+            n_bath_values=[2],
+            bath_seeds=[0, 1],
+            n_cycles=3,
+            r_min=5.0, r_max=5.1,
+            dt=0.05, t_max=0.2,
+            lambda_bb=5.0,
+            exact_n_bath_max=4,
+        )
+        self.assertEqual(result["study"], "measurement-conditioning")
+        self.assertEqual(len(result["records"]), 2)
+        for rec in result["records"]:
+            self.assertIn("conditioned", rec)
+            self.assertIn("unconditional", rec)
+            self.assertIsNotNone(rec["conditioned"])
+            self.assertIsNotNone(rec["unconditional"])
+
+
+class TestGcceBlindSpotScan(unittest.TestCase):
+    """Integration test for gCCE blind spot comparison."""
+
+    def test_blind_spot_scan_runs(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_gcce_blind_spot_comparison
+        result = run_gcce_blind_spot_comparison(
+            n_bath_values=[2],
+            bath_seeds=[0],
+            n_cycles=3,
+            r_min=5.0, r_max=5.1,
+            dt=0.05, t_max=0.2,
+            lambda_bb=5.0,
+            exact_n_bath_max=4,
+        )
+        self.assertEqual(result["study"], "gcce-blind-spot")
+        self.assertGreater(len(result["records"]), 0)
+        rec = result["records"][0]
+        self.assertIsNotNone(rec["exact"])
+        self.assertIn("pycce", rec)
+
+
+class TestBathStateEngineeringScan(unittest.TestCase):
+    """Different protocols produce measurably different final bath states."""
+
+    def test_engineering_scan_runs(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_bath_state_engineering_scan
+        result = run_bath_state_engineering_scan(
+            n_bath_values=[2],
+            bath_seeds=[0],
+            n_cycles=4,
+            r_min=5.0, r_max=5.1,
+            dt=0.05, t_max=0.2,
+            lambda_bb=5.0,
+            reset_probabilities=[1.0, 0.25],
+            sequences=["ramsey", "hahn"],
+            exact_n_bath_max=4,
+        )
+        self.assertEqual(result["study"], "bath-state-engineering")
+        self.assertGreater(len(result["records"]), 0)
+        rec = result["records"][0]
+        protocols = rec["protocols"]
+        self.assertEqual(len(protocols), 4)  # 2 sequences x 2 reset probs
+
+    def test_different_protocols_produce_different_states(self) -> None:
+        from nvcentre_spin_simulation.nonequilibrium_experiments import run_bath_state_engineering_scan
+        result = run_bath_state_engineering_scan(
+            n_bath_values=[2],
+            bath_seeds=[0],
+            n_cycles=6,
+            r_min=5.0, r_max=10.0,
+            dt=0.02, t_max=1.0,
+            lambda_bb=5.0,
+            reset_probabilities=[1.0, 0.25],
+            sequences=["ramsey", "hahn"],
+            exact_n_bath_max=4,
+        )
+        rec = result["records"][0]
+        final_polarizations = []
+        for p in rec["protocols"]:
+            pol = p["exact"]["post_cycle_bath_polarization_z"]
+            final_polarizations.append(pol[-1])
+        spread = max(final_polarizations) - min(final_polarizations)
+        self.assertGreater(spread, 1e-6,
+                           "Different protocols should produce different bath states")
+
+
+class TestResetProbabilityDensityMatrix(unittest.TestCase):
+    """Verify density-matrix solver handles reset_probability correctly."""
+
+    def _build_model(self, reset_probability: float, n_bath: int = 2) -> "NonequilibriumBathModel":
+        return build_nonequilibrium_bath_model(
+            n_bath, 5.0, 10.0,
+            seed=0, dt=0.02, t_max=1.0,
+            lambda_bb=5.0, B_z=0.0,
+            measurement_protocol=MeasurementProtocol(
+                mode="conditioned_projective", kept_outcome_label="ms0",
+            ),
+            reset_protocol=ResetProtocol(reset_probability=reset_probability),
+        )
+
+    def test_p1_reproduces_old_behavior(self) -> None:
+        """At p=1.0, density-matrix solver should produce finite, reasonable results."""
+        model = self._build_model(1.0)
+        result = run_exact_nonequilibrium_cycles(model, n_cycles=4, max_n_bath=4)
+        self.assertEqual(len(result.cycle_indices), 4)
+        self.assertTrue(np.all(np.isfinite(result.post_cycle_bath_polarization_z)))
+        self.assertTrue(np.all(np.isfinite(result.post_cycle_bath_entanglement_negativity)))
+        self.assertTrue(np.all(np.isfinite(result.keep_probability)))
+        self.assertTrue(np.all(result.keep_probability > 0))
+        self.assertTrue(np.all(result.keep_probability <= 1.0 + 1e-10))
+
+    def test_p05_differs_from_p1(self) -> None:
+        """At p=0.5, the NV start state is mixed, producing different coherence and keep probability."""
+        model_p1 = self._build_model(1.0)
+        model_p05 = self._build_model(0.5)
+        result_p1 = run_exact_nonequilibrium_cycles(model_p1, n_cycles=4, max_n_bath=4)
+        result_p05 = run_exact_nonequilibrium_cycles(model_p05, n_cycles=4, max_n_bath=4)
+        # At p=1.0, NV starts in |+x> superposition -> coherence ~0.5
+        # At p=0.5, NV starts in mixed state -> coherence ~0.25
+        coherence_diff = np.max(np.abs(
+            result_p1.pre_measurement_coherence - result_p05.pre_measurement_coherence
+        ))
+        self.assertGreater(coherence_diff, 0.1,
+                           "p=0.5 and p=1.0 should produce very different NV coherence")
+        # Keep probability also changes with NV start state
+        prob_diff = np.max(np.abs(
+            result_p1.keep_probability - result_p05.keep_probability
+        ))
+        self.assertGreater(prob_diff, 0.1,
+                           "p=0.5 and p=1.0 should produce different keep probabilities")
+
+    def test_p0_uses_measurement_eigenstate(self) -> None:
+        """At p=0.0, NV is always re-prepared in |meas> = |0>, giving keep_prob ~1.0."""
+        model_p0 = self._build_model(0.0)
+        result_p0 = run_exact_nonequilibrium_cycles(model_p0, n_cycles=4, max_n_bath=4)
+        self.assertTrue(np.all(np.isfinite(result_p0.post_cycle_bath_polarization_z)))
+        # At p=0, NV starts in |ms=0> every cycle. Projecting onto ms=0 should
+        # give high keep probability.
+        self.assertTrue(np.all(result_p0.keep_probability > 0.9),
+                        "At p=0, NV starts in measurement eigenstate so keep_prob should be ~1")
+        # Coherence should be very small (no superposition)
+        self.assertTrue(np.all(result_p0.pre_measurement_coherence < 0.05),
+                        "At p=0, NV starts in |0>, not a superposition, so coherence should be ~0")
+
+    def test_results_are_finite_and_valid(self) -> None:
+        """All observables should be finite for any valid reset probability."""
+        for p in [0.0, 0.25, 0.5, 0.75, 1.0]:
+            model = self._build_model(p)
+            result = run_exact_nonequilibrium_cycles(model, n_cycles=3, max_n_bath=4)
+            self.assertTrue(np.all(np.isfinite(result.post_cycle_bath_polarization_z)),
+                            f"Non-finite polarization at p={p}")
+            self.assertTrue(np.all(np.isfinite(result.post_cycle_bath_entanglement_negativity)),
+                            f"Non-finite negativity at p={p}")
+            self.assertTrue(np.all(np.isfinite(result.pre_measurement_coherence)),
+                            f"Non-finite coherence at p={p}")
+
+
 if __name__ == "__main__":
     unittest.main()

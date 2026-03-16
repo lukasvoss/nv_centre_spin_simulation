@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{20}%
+\begin{thebibliography}{19}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -71,6 +71,34 @@
   {Cole}}\ and\ \bibinfo {author} {\bibfnamefont {L.~C.~L.}\ \bibnamefont
   {Hollenberg}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
   {Nanotechnology}\ } (\bibinfo {year} {2011})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Onizhuk}\ \emph {et~al.}(2021)\citenamefont
+  {Onizhuk}, \citenamefont {Miao}, \citenamefont {Blanton}, \citenamefont {Ma},
+  \citenamefont {Anderson}, \citenamefont {Bourassa}, \citenamefont
+  {Awschalom},\ and\ \citenamefont {Galli}}]{Onizhuk2021}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Onizhuk}}, \bibinfo {author} {\bibfnamefont {K.~C.}\ \bibnamefont {Miao}},
+  \bibinfo {author} {\bibfnamefont {J.~P.}\ \bibnamefont {Blanton}}, \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Ma}}, \bibinfo {author}
+  {\bibfnamefont {C.~P.}\ \bibnamefont {Anderson}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Bourassa}}, \bibinfo {author}
+  {\bibfnamefont {D.~D.}\ \bibnamefont {Awschalom}},\ and\ \bibinfo {author}
+  {\bibfnamefont {G.}~\bibnamefont {Galli}},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {PRX Quantum}\ }\textbf {\bibinfo {volume}
+  {2}},\ \bibinfo {pages} {010311} (\bibinfo {year} {2021})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Onizhuk}\ \emph {et~al.}(2024)\citenamefont
+  {Onizhuk}, \citenamefont {Wang}, \citenamefont {Nagura}, \citenamefont
+  {Clerk},\ and\ \citenamefont {Galli}}]{Onizhuk2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Onizhuk}}, \bibinfo {author} {\bibfnamefont {Y.-X.}\ \bibnamefont {Wang}},
+  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Nagura}}, \bibinfo
+  {author} {\bibfnamefont {A.~A.}\ \bibnamefont {Clerk}},\ and\ \bibinfo
+  {author} {\bibfnamefont {G.}~\bibnamefont {Galli}},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physical Review Letters}\
+  }\textbf {\bibinfo {volume} {132}},\ \bibinfo {pages} {250401} (\bibinfo
+  {year} {2024})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Jerger}\ \emph {et~al.}(2023)\citenamefont {Jerger},
   \citenamefont {Wang}, \citenamefont {Onizhuk}, \citenamefont {Soloway},
   \citenamefont {Solomon}, \citenamefont {Egerstrom}, \citenamefont {Heremans},
@@ -161,34 +189,6 @@
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-P.}\ \bibnamefont
   {Breuer}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
   {Physical Review A}\ } (\bibinfo {year} {2004})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Onizhuk}\ \emph {et~al.}(2021)\citenamefont
-  {Onizhuk}, \citenamefont {Miao}, \citenamefont {Blanton}, \citenamefont {Ma},
-  \citenamefont {Anderson}, \citenamefont {Bourassa}, \citenamefont
-  {Awschalom},\ and\ \citenamefont {Galli}}]{Onizhuk2021}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Onizhuk}}, \bibinfo {author} {\bibfnamefont {K.~C.}\ \bibnamefont {Miao}},
-  \bibinfo {author} {\bibfnamefont {J.~P.}\ \bibnamefont {Blanton}}, \bibinfo
-  {author} {\bibfnamefont {H.}~\bibnamefont {Ma}}, \bibinfo {author}
-  {\bibfnamefont {C.~P.}\ \bibnamefont {Anderson}}, \bibinfo {author}
-  {\bibfnamefont {A.}~\bibnamefont {Bourassa}}, \bibinfo {author}
-  {\bibfnamefont {D.~D.}\ \bibnamefont {Awschalom}},\ and\ \bibinfo {author}
-  {\bibfnamefont {G.}~\bibnamefont {Galli}},\ }\href@noop {} {\bibfield
-  {journal} {\bibinfo  {journal} {PRX Quantum}\ }\textbf {\bibinfo {volume}
-  {2}},\ \bibinfo {pages} {010311} (\bibinfo {year} {2021})}\BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Onizhuk}\ \emph {et~al.}(2024)\citenamefont
-  {Onizhuk}, \citenamefont {Wang}, \citenamefont {Nagura}, \citenamefont
-  {Clerk},\ and\ \citenamefont {Galli}}]{Onizhuk2024}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Onizhuk}}, \bibinfo {author} {\bibfnamefont {Y.-X.}\ \bibnamefont {Wang}},
-  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Nagura}}, \bibinfo
-  {author} {\bibfnamefont {A.~A.}\ \bibnamefont {Clerk}},\ and\ \bibinfo
-  {author} {\bibfnamefont {G.}~\bibnamefont {Galli}},\ }\href@noop {}
-  {\bibfield  {journal} {\bibinfo  {journal} {Physical Review Letters}\
-  }\textbf {\bibinfo {volume} {132}},\ \bibinfo {pages} {250401} (\bibinfo
-  {year} {2024})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Yang}\ and\ \citenamefont {Liu}(2008)}]{Yang2008}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
@@ -207,14 +207,6 @@
   }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical Review
   B}\ }\textbf {\bibinfo {volume} {82}},\ \bibinfo {pages} {045311} (\bibinfo
   {year} {2010})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Onizhuk}\ and\ \citenamefont
-  {Galli}(2021)}]{OnizhukPyCCE2021}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
-  {Onizhuk}}\ and\ \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
-  {Galli}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
-  {Advanced Theory and Simulations}\ }\textbf {\bibinfo {volume} {4}} (\bibinfo
-  {year} {2021})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Schwartz}\ \emph {et~al.}(2017)\citenamefont
   {Schwartz}, \citenamefont {Rosskopf}, \citenamefont {Schmitt}, \citenamefont
   {Tratzmiller}, \citenamefont {Chen}, \citenamefont {McGuinness},
@@ -230,6 +222,23 @@
   \bibnamefont {Plenio}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
   {journal} {Scientific Reports}\ }\textbf {\bibinfo {volume} {7}} (\bibinfo
   {year} {2017})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {London}\ \emph {et~al.}(2013)\citenamefont {London},
+  \citenamefont {Scheuer}, \citenamefont {Cai}, \citenamefont {Schwarz},
+  \citenamefont {Retzker}, \citenamefont {Plenio}, \citenamefont {Kaber},
+  \citenamefont {Neumann},\ and\ \citenamefont {Wrachtrup}}]{London2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {London}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Scheuer}},
+  \bibinfo {author} {\bibfnamefont {J.-M.}\ \bibnamefont {Cai}}, \bibinfo
+  {author} {\bibfnamefont {I.}~\bibnamefont {Schwarz}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Retzker}}, \bibinfo {author} {\bibfnamefont
+  {M.~B.}\ \bibnamefont {Plenio}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Kaber}}, \bibinfo {author} {\bibfnamefont
+  {P.}~\bibnamefont {Neumann}},\ and\ \bibinfo {author} {\bibfnamefont
+  {J.}~\bibnamefont {Wrachtrup}},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Physical Review Letters}\ }\textbf {\bibinfo {volume}
+  {111}},\ \bibinfo {pages} {067601} (\bibinfo {year} {2013})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Rose}\ \emph {et~al.}(2018)\citenamefont {Rose},
   \citenamefont {Touchette}, \citenamefont {Lesanovsky},\ and\ \citenamefont
   {Garrahan}}]{Rose2018}%
@@ -252,21 +261,6 @@
   {\bibfnamefont {R.~L.}\ \bibnamefont {Walsworth}},\ }\href@noop {} {\bibfield
    {journal} {\bibinfo  {journal} {Nature Communications}\ }\textbf {\bibinfo
   {volume} {4}},\ \bibinfo {pages} {1743} (\bibinfo {year} {2013})}\BibitemShut
-  {NoStop}%
-\bibitem [{\citenamefont {Abobeih}\ \emph {et~al.}(2018)\citenamefont
-  {Abobeih}, \citenamefont {Cramer}, \citenamefont {Bakker}, \citenamefont
-  {Kalb}, \citenamefont {Markham}, \citenamefont {Twitchen},\ and\
-  \citenamefont {Taminiau}}]{Abobeih2018}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~H.}\ \bibnamefont
-  {Abobeih}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Cramer}},
-  \bibinfo {author} {\bibfnamefont {M.~A.}\ \bibnamefont {Bakker}}, \bibinfo
-  {author} {\bibfnamefont {N.}~\bibnamefont {Kalb}}, \bibinfo {author}
-  {\bibfnamefont {M.}~\bibnamefont {Markham}}, \bibinfo {author} {\bibfnamefont
-  {D.~J.}\ \bibnamefont {Twitchen}},\ and\ \bibinfo {author} {\bibfnamefont
-  {T.~H.}\ \bibnamefont {Taminiau}},\ }\href@noop {} {\bibfield  {journal}
-  {\bibinfo  {journal} {Nature Communications}\ }\textbf {\bibinfo {volume}
-  {9}},\ \bibinfo {pages} {2552} (\bibinfo {year} {2018})}\BibitemShut
   {NoStop}%
 \bibitem [{\citenamefont {Taminiau}\ \emph {et~al.}(2012)\citenamefont
   {Taminiau}, \citenamefont {Wagenaar}, \citenamefont {van~der Sar},

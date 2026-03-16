@@ -1,40 +1,28 @@
 \section{Results}
 
-\subsection{Reset-Driven Metastability}
+\subsection{The gCCE Blind Spot}
 
-Figure~\ref{fig:metastability} shows the median post-cycle bath polarization from the exact solver across eight reset cycles. The bath response is visibly nonstationary: polarization drifts from near zero to $\sim$$0.1$ by cycle 5 before partially relaxing, with an interquartile range spanning $-0.07$ to $+0.20$. The strongest individual polarization span across the core dataset is $1.04$, occurring for the Hahn sequence with $\lambda_{\mathrm{bb}} = 100$ at reset probability $0.25$. The three reset probabilities ($0.25$, $0.75$, $1.00$) produce nearly identical median trajectories, indicating that the polarization dynamics are driven by the NV-bath interaction during the sensing interval rather than by the reset operation itself.
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-metastability.png}
-\caption{Median post-cycle bath polarization from exact propagation over eight reset cycles. Shaded bands show the interquartile range across disorder seeds. The nonstationary drift demonstrates that repeated NV interrogation drives measurable nonequilibrium bath response.}
-\label{fig:metastability}
-\end{figure}
-
-\subsection{Spectrally Structured Polarization Drift}
-
-The spectral character of the nonequilibrium response becomes apparent when the sensing sequence is varied. Figure~\ref{fig:pulse-drift} shows the cycle-dependent polarization drift and entanglement growth from the exact solver, resolved by sequence type. The median polarization spans are: Hahn $0.64$, CPMG-4 $0.51$, CPMG-2 $0.44$, Ramsey $0.31$. The ordering is significant. If the nonequilibrium bath response were spectrally flat, all sequences would produce the same drift amplitude. Instead, the Hahn echo---which refocuses static components and is sensitive to low-frequency dynamics---produces the largest drift, while Ramsey, sensitive to all frequencies including the static component, produces the smallest. This indicates that the reset-driven nonequilibrium response has spectral weight concentrated at low frequencies, consistent with the slow bath polarization buildup seen in the metastability scans.
-
-CPMG-$N$ sequences produce intermediate drift amplitudes that increase slightly with $N$ (CPMG-4 $>$ CPMG-2), suggesting that the spectral response extends to the CPMG filter frequencies rather than being confined to the quasi-static band.
+The headline result is shown in Fig.~\ref{fig:gcce-blind-spot}. For each bath realization, we run the gCCE coherence calculation alongside exact cycle propagation that tracks the full bath quantum state through 50 measurement-reset cycles. The contrast is stark. gCCE produces a coherence envelope $L(t)$ that is nearly unity ($0.98$--$1.00$) and static every cycle, predicting negligible decoherence. The exact cycle-to-cycle coherence, however, fluctuates dramatically across cycles (ranging from $0.01$ to $0.41$), reflecting the evolving conditioned bath state. The bottom panels reveal the physics gCCE cannot see: bath polarization drifts substantially, with excursions spanning up to $1.0$ in magnitude across cycles (from $-0.4$ to $+0.6$), and pairwise entanglement negativity reaches $\sim$$0.19$, approaching the maximum for spin-$1/2$ pairs. The bath entropy reaches up to $0.48$, indicating significant state mixing. These are not small corrections to the coherence envelope; they represent qualitatively new physics---nonequilibrium polarization buildup, genuine quantum correlations, and cycle-dependent coherence evolution---that is fundamentally inaccessible to any method based on scalar coherence envelopes.
 
 \begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-pulse-drift.png}
-\caption{Pulse-sequence-resolved drift from exact propagation. Left: bath polarization drift by cycle and sequence, showing that Hahn echo produces the largest nonequilibrium response. Right: bath entanglement growth is approximately sequence-independent. Shaded bands show interquartile ranges.}
-\label{fig:pulse-drift}
+\includegraphics[width=\columnwidth]{figures/gcce-blind-spot.png}
+\caption{The gCCE blind spot. Top left: gCCE coherence envelope $L(t)$ (static, nearly unity every cycle). Top right: exact cycle coherence fluctuates strongly ($0.01$--$0.41$). Bottom left: bath polarization drifts with excursions spanning $-0.4$ to $+0.6$ (invisible to gCCE). Bottom right: bath entanglement negativity reaches $\sim$$0.19$ (invisible to gCCE). Data shown for $N_{\mathrm{bath}} = 3$--$4$ across four disorder seeds over 50 cycles.}
+\label{fig:gcce-blind-spot}
 \end{figure}
 
 \subsection{Measurement-Induced Bath Entanglement}
 
-Figure~\ref{fig:entanglement} shows the mean pairwise partial-transpose negativity as a function of cycle, computed from the exact many-body state. The entanglement is substantial---mean values of $\sim$$0.30$ with peaks reaching $0.49$, close to the maximal value for a pair of spin-$1/2$ particles. Two features are noteworthy.
+Figure~\ref{fig:entanglement} shows the mean pairwise partial-transpose negativity as a function of cycle, computed from the exact many-body state. The entanglement is substantial---mean values of $\sim$$0.25$ with peaks reaching $0.49$, close to the maximal value for a pair of spin-$1/2$ particles. Two features are noteworthy.
 
-First, the entanglement is completely insensitive to the reset probability: all three reset values ($0.25$, $0.75$, $1.00$) produce statistically identical negativity trajectories. This means the entanglement is not generated by the reset (which is a system-only operation) but by the NV-bath coupling during the sensing interval. The NV acts as a mediator that entangles bath spins through their shared interaction with the central spin.
+First, the bath-bath entanglement is primarily governed by the NV-bath coupling during the sensing interval rather than the reset operation. The NV acts as a mediator that entangles bath spins through their shared interaction with the central spin. The reset probability provides a secondary effect by modifying the NV start state at each cycle---partial reset prepares the NV in a mixed state, which alters the sensing dynamics. However, the dominant entanglement-generating mechanism is the coherent NV-bath interaction, not the reset.
 
 Second, the entanglement is approximately constant across cycles after an initial transient, rather than growing monotonically. This is consistent with the finite Hilbert space of the small bath: the entanglement saturates rapidly and then fluctuates around a steady-state value that depends on the bath geometry. As a control, we verify that setting the NV-bath coupling to zero ($g_{\mathrm{NV\text{-}bath}} = 0$) produces negligible negativity ($\mathcal{N} < 10^{-6}$; Fig.~\ref{fig:null-model-entanglement}), confirming that the observed entanglement is genuinely mediated by the NV-bath interaction rather than an artifact of the bath-bath Hamiltonian or the measurement protocol.
 
-In the pulse-drift study (right panel of Fig.~\ref{fig:pulse-drift}), the median peak entanglement is approximately sequence-independent ($0.23$--$0.28$), in contrast to the polarization drift which varies by a factor of two across sequences. This decoupling between polarization structure and entanglement generation suggests that the two phenomena probe different aspects of the NV-bath interaction: entanglement reflects the overall coupling strength, while polarization drift is sensitive to the spectral filter of the decoupling sequence.
+In the pulse-drift study (right panel of Fig.~\ref{fig:pulse-drift}), the median peak entanglement is approximately sequence-independent ($0.23$--$0.28$), in contrast to the polarization drift which varies by a factor of two across sequences. This decoupling between polarization structure and entanglement generation suggests that the two phenomena probe different aspects of the NV-bath interaction.
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{figures/nonequilibrium-entanglement.png}
-\caption{Mean pairwise partial-transpose negativity from exact propagation across reset cycles. Entanglement is substantial (up to $0.49$) and insensitive to reset probability, demonstrating that the NV mediates genuine quantum correlations between bath spins as a passive byproduct of the sensing dynamics.}
+\caption{Mean pairwise partial-transpose negativity from exact propagation across reset cycles. Entanglement is substantial (up to $0.49$) and primarily governed by the NV-bath coupling during sensing, with a secondary modulation from the reset probability. The NV mediates genuine quantum correlations between bath spins as a passive byproduct of the sensing dynamics.}
 \label{fig:entanglement}
 \end{figure}
 
@@ -44,125 +32,109 @@ In the pulse-drift study (right panel of Fig.~\ref{fig:pulse-drift}), the median
 \label{fig:null-model-entanglement}
 \end{figure}
 
-\subsection{Finite-Size Decoherence Exponent}
+\subsection{Measurement Back-Action Creates Entanglement}
 
-Figure~\ref{fig:disorder-coherence} shows the disorder-averaged stretched-exponential exponent $n$ as a function of the bath-bath interaction strength $\lambda_{\mathrm{bb}}$, computed over 24 disorder seeds with error bars from the seed-level variability. The exact-solver exponents are $n \approx 1.61 \pm 0.39$ for $N_{\mathrm{bath}} = 2$, $n \approx 1.16 \pm 0.48$ for $N_{\mathrm{bath}} = 3$, $n \approx 1.18 \pm 0.43$ for $N_{\mathrm{bath}} = 4$, $n \approx 1.17$ for $N_{\mathrm{bath}} = 5$, and $n \approx 0.90$ for $N_{\mathrm{bath}} = 6$, all far from the $n = 3$ prediction for a dilute three-dimensional bath in the thermodynamic limit. All fits have $R^2 > 0.93$, confirming that the stretched exponential is the correct functional form even in this few-spin regime.
+To demonstrate that measurement back-action---not merely evolution---shapes the bath quantum state, we compare two measurement protocols: conditioned projective measurement (post-select on $m_s = 0$) and unconditional measurement (trace over all NV outcomes).
 
-Three observations stand out. First, the bath-bath interaction has a negligible effect on the exact exponent: varying $\lambda_{\mathrm{bb}}$ from $0$ to $100$ shifts $n$ by less than $0.01$, well within the disorder uncertainty. The decoherence functional form is determined by the NV-bath geometry, not by intra-bath correlations, at these small sizes. Second, the exponent decreases monotonically from $N_{\mathrm{bath}} = 2$ ($n \approx 1.61$) to $N_{\mathrm{bath}} = 6$ ($n \approx 0.90$), moving \emph{toward} the $n = 3$ thermodynamic limit but still far from it. The trend suggests that the approach to universality requires significantly larger baths ($N \gg 6$). Third, the clustered solver produces qualitatively correct decay shapes ($n \approx 0.83$--$0.93$, $R^2 > 0.99$) but systematically underestimates $T_2$ by an order of magnitude (exact $T_2 \approx 7$--$17$ vs.\ cluster $T_2 \approx 0.6$--$0.9$; see Fig.~\ref{fig:solver-t2-bias} for a quantitative bias analysis).
+Figure~\ref{fig:measurement-conditioning} shows the results for $N_{\mathrm{bath}} = 3$--$4$ across four disorder seeds over 12 cycles. Conditioned measurement produces substantially more bath entanglement than unconditional measurement: the conditioned negativity reaches $\sim$$0.19$ with typical values around $0.10$, while the unconditional negativity remains below $\sim$$0.04$ and decays toward zero over the final cycles. The bath entropy follows sharply distinct trajectories: under unconditional measurement, the bath entropy grows steadily (reaching up to $0.49$), reflecting the increasing mixedness of the reduced bath state. Under conditioned measurement, the entropy is systematically lower (median $\sim$$0.32$ vs.\ $\sim$$0.46$ for unconditional), consistent with a purer bath state that retains more quantum coherence.
 
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-disorder-coherence.png}
-\caption{Disorder-averaged stretched-exponential exponent $n$ vs.\ bath-bath interaction strength (24 seeds, $N_{\mathrm{bath}} = 2$--$4$). Exact exponents range $n \approx 0.9$--$1.6$, far from the $n = 3$ thermodynamic-limit prediction (dashed line). The bath-bath interaction has negligible effect on the exponent at these small sizes.}
-\label{fig:disorder-coherence}
-\end{figure}
-
-\subsection{Bath-Size Scaling}
-
-A central question is whether the mesoscopic quantum signatures identified above persist at larger bath sizes. Figure~\ref{fig:bath-scaling} addresses this by extending the analysis to $N_{\mathrm{bath}} = 4$--$10$ using the clustered Breuer solver (cluster-$2$), with exact anchors up to $N_{\mathrm{bath}} = 6$ (Hilbert space dimension $3 \times 2^6 = 192$).
-
-Panel~(a) shows that the polarization span remains positive and roughly constant across bath sizes, indicating that the reset-driven nonequilibrium response does not vanish as the bath grows. Panel~(b) shows that peak bath entanglement (pairwise negativity) persists, though the per-pair value decreases as expected when more pairs share a finite entanglement resource.
-
-Panel~(c) tracks the stretched-exponential exponent $n$ with bath size. The exact exponent decreases from $n \approx 1.6$ at $N_{\mathrm{bath}} = 2$ to $n \approx 0.9$ at $N_{\mathrm{bath}} = 6$, trending toward but still far from the $n = 3$ thermodynamic limit. Panel~(d) shows the ratio $T_2^{(\mathrm{cluster-2})} / T_2^{(\mathrm{cluster-1})}$ vs.\ $N_{\mathrm{bath}}$: at $N = 2$--$4$ the ratio is near unity (confirming the earlier finding that cluster sizes are indistinguishable), but at larger $N$ the ratio departs from $1.0$, demonstrating that intra-bath correlations captured by cluster-$2$ become increasingly relevant.
+These results demonstrate that the act of post-selecting on a specific NV outcome---not just the NV-bath interaction during evolution---is essential for generating the observed bath entanglement. The unconditional protocol, which corresponds to tracing over all measurement outcomes, produces a more mixed bath state where outcome-dependent correlations are averaged away. This is precisely the measurement channel that gCCE implicitly assumes.
 
 \begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-bath-scaling.png}
-\caption{Bath-size scaling of key observables from $N_{\mathrm{bath}} = 2$ to $10$. (a)~Polarization span remains positive. (b)~Peak entanglement persists. (c)~Decoherence exponent stays far from the thermodynamic limit. (d)~Cluster-$1$ and cluster-$2$ solvers begin to diverge at larger $N$.}
-\label{fig:bath-scaling}
+\includegraphics[width=\columnwidth]{figures/measurement-conditioning.png}
+\caption{Measurement back-action comparison. Conditioned projective measurement (solid) produces more bath entanglement (left), different polarization trajectories (center), and lower entropy (right) than unconditional measurement (dashed). Data for $N_{\mathrm{bath}} = 3$--$4$ across four disorder seeds.}
+\label{fig:measurement-conditioning}
 \end{figure}
 
-\subsection{$\lambda_{\mathrm{bb}}$ Sensitivity at Larger Bath Sizes}
+\subsection{Protocol-Dependent Bath State Engineering}
 
-At $N_{\mathrm{bath}} = 2$--$4$, the bath-bath interaction strength $\lambda_{\mathrm{bb}}$ has no effect on the decoherence exponent (Fig.~\ref{fig:disorder-coherence}). Figure~\ref{fig:lambda-sensitivity} extends this analysis to larger baths. At $N_{\mathrm{bath}} = 2$, there is only one bath-bath pair, while at $N_{\mathrm{bath}} = 10$ there are $45$ pairs. The cumulative effect of $\lambda_{\mathrm{bb}}$ should scale with pair count. If the exponent-vs-$\lambda_{\mathrm{bb}}$ curves develop a slope at larger $N$, it confirms that intra-bath interactions matter in the mesoscopic regime. If they remain flat, it establishes that the decoherence functional form is determined entirely by the NV-bath geometry, a publishable negative result.
+Different sensing sequences drive the bath into qualitatively different quantum states. Figure~\ref{fig:bath-state-engineering} shows bath state trajectories in the (polarization, negativity) plane for Ramsey and Hahn sequences, each at two reset probabilities ($p = 1.0$ and $p = 0.25$), over 16 cycles with $N_{\mathrm{bath}} = 3$--$4$.
+
+Both the pulse sequence and the reset probability shape the bath state. Ramsey and Hahn sequences trace visibly different paths: Hahn produces wider polarization spread (up to $|{\Delta}p_z| \approx 0.4$), while Ramsey produces more moderate excursions. The reset probability provides a secondary but significant control knob: at $p = 0.25$, the NV starts each cycle predominantly in $|0\rangle$ rather than the Ramsey superposition, which modifies the NV-bath coupling during sensing. This leads to quantitatively different bath state trajectories---for example, Hahn at $p = 1.0$ reaches polarization $-0.42$ with negativity $0.14$, while Hahn at $p = 0.25$ reaches polarization $-0.25$ with negativity $0.02$. Different disorder realizations within the same protocol trace distinct trajectories, reflecting the geometry-dependent coupling structure.
+
+The reset probability provides a secondary control knob. At $p = 1.0$, the NV starts each cycle in the Ramsey superposition $(|0\rangle + |-1\rangle)/\sqrt{2}$, while at $p = 0.25$, the NV starts in a mixed state $\rho_{\mathrm{NV}} = 0.25|\psi_{\mathrm{prep}}\rangle\langle\psi_{\mathrm{prep}}| + 0.75|0\rangle\langle 0|$. This mixed start state modifies the NV-bath coupling during sensing, as the $|0\rangle$ component couples differently to the bath than the superposition. The dominant control parameter remains the pulse sequence, which determines the spectral character of the NV-bath interaction.
 
 \begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-lambda-sensitivity.png}
-\caption{Stretched-exponential exponent $n$ vs.\ $\lambda_{\mathrm{bb}}$, one curve per $N_{\mathrm{bath}}$. At small bath sizes the curves are flat; any departure at larger $N$ indicates that intra-bath correlations influence the decoherence functional form.}
-\label{fig:lambda-sensitivity}
+\includegraphics[width=\columnwidth]{figures/bath-state-engineering.png}
+\caption{Bath state engineering via protocol choice. Each panel shows one protocol variant (Ramsey or Hahn, with reset probability $p = 1.0$ or $0.25$); different disorder seeds trace different paths in the (polarization, negativity) plane. Square markers indicate cycle 1, diamonds the final cycle. Both sequence and reset probability shape the trajectories: Hahn at $p = 1.0$ produces the largest polarization excursions and entanglement, while partial reset ($p = 0.25$) yields systematically different endpoints.}
+\label{fig:bath-state-engineering}
 \end{figure}
 
-\subsection{NV-Bath Entanglement}
+\subsection{NV-Bath vs Bath-Bath Entanglement Asymmetry}
 
-The bath-bath entanglement studied in Sec.~III.C is insensitive to the reset probability, which might seem to weaken the ``reset-driven'' narrative. However, the NV-bath entanglement (system-environment entanglement) \emph{is} reset-dependent. Figure~\ref{fig:nv-bath-entropy} shows the linear entropy of the NV reduced density matrix across cycles, computed from the exact joint NV-bath state before each measurement. At reset probability $1.0$, each reset fully disentangles the NV from the bath, producing a sawtooth pattern: entropy grows during the sensing interval and drops sharply at reset. At reset probability $0.25$, disentanglement is less frequent, and the NV-bath entropy grows monotonically.
+The NV-bath entanglement (system-environment entanglement) is reset-dependent. Figure~\ref{fig:nv-bath-entropy} shows the linear entropy of the NV reduced density matrix across cycles, computed from the exact joint NV-bath state before each measurement. At reset probability $1.0$, the NV starts each cycle in a pure superposition state that can develop substantial entanglement with the bath during sensing. At reset probability $0.25$, the NV starts predominantly in $|0\rangle$, a state that couples differently to the bath, producing distinct entropy trajectories.
 
-This contrast resolves the apparent puzzle: the reset operation disentangles the NV from its environment without disturbing intra-bath correlations. Bath-bath entanglement is generated by the NV-mediated interaction during sensing and is unaffected by reset. NV-bath entanglement is destroyed by reset and rebuilt during each sensing interval.
+This illustrates how the reset probability shapes the NV-bath interface: full reset ($p = 1.0$) restores the NV to its Ramsey superposition, maximizing the range of NV-bath entanglement that develops during each sensing interval, while partial reset ($p = 0.25$) keeps the NV closer to $|0\rangle$, producing a different entanglement profile. The bath-bath entanglement, by contrast, is primarily generated by the NV-mediated interaction during the sensing interval and is less sensitive to the specific NV start state.
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{figures/nonequilibrium-nv-bath-entropy.png}
-\caption{NV-bath linear entropy (exact solver) vs.\ cycle for different reset probabilities. The reset operation disentangles the system from the bath: full reset ($p = 1.0$) produces a sawtooth pattern, while partial reset ($p = 0.25$) allows steady entropy growth.}
+\caption{NV-bath linear entropy (exact solver) vs.\ cycle for different reset probabilities. Full reset ($p = 1.0$) restores the NV superposition at each cycle, while partial reset ($p = 0.25$) keeps the NV closer to $|0\rangle$, producing distinct entropy trajectories.}
 \label{fig:nv-bath-entropy}
 \end{figure}
 
-\subsection{Exact-Anchor Benchmark and Regime Characterization}
+\subsection{Spectrally Structured Polarization Drift}
 
-The repeated-cycle exact-anchor benchmark (Fig.~\ref{fig:benchmark}) shows that all solver variants (jump and mean-field, cluster sizes 1--3) produce similar median coherence RMSE of $\sim$$0.164$ relative to exact propagation. In the broadened robustness scan (Fig.~\ref{fig:robustness} and Table~\ref{tab:robustness-summary}), the four shell slices map out a regime landscape: the polarization span ranges from $2.4 \times 10^{-1}$ in the tight-strong shell (where NV-bath coupling is strongest) to $3.6 \times 10^{-2}$ in the outer shell (where coupling is weakest). The span remains positive throughout, confirming that the nonequilibrium response persists across the entire coupling range studied. Cluster-size-$2$ refinement improves on the independent baseline in $18$--$52$ jump cases and $75$--$91$ mean-field cases across the four slices. An early-to-late inference rule achieves only $0.54$--$0.56$ held-out balanced accuracy, consistent with chance-level performance and indicating that the nonequilibrium response is multidimensional rather than capturable by a single scalar feature.
+The spectral character of the nonequilibrium response becomes apparent when the sensing sequence is varied. Figure~\ref{fig:pulse-drift} shows the cycle-dependent polarization drift and entanglement growth from the exact solver, resolved by sequence type. The median polarization spans are: Hahn $0.64$, CPMG-4 $0.51$, CPMG-2 $0.44$, Ramsey $0.31$. The ordering is significant. If the nonequilibrium bath response were spectrally flat, all sequences would produce the same drift amplitude. Instead, the Hahn echo---which refocuses static components and is sensitive to low-frequency dynamics---produces the largest drift, while Ramsey, sensitive to all frequencies including the static component, produces the smallest.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/nonequilibrium-pulse-drift.png}
+\caption{Pulse-sequence-resolved drift from exact propagation. Left: bath polarization drift by cycle and sequence. Right: bath entanglement growth is approximately sequence-independent. Shaded bands show interquartile ranges.}
+\label{fig:pulse-drift}
+\end{figure}
+
+\subsection{Finite-Size Decoherence Exponents}
+
+Figure~\ref{fig:disorder-coherence} shows the disorder-averaged stretched-exponential exponent $n$ as a function of the bath-bath interaction strength $\lambda_{\mathrm{bb}}$, computed over 24 disorder seeds with error bars from the seed-level variability. The exact-solver exponents are $n \approx 1.61 \pm 0.39$ for $N_{\mathrm{bath}} = 2$, $n \approx 1.16 \pm 0.48$ for $N_{\mathrm{bath}} = 3$, $n \approx 1.18 \pm 0.43$ for $N_{\mathrm{bath}} = 4$, $n \approx 1.17$ for $N_{\mathrm{bath}} = 5$, and $n \approx 0.90$ for $N_{\mathrm{bath}} = 6$, all far from the $n = 3$ prediction for a dilute three-dimensional bath in the thermodynamic limit. All fits have $R^2 > 0.93$, confirming that the stretched exponential is the correct functional form even in this few-spin regime.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/nonequilibrium-disorder-coherence.png}
+\caption{Disorder-averaged stretched-exponential exponent $n$ vs.\ bath-bath interaction strength (24 seeds, $N_{\mathrm{bath}} = 2$--$4$). Exact exponents range $n \approx 0.9$--$1.6$, far from the $n = 3$ thermodynamic-limit prediction (dashed line).}
+\label{fig:disorder-coherence}
+\end{figure}
+
+\subsection{Solver Benchmarks}
+
+The repeated-cycle exact-anchor benchmark (Fig.~\ref{fig:benchmark}) shows that all solver variants (jump and mean-field, cluster sizes 1--3) produce similar median coherence RMSE of $\sim$$0.164$ relative to exact propagation. The clustered Breuer solver reproduces the correct decoherence functional form but systematically underestimates $T_2$ by an order of magnitude (Fig.~\ref{fig:solver-t2-bias}). The PyCCE benchmark (Fig.~\ref{fig:pycce-benchmark}) confirms that gCCE-4 agrees with exact propagation for single-cycle coherence, corroborating that the $T_2$ bias is specific to the product-state ansatz. Cluster-size convergence (Fig.~\ref{fig:cluster-convergence}) shows that increasing $k$ from 1 to 4 improves the $T_2$ ratio only modestly.
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{figures/nonequilibrium-benchmark.png}
-\caption{Median coherence RMSE relative to exact repeated-cycle propagation. All solver variants produce comparable error, indicating that the few-spin regime does not strongly differentiate between cluster sizes.}
+\caption{Median coherence RMSE relative to exact repeated-cycle propagation.}
 \label{fig:benchmark}
 \end{figure}
 
 \begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/pycce-benchmark.png}
+\caption{Three-way comparison: exact, clustered Breuer, and gCCE-4. Exact and gCCE agree; clustered Breuer introduces spurious decoherence.}
+\label{fig:pycce-benchmark}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/solver-t2-bias.png}
+\caption{Solver $T_2$ bias: points below the identity line indicate systematic underestimation.}
+\label{fig:solver-t2-bias}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/cluster-convergence.png}
+\caption{Cluster-size convergence: $T_2^{(k)} / T_2^{(\mathrm{exact})}$ vs.\ cluster size $k$.}
+\label{fig:cluster-convergence}
+\end{figure}
+
+\begin{figure}[t]
 \includegraphics[width=\columnwidth]{figures/nonequilibrium-robustness.png}
-\caption{Robustness across four shell slices. Polarization span (blue line) decreases with shell radius while remaining above zero throughout.}
+\caption{Robustness across four shell slices.}
 \label{fig:robustness}
 \end{figure}
 
 \begin{table}[t]
 \centering
 \input{generated/nonequilibrium-robustness-table.tex}
-\caption{Numerical summary of the broadened core dataset across four shell slices.}
+\caption{Numerical summary across four shell slices.}
 \label{tab:robustness-summary}
 \end{table}
 
 \begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/solver-t2-bias.png}
-\caption{Solver $T_2$ bias: exact vs.\ clustered coherence times. Points below the identity line (dashed) indicate systematic underestimation by the clustered solver.}
-\label{fig:solver-t2-bias}
-\end{figure}
-
-\subsection{Cluster-Size Convergence}
-
-Figure~\ref{fig:cluster-convergence} shows the ratio $T_2^{(k)} / T_2^{(\mathrm{exact})}$ as a function of cluster size $k$ for $N_{\mathrm{bath}} = 4$ and $6$ (the two bath sizes with exact anchors). At $N = 4$, the ratio improves from $0.13$ (independent bath, $k = 1$) to $0.23$ ($k = 4$), a modest but consistent improvement. At $N = 6$, the ratios are lower overall ($0.10$--$0.13$), indicating that the factored-state ansatz becomes a poorer approximation as the bath grows. Even at the largest cluster size $k = 4$, the solver underestimates $T_2$ by a factor of $\sim$$4$--$8\times$. This confirms that the $T_2$ bias identified in the disorder-averaged analysis is intrinsic to the product-state factorization and cannot be eliminated by cluster refinement alone in the mesoscopic regime.
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/cluster-convergence.png}
-\caption{Cluster-size convergence: $T_2^{(k)} / T_2^{(\mathrm{exact})}$ vs.\ cluster size $k$ for $N_{\mathrm{bath}} = 4$ and $6$. Increasing $k$ improves the ratio modestly but the clustered solver remains a factor of $4$--$8\times$ below the exact value.}
-\label{fig:cluster-convergence}
-\end{figure}
-
-\subsection{Multi-Sequence Decoherence Exponents}
-
-The multi-sequence coherence analysis (Fig.~\ref{fig:multi-sequence-exponent}) reveals that the decoherence exponent $n$ depends on the sensing sequence. Ramsey (free induction) produces the largest exponents ($n \approx 1.1$--$2.3$), while Hahn echo and CPMG sequences yield lower values ($n \approx 0.6$--$1.2$). This sequence dependence shows that the spectral filter of the decoupling protocol modifies not just the decay timescale $T_2$ but also the functional form of the coherence envelope. The result is consistent with the spectral structure identified in the polarization-drift study: sequences that suppress the static component expose a different effective noise spectrum, leading to a different stretched-exponential shape.
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/multi-sequence-exponent.png}
-\caption{Stretched-exponential exponent $n$ by sensing sequence. Ramsey produces the largest exponents; echo-based sequences yield lower $n$, confirming that the spectral filter modifies the decoherence functional form.}
-\label{fig:multi-sequence-exponent}
-\end{figure}
-
-\subsection{PyCCE Benchmark}
-
-To validate against a community-standard solver, we compare our exact propagation and clustered Breuer solver against the generalized cluster correlation expansion (gCCE) implemented in PyCCE~\cite{OnizhukPyCCE2021} (Fig.~\ref{fig:pycce-benchmark}). For bath sizes $N = 2$--$6$ at $B_z = 0.05$~T, the gCCE-4 coherence agrees with the exact solver: both show minimal decay within the simulation window, with fitted $T_2 > 200$ simulation units. In contrast, the clustered Breuer solver produces $T_2 \approx 0.2$--$6$ simulation units---two orders of magnitude shorter. This confirms that the spurious decoherence in the clustered solver is an artifact of the factored-state ansatz, not a physical effect missed by other methods.
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/pycce-benchmark.png}
-\caption{Three-way comparison of coherence solvers: exact propagation, clustered Breuer, and gCCE-4 (PyCCE). The exact and gCCE solvers agree (minimal decay), while the clustered Breuer solver introduces spurious decoherence.}
-\label{fig:pycce-benchmark}
-\end{figure}
-
-\subsection{Secular Approximation Validation}
-
-Figure~\ref{fig:secular-comparison} shows the difference in coherence and entanglement between the secular and full (non-secular) dipolar Hamiltonians as a function of external field $B_z$. At $B_z \geq 0.05$~T, the coherence difference is below $10^{-4}$ and the entanglement difference is negligible, validating the secular approximation used throughout this work. Even at the lowest field tested ($B_z = 0.001$~T), the difference remains below $4 \times 10^{-4}$, confirming that the non-secular terms contribute negligibly in the parameter regime studied here.
-
-\begin{figure}[t]
 \includegraphics[width=\columnwidth]{figures/secular-comparison.png}
-\caption{Secular approximation validation: difference between secular and full dipolar coherence (left) and entanglement (right) vs.\ external field $B_z$. Differences are negligible at all fields tested.}
+\caption{Secular approximation validation: differences are negligible at all fields tested.}
 \label{fig:secular-comparison}
-\end{figure}
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{figures/trajectory-convergence.png}
-\caption{Trajectory convergence: mean and standard deviation of key observables as a function of sample count. Decreasing standard deviation with increasing samples confirms adequate convergence of the stochastic solver.}
-\label{fig:trajectory-convergence}
 \end{figure}

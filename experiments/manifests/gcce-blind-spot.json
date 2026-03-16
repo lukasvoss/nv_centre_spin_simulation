@@ -1,0 +1,21 @@
+{
+  "study": "gcce-blind-spot",
+  "json_out": "docs/gcce-blind-spot.json",
+  "plot_out": "paper/figures/gcce-blind-spot.png",
+  "skip_existing": false,
+  "parameters": {
+    "n_bath_values": [3, 4],
+    "bath_seeds": [0, 1, 2, 3],
+    "n_cycles": 50,
+    "r_min": 3.0,
+    "r_max": 15.0,
+    "B_z": 0.0,
+    "lambda_bb": 1.0,
+    "dt": 0.01,
+    "t_max": 20.0,
+    "sequence": "ramsey",
+    "exact_n_bath_max": 4,
+    "freq_unit_hz": 1e5,
+    "gcce_order": 2
+  }
+}

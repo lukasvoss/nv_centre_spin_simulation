@@ -3,6 +3,7 @@
 ## Project Overview
 
 This is a quantum physics simulation project for NV-centre spin dynamics. It contains MATLAB prototypes from a bachelor thesis and a clean Python reimplementation with verification infrastructure.
+The vision for this project is written into plan/vision.md
 
 ## Key Commands
 

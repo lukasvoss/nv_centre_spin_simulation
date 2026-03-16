@@ -38,11 +38,14 @@ from .nonequilibrium_analysis import (
     build_nonequilibrium_paper_report,
     build_nonequilibrium_report,
     save_bath_size_scaling_plot,
+    save_bath_state_engineering_plot,
     save_cluster_convergence_plot,
     save_coupling_strength_table,
     save_disorder_coherence_exponent_plot,
     save_entanglement_vs_cycle_plot,
+    save_gcce_blind_spot_plot,
     save_lambda_sensitivity_vs_bath_size_plot,
+    save_measurement_conditioning_plot,
     save_multi_sequence_exponent_plot,
     save_multipartite_entanglement_plot,
     save_nonequilibrium_benchmark_plot,
@@ -68,11 +71,14 @@ from .nonequilibrium_analysis import (
     save_trajectory_convergence_plot,
 )
 from .nonequilibrium_experiments import (
+    run_bath_state_engineering_scan,
     run_bath_state_inference_scan,
     run_breuer_cce_benchmark,
     run_cluster_convergence_scan,
     run_disorder_averaged_coherence_scan,
+    run_gcce_blind_spot_comparison,
     run_hyperpolarization_scan,
+    run_measurement_conditioning_comparison,
     run_metastability_scan,
     run_multi_sequence_coherence_scan,
     run_nonequilibrium_paper_dataset,
@@ -384,6 +390,27 @@ def main() -> int:
         if "plot_out" in manifest:
             save_secular_comparison_plot(result, Path(manifest["plot_out"]))
         print(f"Saved secular comparison study to {manifest['json_out']}")
+        return 0
+
+    if study == "gcce-blind-spot":
+        result = _load_or_run_json_study(manifest, runner=run_gcce_blind_spot_comparison)
+        if "plot_out" in manifest:
+            save_gcce_blind_spot_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved gCCE blind spot comparison to {manifest['json_out']}")
+        return 0
+
+    if study == "measurement-conditioning":
+        result = _load_or_run_json_study(manifest, runner=run_measurement_conditioning_comparison)
+        if "plot_out" in manifest:
+            save_measurement_conditioning_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved measurement conditioning comparison to {manifest['json_out']}")
+        return 0
+
+    if study == "bath-state-engineering":
+        result = _load_or_run_json_study(manifest, runner=run_bath_state_engineering_scan)
+        if "plot_out" in manifest:
+            save_bath_state_engineering_plot(result, Path(manifest["plot_out"]))
+        print(f"Saved bath state engineering scan to {manifest['json_out']}")
         return 0
 
     raise ValueError(f"Unsupported study type {study!r}.")
