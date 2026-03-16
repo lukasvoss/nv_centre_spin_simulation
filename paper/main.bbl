@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{19}%
+\begin{thebibliography}{23}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -142,6 +142,64 @@
   {author} {\bibfnamefont {R.}~\bibnamefont {Hanson}},\ }\href@noop {}
   {\bibfield  {journal} {\bibinfo  {journal} {Scientific Reports}\ }\textbf
   {\bibinfo {volume} {2}} (\bibinfo {year} {2012})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abobeih}\ \emph {et~al.}(2019)\citenamefont
+  {Abobeih}, \citenamefont {Randall}, \citenamefont {Bradley}, \citenamefont
+  {Bartling}, \citenamefont {Bakker}, \citenamefont {Degen}, \citenamefont
+  {Markham}, \citenamefont {Twitchen},\ and\ \citenamefont
+  {Taminiau}}]{Abobeih2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~H.}\ \bibnamefont
+  {Abobeih}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Randall}},
+  \bibinfo {author} {\bibfnamefont {C.~E.}\ \bibnamefont {Bradley}}, \bibinfo
+  {author} {\bibfnamefont {H.~P.}\ \bibnamefont {Bartling}}, \bibinfo {author}
+  {\bibfnamefont {M.~A.}\ \bibnamefont {Bakker}}, \bibinfo {author}
+  {\bibfnamefont {M.~J.}\ \bibnamefont {Degen}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Markham}}, \bibinfo {author} {\bibfnamefont
+  {D.~J.}\ \bibnamefont {Twitchen}},\ and\ \bibinfo {author} {\bibfnamefont
+  {T.~H.}\ \bibnamefont {Taminiau}},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {Nature}\ }\textbf {\bibinfo {volume} {576}} (\bibinfo
+  {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {van~de Stolpe}\ \emph {et~al.}(2024)\citenamefont
+  {van~de Stolpe}, \citenamefont {Kwiatkowski}, \citenamefont {Bradley},
+  \citenamefont {Randall}, \citenamefont {Abobeih}, \citenamefont
+  {Breitweiser},\ and\ \citenamefont {Taminiau}}]{vanDeStolpe2024}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.~L.}\ \bibnamefont
+  {van~de Stolpe}}, \bibinfo {author} {\bibfnamefont {D.~P.}\ \bibnamefont
+  {Kwiatkowski}}, \bibinfo {author} {\bibfnamefont {C.~E.}\ \bibnamefont
+  {Bradley}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Randall}},
+  \bibinfo {author} {\bibfnamefont {M.~H.}\ \bibnamefont {Abobeih}}, \bibinfo
+  {author} {\bibfnamefont {S.~A.}\ \bibnamefont {Breitweiser}},\ and\ \bibinfo
+  {author} {\bibfnamefont {T.~H.}\ \bibnamefont {Taminiau}},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Nature Communications}\ }\textbf
+  {\bibinfo {volume} {15}} (\bibinfo {year} {2024})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Pfaff}\ \emph {et~al.}(2013)\citenamefont {Pfaff},
+  \citenamefont {Taminiau}, \citenamefont {Robledo}, \citenamefont {Bernien},
+  \citenamefont {Markham}, \citenamefont {Twitchen},\ and\ \citenamefont
+  {Hanson}}]{Pfaff2013}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Pfaff}}, \bibinfo {author} {\bibfnamefont {T.~H.}\ \bibnamefont {Taminiau}},
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Robledo}}, \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Bernien}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Markham}}, \bibinfo {author} {\bibfnamefont
+  {D.~J.}\ \bibnamefont {Twitchen}},\ and\ \bibinfo {author} {\bibfnamefont
+  {R.}~\bibnamefont {Hanson}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Physics}\ }\textbf {\bibinfo {volume} {9}} (\bibinfo {year}
+  {2013})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Bartling}\ \emph {et~al.}(2022)\citenamefont
+  {Bartling}, \citenamefont {Abobeih}, \citenamefont {Pingault}, \citenamefont
+  {Degen}, \citenamefont {Gross},\ and\ \citenamefont
+  {Taminiau}}]{Bartling2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.~P.}\ \bibnamefont
+  {Bartling}}, \bibinfo {author} {\bibfnamefont {M.~H.}\ \bibnamefont
+  {Abobeih}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont {Pingault}},
+  \bibinfo {author} {\bibfnamefont {M.~J.}\ \bibnamefont {Degen}}, \bibinfo
+  {author} {\bibfnamefont {S.~J.~H.}\ \bibnamefont {Gross}},\ and\ \bibinfo
+  {author} {\bibfnamefont {T.~H.}\ \bibnamefont {Taminiau}},\ }\href@noop {}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physical Review X}\ }\textbf
+  {\bibinfo {volume} {12}} (\bibinfo {year} {2022})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Gangloff}\ \emph {et~al.}(2019)\citenamefont
   {Gangloff}, \citenamefont {{\'E}thier-Majcher}, \citenamefont {Lang},
   \citenamefont {Denning}, \citenamefont {Bodey}, \citenamefont {Jackson},
@@ -196,17 +254,13 @@
   }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical Review
   B}\ }\textbf {\bibinfo {volume} {78}},\ \bibinfo {pages} {085315} (\bibinfo
   {year} {2008})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Witzel}\ \emph {et~al.}(2010)\citenamefont {Witzel},
-  \citenamefont {Carroll}, \citenamefont {{\'C}ywi{\'n}ski},\ and\
-  \citenamefont {Sarma}}]{Witzel2010}%
+\bibitem [{\citenamefont {Yang}\ and\ \citenamefont {Liu}(2009)}]{Yang2009}%
   \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.~M.}\ \bibnamefont
-  {Witzel}}, \bibinfo {author} {\bibfnamefont {M.~S.}\ \bibnamefont {Carroll}},
-  \bibinfo {author} {\bibfnamefont {{\L}.}~\bibnamefont {{\'C}ywi{\'n}ski}},\
-  and\ \bibinfo {author} {\bibfnamefont {S.~D.}\ \bibnamefont {Sarma}},\
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Yang}}\ and\ \bibinfo {author} {\bibfnamefont {R.-B.}\ \bibnamefont {Liu}},\
   }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical Review
-  B}\ }\textbf {\bibinfo {volume} {82}},\ \bibinfo {pages} {045311} (\bibinfo
-  {year} {2010})}\BibitemShut {NoStop}%
+  B}\ }\textbf {\bibinfo {volume} {79}} (\bibinfo {year} {2009})}\BibitemShut
+  {NoStop}%
 \bibitem [{\citenamefont {Schwartz}\ \emph {et~al.}(2017)\citenamefont
   {Schwartz}, \citenamefont {Rosskopf}, \citenamefont {Schmitt}, \citenamefont
   {Tratzmiller}, \citenamefont {Chen}, \citenamefont {McGuinness},
