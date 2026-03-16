@@ -40,9 +40,11 @@ Converting to physical units using the simulation frequency scale $\nu_0 = 10^5$
 
 \subsection{Role of the External Magnetic Field}
 
-The simulations use $B_z = 0$ by default, which maximizes the nonequilibrium bath response. At finite $B_z$, the Zeeman splitting of the NV levels makes the NV-bath flip-flop coupling off-resonant: the energy cost $\Delta E \sim g_e \mu_B B_z$ for an NV spin flip suppresses the transverse coupling terms ($S^+ I^- + S^- I^+$) that transfer angular momentum between the NV and the bath. At $B_z = 0$, the NV levels within the sensing subspace are degenerate and the transverse coupling is maximally effective, enabling efficient polarization transfer and entanglement generation.
+The simulations use $B_z = 0$ by default, which maximizes the nonequilibrium bath response. The analytic no-go theorem (Sec.~\ref{sec:ising-nogo}) provides a rigorous basis for this choice: pure Ising ($S_z I_z$) coupling cannot generate bath entanglement regardless of protocol parameters. The entanglement reported in Sec.~III requires the transverse flip-flop terms ($S^+ I^- + S^- I^+$), which are resonant only when the NV levels are degenerate or nearly so.
 
-This mechanism also explains the observed polarization conservation at finite field. When the transverse NV-bath coupling is suppressed, the remaining secular coupling ($S_z I_z$) commutes with the total bath $z$-magnetization $\sum_\alpha I_\alpha^z$. Consequently, bath polarization is exactly conserved as a symmetry of the effective Hamiltonian. At $B_z = 0$, the transverse terms are resonant and redistribute polarization across the bath, breaking this conservation law.
+At finite $B_z$, the Zeeman splitting $\Delta E \sim g_e \mu_B B_z$ makes the flip-flop coupling off-resonant, driving the effective NV-bath interaction toward the Ising limit where the no-go theorem applies. At $B_z = 0$, the NV levels within the sensing subspace $\{|0\rangle, |-1\rangle\}$ are degenerate and the transverse coupling is maximally effective, enabling efficient polarization transfer and entanglement generation.
+
+This mechanism also explains the observed polarization conservation at finite field. When the transverse coupling is suppressed, the remaining Ising coupling ($S_z I_z$) commutes with the total bath $z$-magnetization $\sum_\alpha I_\alpha^z$. Consequently, bath polarization is exactly conserved as a symmetry of the effective Hamiltonian---a direct consequence of the factorization structure established in the no-go proof. At $B_z = 0$, the transverse terms break this symmetry and redistribute polarization across the bath.
 
 \subsection{Scope and Limitations}
 

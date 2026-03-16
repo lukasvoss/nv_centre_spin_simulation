@@ -36,6 +36,33 @@ To probe the spectral structure of the nonequilibrium response, we sweep the sen
 
 After each cycle, we compute the two-spin reduced density matrix $\rho_{\alpha\beta}$ for every bath pair by partial-tracing the full system--bath state over all other degrees of freedom. The partial-transpose negativity then serves as an entanglement witness that tracks whether repeated NV interrogation generates genuine quantum correlations between bath spins that begin in a product state. This observable is available in the exact sector and, for cluster size $\geq 2$, in the clustered sector for intra-cluster pairs.
 
+\subsection{Analytic No-Go Theorem for Ising Coupling}
+\label{sec:ising-nogo}
+
+Before presenting numerical results, we establish an exact analytic result that identifies the physical mechanism responsible for measurement-induced bath entanglement. Consider the minimal model: a spin-1 NV coupled to $N$ bath spin-$1/2$ particles via pure Ising (dephasing) coupling,
+\begin{equation}
+H_{\mathrm{Ising}} = S_z \otimes \sum_{\alpha=1}^{N} A_\alpha\, I_z^{(\alpha)},
+\label{eq:ising}
+\end{equation}
+with no bath-bath interaction. Since $S_z$ is diagonal and all $I_z^{(\alpha)}$ commute, the evolution operator factorizes by NV sector:
+\begin{equation}
+U(t) = \sum_{m_s} |m_s\rangle\langle m_s| \otimes \prod_{\alpha=1}^{N} e^{-im_s A_\alpha I_z^{(\alpha)} t}.
+\end{equation}
+For each $m_s$, each bath spin undergoes an \emph{independent} $z$-rotation. It follows that product bath states remain product states within every $m_s$-sector, which yields the following result.
+
+\textbf{Theorem} (Ising no-go). \emph{For the Ising Hamiltonian~\eqref{eq:ising} with any initial product bath state $\rho_{\mathrm{bath}}(0) = \bigotimes_\alpha \rho_\alpha$, any NV measurement in the $S_z$ eigenbasis, any reset probability $p \in [0,1]$, and any number of measurement-reset cycles, the post-measurement bath state is separable across all bath bipartitions. That is, the partial-transpose negativity vanishes identically:}
+\begin{equation}
+\boxed{\mathcal{N}\bigl(\rho_{\mathrm{bath}}^{(\mathrm{cond/uncond})}\bigr) = 0 \quad \forall\; A_\alpha,\, t,\, p,\, N.}
+\end{equation}
+
+\emph{Proof.} Projecting the NV onto any $|m_s\rangle$ yields a bath state $\bigotimes_\alpha R_z^{(\alpha)}(m_s A_\alpha t)\,\rho_\alpha\, R_z^{(\alpha)\dagger}(m_s A_\alpha t)$---a product of independently rotated single-spin states. The unconditional bath state (trace over NV) is a convex mixture of such product states, which is separable by construction. Since the conditioned bath state entering each subsequent cycle remains separable, the argument extends by induction to arbitrary cycle count and reset probability. $\square$
+
+The physical content is that the Ising coupling creates no mediated interaction between bath spins: the NV induces correlated $z$-rotations, but since $S_z \otimes I_z^{(\alpha)}$ factorizes over the bath label $\alpha$, there is no channel for bath spin $\alpha$ to influence bath spin $\beta$ through the NV.
+
+The entanglement observed in the numerical simulations (Sec.~III) arises because the full point-dipole NV-bath coupling contains transverse (flip-flop) terms $S^+ I_\alpha^- + S^- I_\alpha^+$ that do \emph{not} factorize over the bath. These terms transfer angular momentum between the NV and individual bath spins, creating genuine three-body correlations: bath spin $\alpha$ can influence bath spin $\beta$ through virtual NV excitations. At $B_z = 0$, the NV levels within the sensing subspace $\{|0\rangle, |-1\rangle\}$ are degenerate and the flip-flop coupling is maximally resonant. At finite $B_z$, the Zeeman splitting makes these terms off-resonant, the coupling becomes effectively Ising, and the no-go theorem applies---explaining the suppression of bath entanglement at nonzero field.
+
+This analytic result sharpens the paper's central claim: the bath entanglement reported below is not a generic consequence of any NV-bath coupling, but specifically requires the transverse dipolar terms that are absent from the Ising approximation and suppressed at high magnetic field.
+
 \subsection{Disorder-Averaged Coherence Fitting}
 
 To connect with established decoherence theory, we fit the disorder-averaged NV coherence envelope to a stretched exponential $\exp\!\bigl[-(t/T_2)^n\bigr]$ using nonlinear least squares. In the thermodynamic limit, a dilute three-dimensional bath of nuclear spins coupled via point-dipolar interaction produces $n = 3$ \cite{Yang2008,Yang2009}. By fitting $n$ and $T_2$ as a function of bath size, interaction strength $\lambda_{\mathrm{bb}}$, and solver type, we determine how far the few-spin regime is from the universal prediction and whether the clustered solver reproduces the correct decoherence functional form.
