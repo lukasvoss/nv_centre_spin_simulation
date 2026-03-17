@@ -6,7 +6,7 @@
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{26}%
+\begin{thebibliography}{31}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -257,6 +257,73 @@
   {et~al.},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Nature
   Physics}\ }\textbf {\bibinfo {volume} {18}} (\bibinfo {year}
   {2022})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Skinner}\ \emph {et~al.}(2019)\citenamefont
+  {Skinner}, \citenamefont {Ruhman},\ and\ \citenamefont
+  {Nahum}}]{Skinner2019}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Skinner}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Ruhman}},\
+  and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Nahum}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical Review
+  X}\ }\textbf {\bibinfo {volume} {9}},\ \bibinfo {pages} {031009} (\bibinfo
+  {year} {2019})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Li}\ \emph {et~al.}(2018)\citenamefont {Li},
+  \citenamefont {Chen},\ and\ \citenamefont {Fisher}}]{Li2018}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Li}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont {Chen}},\ and\
+  \bibinfo {author} {\bibfnamefont {M.~P.~A.}\ \bibnamefont {Fisher}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical Review
+  B}\ }\textbf {\bibinfo {volume} {98}},\ \bibinfo {pages} {205136} (\bibinfo
+  {year} {2018})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Fisher}\ \emph {et~al.}(2023)\citenamefont {Fisher},
+  \citenamefont {Khemani}, \citenamefont {Nahum},\ and\ \citenamefont
+  {Vijay}}]{Fisher2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~P.~A.}\
+  \bibnamefont {Fisher}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Khemani}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Nahum}},\
+  and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Vijay}},\
+  }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Annual Review of
+  Condensed Matter Physics}\ }\textbf {\bibinfo {volume} {14}},\ \bibinfo
+  {pages} {335} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Noel}\ \emph {et~al.}(2022)\citenamefont {Noel},
+  \citenamefont {Niroula}, \citenamefont {Zhu}, \citenamefont {Risinger},
+  \citenamefont {Egan}, \citenamefont {Biswas}, \citenamefont {Cetina},
+  \citenamefont {Gorshkov}, \citenamefont {Gullans}, \citenamefont {Huse},\
+  and\ \citenamefont {Monroe}}]{Noel2022}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Noel}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Niroula}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Zhu}}, \bibinfo {author}
+  {\bibfnamefont {A.}~\bibnamefont {Risinger}}, \bibinfo {author}
+  {\bibfnamefont {L.}~\bibnamefont {Egan}}, \bibinfo {author} {\bibfnamefont
+  {D.}~\bibnamefont {Biswas}}, \bibinfo {author} {\bibfnamefont
+  {M.}~\bibnamefont {Cetina}}, \bibinfo {author} {\bibfnamefont {A.~V.}\
+  \bibnamefont {Gorshkov}}, \bibinfo {author} {\bibfnamefont {M.~J.}\
+  \bibnamefont {Gullans}}, \bibinfo {author} {\bibfnamefont {D.~A.}\
+  \bibnamefont {Huse}},\ and\ \bibinfo {author} {\bibfnamefont
+  {C.}~\bibnamefont {Monroe}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {Nature Physics}\ }\textbf {\bibinfo {volume} {18}},\ \bibinfo
+  {pages} {760} (\bibinfo {year} {2022})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hoke}\ \emph {et~al.}(2023)\citenamefont {Hoke},
+  \citenamefont {Ippoliti}, \citenamefont {Rosenberg} \emph
+  {et~al.}}]{Hoke2023}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~C.}\ \bibnamefont
+  {Hoke}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Ippoliti}},
+  \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Rosenberg}}, \emph
+  {et~al.},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Nature}\ }\textbf {\bibinfo {volume} {622}},\ \bibinfo {pages} {481}
+  (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gullans}\ and\ \citenamefont
+  {Huse}(2020)}]{Gullans2020}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~J.}\ \bibnamefont
+  {Gullans}}\ and\ \bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont
+  {Huse}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal} {Physical
+  Review X}\ }\textbf {\bibinfo {volume} {10}},\ \bibinfo {pages} {041020}
+  (\bibinfo {year} {2020})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Breuer}(2004)}]{Breuer2004}%
   \BibitemOpen
   \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.-P.}\ \bibnamefont
@@ -284,21 +351,6 @@
   {Galli}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
   {Advanced Theory and Simulations}\ }\textbf {\bibinfo {volume} {4}} (\bibinfo
   {year} {2021})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Schwartz}\ \emph {et~al.}(2017)\citenamefont
-  {Schwartz}, \citenamefont {Rosskopf}, \citenamefont {Schmitt}, \citenamefont
-  {Tratzmiller}, \citenamefont {Chen}, \citenamefont {McGuinness},
-  \citenamefont {Jelezko},\ and\ \citenamefont {Plenio}}]{Schwartz2017}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {I.}~\bibnamefont
-  {Schwartz}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Rosskopf}},
-  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Schmitt}}, \bibinfo
-  {author} {\bibfnamefont {B.}~\bibnamefont {Tratzmiller}}, \bibinfo {author}
-  {\bibfnamefont {Q.}~\bibnamefont {Chen}}, \bibinfo {author} {\bibfnamefont
-  {L.~P.}\ \bibnamefont {McGuinness}}, \bibinfo {author} {\bibfnamefont
-  {F.}~\bibnamefont {Jelezko}},\ and\ \bibinfo {author} {\bibfnamefont {M.~B.}\
-  \bibnamefont {Plenio}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
-  {journal} {Scientific Reports}\ }\textbf {\bibinfo {volume} {7}} (\bibinfo
-  {year} {2017})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Rose}\ \emph {et~al.}(2018)\citenamefont {Rose},
   \citenamefont {Touchette}, \citenamefont {Lesanovsky},\ and\ \citenamefont
   {Garrahan}}]{Rose2018}%
