@@ -1,52 +1,9 @@
 \newpage
 \appendix
 
-\section{Supplemental Material}
+\section{Supplemental material}
 
-\subsection{Solver Benchmark Details}
-
-The repeated-cycle exact-anchor benchmark (Fig.~\ref{fig:supp-benchmark}) shows that all solver variants (jump and mean-field, cluster sizes 1--3) produce similar median coherence RMSE of $\sim$$0.164$ relative to exact propagation. The clustered Breuer solver reproduces the correct decoherence functional form but systematically underestimates $T_2$ by an order of magnitude (Fig.~\ref{fig:supp-solver-t2-bias}). The PyCCE benchmark~\cite{OnizhukPyCCE2021} (Fig.~\ref{fig:supp-pycce-benchmark}) confirms that gCCE-4 agrees with exact propagation for single-cycle coherence, corroborating that the $T_2$ bias is specific to the product-state ansatz. Cluster-size convergence (Fig.~\ref{fig:supp-cluster-convergence}) shows that increasing $k$ from 1 to 4 improves the $T_2$ ratio only modestly.
-
-\begin{figure}[h]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-benchmark.png}
-\caption{Median coherence RMSE relative to exact repeated-cycle propagation.}
-\label{fig:supp-benchmark}
-\end{figure}
-
-\begin{figure}[h]
-\includegraphics[width=\columnwidth]{figures/pycce-benchmark.png}
-\caption{Three-way comparison: exact, clustered Breuer, and gCCE-4. Exact and gCCE agree; clustered Breuer introduces spurious decoherence.}
-\label{fig:supp-pycce-benchmark}
-\end{figure}
-
-\begin{figure}[h]
-\includegraphics[width=\columnwidth]{figures/solver-t2-bias.png}
-\caption{Solver $T_2$ bias: points below the identity line indicate systematic underestimation.}
-\label{fig:supp-solver-t2-bias}
-\end{figure}
-
-\begin{figure}[h]
-\includegraphics[width=\columnwidth]{figures/cluster-convergence.png}
-\caption{Cluster-size convergence: $T_2^{(k)} / T_2^{(\mathrm{exact})}$ vs.\ cluster size $k$.}
-\label{fig:supp-cluster-convergence}
-\end{figure}
-
-\subsection{Robustness Across Shell Slices}
-
-\begin{figure}[h]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-robustness.png}
-\caption{Robustness across four shell slices.}
-\label{fig:supp-robustness}
-\end{figure}
-
-\begin{table}[h]
-\centering
-\input{generated/nonequilibrium-robustness-table.tex}
-\caption{Numerical summary across four shell slices.}
-\label{tab:supp-robustness-summary}
-\end{table}
-
-\subsection{Secular Approximation Validation}
+\subsection{Secular approximation validation}
 
 \begin{figure}[h]
 \includegraphics[width=\columnwidth]{figures/secular-comparison.png}
@@ -54,30 +11,56 @@ The repeated-cycle exact-anchor benchmark (Fig.~\ref{fig:supp-benchmark}) shows 
 \label{fig:supp-secular-comparison}
 \end{figure}
 
-\subsection{Null-Model Entanglement Control}
+\subsection{Null-model entanglement control}
 
 \begin{figure}[h]
 \includegraphics[width=\columnwidth]{figures/null-model-entanglement.png}
-\caption{Null-model control for bath entanglement. Left: coupled model ($g_{\mathrm{NV\text{-}bath}} = 1$) shows substantial negativity. Right: decoupled model ($g_{\mathrm{NV\text{-}bath}} = 0$) produces negligible negativity, confirming that the NV-bath interaction mediates the observed entanglement.}
+\caption{Null-model control for bath entanglement. Left: coupled model ($g_{\mathrm{NV\text{-}bath}} = 1$) shows nonzero negativity. Right: decoupled model ($g_{\mathrm{NV\text{-}bath}} = 0$) produces negligible negativity, which confirms that the interaction between NV and bath mediates the observed entanglement.}
 \label{fig:supp-null-model-entanglement}
 \end{figure}
 
-\subsection{6-Spin Experimental Geometry}
+\subsection{Solver benchmark}
 
-The cycle protocol was also run using $^{13}$C positions from a van~de~Stolpe-like 6-spin cluster~\cite{vanDeStolpe2024}, confirming that all phenomena---entanglement buildup, polarization drift, coherence evolution---persist at larger bath sizes with published geometries.
+\begin{figure}[h]
+\includegraphics[width=\columnwidth]{figures/pycce-benchmark.png}
+\caption{Three-way comparison: exact cycle propagation, clustered Breuer, and gCCE-4 (PyCCE~\cite{OnizhukPyCCE2021}). Exact and gCCE agree for single-cycle coherence; the product-state ansatz of the clustered Breuer method introduces spurious decoherence.}
+\label{fig:supp-pycce-benchmark}
+\end{figure}
+
+\subsection{6-spin experimental geometry}
+
+We also ran the cycle protocol with $^{13}$C positions from a van~de~Stolpe-like 6-spin cluster~\cite{vanDeStolpe2024}. All phenomena---entanglement buildup, polarization drift, coherence evolution---persist at larger bath sizes with published geometries.
 
 \begin{figure}[h]
 \includegraphics[width=\columnwidth]{figures/experimental-geometry-6spin.png}
-\caption{6-spin experimental geometry comparison. Red: published $^{13}$C positions from a van~de~Stolpe-like 6-spin cluster. Gray: four random-geometry realizations at the same bath size. The phenomena persist at larger bath sizes.}
+\caption{Comparison of the 6-spin experimental geometry. Red: published $^{13}$C positions from a van~de~Stolpe-like 6-spin cluster. Gray: four random-geometry realizations at the same bath size. The phenomena persist at larger bath sizes.}
 \label{fig:supp-experimental-geometry-6spin}
 \end{figure}
 
-\subsection{NV-Bath Entanglement Asymmetry}
-
-The NV-bath entanglement (system-environment entanglement) is reset-dependent. Figure~\ref{fig:supp-nv-bath-entropy} shows the linear entropy of the NV reduced density matrix across cycles, computed from the exact joint NV-bath state before each measurement. At reset probability $1.0$, the NV starts each cycle in a pure superposition state that can develop substantial entanglement with the bath during sensing. At reset probability $0.25$, the NV starts predominantly in $|0\rangle$, a state that couples differently to the bath, producing distinct entropy trajectories.
+\subsection{Negativity trajectory plots}
 
 \begin{figure}[h]
-\includegraphics[width=\columnwidth]{figures/nonequilibrium-nv-bath-entropy.png}
-\caption{NV-bath linear entropy (exact solver) vs.\ cycle for different reset probabilities. Full reset ($p = 1.0$) restores the NV superposition at each cycle, while partial reset ($p = 0.25$) keeps the NV closer to $|0\rangle$, producing distinct entropy trajectories.}
-\label{fig:supp-nv-bath-entropy}
+\includegraphics[width=\columnwidth]{figures/negativity-trajectories.png}
+\caption{Cycle-by-cycle total negativity for $N = 3, 6, 9, 12$. Thin lines: individual disorder seeds. Thick line: seed average. The peak occurs at similar cycle indices across seeds, which confirms that the scaling analysis (Fig.~\ref{fig:entanglement-scaling}) is not an artifact of asynchronous per-pair peaks.}
+\label{fig:supp-negativity-trajectories}
+\end{figure}
+
+\subsection{Multipartite entanglement}
+
+To probe genuine multipartite correlations beyond pairwise entanglement, we compute the three-tangle (Coffman-Kundu-Wootters residual tangle~\cite{Coffman2000}) for $N = 3$ and the minimum bipartite negativity across all single-spin-vs-rest bipartitions for $N = 3$--$4$. The three-tangle reaches $\tau \sim 0.01$ for favorable geometries. This result indicates that genuinely tripartite correlations are present but small; pairwise contributions dominate the structure of the entanglement.
+
+\begin{figure}[h]
+\includegraphics[width=\columnwidth]{figures/multipartite-entanglement.png}
+\caption{Measures of multipartite entanglement. (a)~Three-tangle (Coffman-Kundu-Wootters residual tangle) for $N = 3$ across 16 disorder seeds. Nonzero but small values ($\tau \sim 0.01$) indicate entanglement that is dominated by pairwise contributions. (b)~Minimum bipartite negativity across all single-spin-vs-rest bipartitions for $N = 3$ and $N = 4$. Shaded bands show $\pm 1\sigma$ across seeds.}
+\label{fig:supp-multipartite}
+\end{figure}
+
+\subsection{Protocol-dependent bath state engineering}
+
+Different sensing sequences drive the bath into distinct quantum states. Figure~\ref{fig:supp-bath-state-engineering} shows trajectories of the bath state in the (polarization, negativity) plane for Ramsey and Hahn sequences at two reset probabilities ($p = 1.0$ and $p = 0.25$).
+
+\begin{figure}[h]
+\includegraphics[width=\columnwidth]{figures/bath-state-engineering.png}
+\caption{Engineering of the bath state via protocol choice. Each panel shows one protocol variant (Ramsey or Hahn, with reset probability $p = 1.0$ or $0.25$); different disorder seeds trace different paths in the (polarization, negativity) plane.}
+\label{fig:supp-bath-state-engineering}
 \end{figure}

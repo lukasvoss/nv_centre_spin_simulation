@@ -23,5 +23,15 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
+# LaTeX build artifacts
+*.aux
+*.blg
+*.log
+*.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+texput.log
+
 # Claude Code
 .claude/

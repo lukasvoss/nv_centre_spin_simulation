@@ -1844,7 +1844,11 @@ def save_three_way_comparison_plot(scan: dict[str, Any], path: Path) -> None:
 
 
 def save_gcce_blind_spot_plot(scan: dict[str, Any], path: Path) -> None:
-    """2-row figure: top = gCCE coherence (flat); bottom = bath polarization + negativity evolving."""
+    """2-row figure: top = gCCE coherence (flat); bottom = bath polarization + negativity evolving.
+
+    Uses median + IQR shading across seeds for the three evolving panels,
+    with one representative seed shown as a thin line.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     _configure_matplotlib()
     import matplotlib.pyplot as plt
@@ -1855,42 +1859,65 @@ def save_gcce_blind_spot_plot(scan: dict[str, Any], path: Path) -> None:
 
     figure, axes = plt.subplots(2, 2, figsize=(12, 8))
 
-    colors = ["#0f766e", "#1d4ed8", "#a16207", "#dc2626", "#7c3aed", "#64748b"]
+    # --- Top-left: gCCE coherence curves (few smooth lines, keep as-is) ---
+    gcce_colors = ["#0f766e", "#1d4ed8", "#a16207", "#dc2626", "#7c3aed", "#64748b"]
     for idx, rec in enumerate(records):
-        color = colors[idx % len(colors)]
-        n_bath = rec.get("n_bath", "?")
-        seed = rec.get("bath_seed", "?")
-        label = f"N={n_bath}, seed={seed}"
-
-        # Top-left: gCCE coherence (same every cycle)
         pycce = rec.get("pycce")
         if pycce is not None:
             t = np.array(pycce["times"], dtype=float)
             c = np.array(pycce["coherence"], dtype=float)
-            axes[0, 0].plot(t, c, linewidth=1.5, color=color, alpha=0.6)
+            axes[0, 0].plot(t, c, linewidth=1.5,
+                            color=gcce_colors[idx % len(gcce_colors)], alpha=0.6)
 
-        # Top-right: Exact cycle coherence (evolves)
+    # --- Collect per-cycle arrays for the three evolving panels ---
+    all_coherence: list[np.ndarray] = []
+    all_polarization: list[np.ndarray] = []
+    all_negativity: list[np.ndarray] = []
+    ref_cycles: np.ndarray | None = None
+
+    for rec in records:
         exact = rec.get("exact")
-        if exact is not None:
-            cycles = np.array(exact.get("cycle_indices", []), dtype=float)
-            coherence = np.array(exact.get("pre_measurement_coherence", []), dtype=float)
-            if cycles.size:
-                axes[0, 1].plot(cycles, coherence, marker="o", markersize=3,
-                                linewidth=1.5, color=color, label=label)
+        if exact is None:
+            continue
+        cycles = np.array(exact.get("cycle_indices", []), dtype=float)
+        if cycles.size == 0:
+            continue
+        if ref_cycles is None:
+            ref_cycles = cycles
+        coh = np.array(exact.get("pre_measurement_coherence", []), dtype=float)
+        pol = np.array(exact.get("post_cycle_bath_polarization_z", []), dtype=float)
+        neg = np.array(exact.get("post_cycle_bath_entanglement_negativity", []), dtype=float)
+        n = min(len(ref_cycles), len(coh), len(pol), len(neg))
+        if n > 0:
+            all_coherence.append(coh[:n])
+            all_polarization.append(pol[:n])
+            all_negativity.append(neg[:n])
 
-        # Bottom-left: Bath polarization (evolves)
-        if exact is not None:
-            pol = np.array(exact.get("post_cycle_bath_polarization_z", []), dtype=float)
-            if cycles.size and pol.size:
-                axes[1, 0].plot(cycles, pol, marker="s", markersize=3,
-                                linewidth=1.5, color=color, label=label)
+    if ref_cycles is None or not all_coherence:
+        figure.savefig(path, dpi=180, bbox_inches="tight")
+        plt.close(figure)
+        return
 
-        # Bottom-right: Bath entanglement negativity (evolves)
-        if exact is not None:
-            neg = np.array(exact.get("post_cycle_bath_entanglement_negativity", []), dtype=float)
-            if cycles.size and neg.size:
-                axes[1, 1].plot(cycles, neg, marker="^", markersize=3,
-                                linewidth=1.5, color=color, label=label)
+    n = min(len(ref_cycles), *(len(a) for a in all_coherence))
+    ref_cycles = ref_cycles[:n]
+    coh_arr = np.array([a[:n] for a in all_coherence])
+    pol_arr = np.array([a[:n] for a in all_polarization])
+    neg_arr = np.array([a[:n] for a in all_negativity])
+
+    def _plot_summary(ax: Any, cycles: np.ndarray, arr: np.ndarray,
+                      color: str, label: str) -> None:
+        median = np.median(arr, axis=0)
+        q25 = np.percentile(arr, 25, axis=0)
+        q75 = np.percentile(arr, 75, axis=0)
+        ax.fill_between(cycles, q25, q75, alpha=0.25, color=color, label="IQR")
+        ax.plot(cycles, median, linewidth=2, color=color, label=f"Median ({label})")
+        # Show one representative seed as thin line
+        ax.plot(cycles, arr[0], linewidth=0.7, color=color, alpha=0.4,
+                linestyle="--", label="Representative seed")
+
+    _plot_summary(axes[0, 1], ref_cycles, coh_arr, "#1d4ed8", "coherence")
+    _plot_summary(axes[1, 0], ref_cycles, pol_arr, "#0f766e", "polarization")
+    _plot_summary(axes[1, 1], ref_cycles, neg_arr, "#dc2626", "negativity")
 
     axes[0, 0].set_xlabel("Time")
     axes[0, 0].set_ylabel("Coherence")
@@ -1899,20 +1926,17 @@ def save_gcce_blind_spot_plot(scan: dict[str, Any], path: Path) -> None:
     axes[0, 1].set_xlabel("Cycle")
     axes[0, 1].set_ylabel("Coherence")
     axes[0, 1].set_title("Exact Cycle Coherence (evolving)")
-    if axes[0, 1].get_legend_handles_labels()[1]:
-        axes[0, 1].legend(fontsize=7)
+    axes[0, 1].legend(fontsize=7)
 
     axes[1, 0].set_xlabel("Cycle")
     axes[1, 0].set_ylabel("Bath polarization")
     axes[1, 0].set_title("Bath Polarization Drift (invisible to gCCE)")
-    if axes[1, 0].get_legend_handles_labels()[1]:
-        axes[1, 0].legend(fontsize=7)
+    axes[1, 0].legend(fontsize=7)
 
     axes[1, 1].set_xlabel("Cycle")
     axes[1, 1].set_ylabel("Negativity")
     axes[1, 1].set_title("Bath Entanglement (invisible to gCCE)")
-    if axes[1, 1].get_legend_handles_labels()[1]:
-        axes[1, 1].legend(fontsize=7)
+    axes[1, 1].legend(fontsize=7)
 
     figure.suptitle("The gCCE Blind Spot: Bath Evolves While gCCE Stays Static", fontsize=12)
     figure.tight_layout()
@@ -1921,7 +1945,10 @@ def save_gcce_blind_spot_plot(scan: dict[str, Any], path: Path) -> None:
 
 
 def save_measurement_conditioning_plot(scan: dict[str, Any], path: Path) -> None:
-    """3-panel: conditioned vs unconditional negativity, polarization, entropy through cycles."""
+    """3-panel: conditioned vs unconditional negativity, polarization, entropy.
+
+    Uses median + IQR shading across seeds for each measurement mode.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     _configure_matplotlib()
     import matplotlib.pyplot as plt
@@ -1932,60 +1959,84 @@ def save_measurement_conditioning_plot(scan: dict[str, Any], path: Path) -> None
 
     figure, axes = plt.subplots(1, 3, figsize=(15, 5))
 
-    colors = ["#0f766e", "#1d4ed8", "#a16207", "#dc2626"]
-    for idx, rec in enumerate(records):
-        color = colors[idx % len(colors)]
-        n_bath = rec.get("n_bath", "?")
-        seed = rec.get("bath_seed", "?")
-        base_label = f"N={n_bath},s={seed}"
+    # Collect arrays per mode
+    mode_data: dict[str, dict[str, list[np.ndarray]]] = {
+        "conditioned": {"neg": [], "pol": [], "ent": []},
+        "unconditional": {"neg": [], "pol": [], "ent": []},
+    }
+    ref_cycles: np.ndarray | None = None
 
-        for mode_key, style, mode_label in [
-            ("conditioned", "-", "Cond"),
-            ("unconditional", "--", "Uncond"),
-        ]:
+    for rec in records:
+        for mode_key in ("conditioned", "unconditional"):
             data = rec.get(mode_key)
             if data is None:
                 continue
             cycles = np.array(data.get("cycle_indices", []), dtype=float)
             if cycles.size == 0:
                 continue
-            label = f"{base_label} {mode_label}"
-
-            # Negativity
+            if ref_cycles is None:
+                ref_cycles = cycles
+            n = min(len(ref_cycles), len(cycles))
             neg = np.array(data.get("post_cycle_bath_entanglement_negativity", []), dtype=float)
-            if neg.size:
-                axes[0].plot(cycles, neg, linestyle=style, marker="o", markersize=3,
-                             linewidth=1.5, color=color, label=label)
-
-            # Polarization
             pol = np.array(data.get("post_cycle_bath_polarization_z", []), dtype=float)
-            if pol.size:
-                axes[1].plot(cycles, pol, linestyle=style, marker="s", markersize=3,
-                             linewidth=1.5, color=color, label=label)
-
-            # Entropy
             ent = np.array(data.get("post_cycle_bath_entropy_proxy", []), dtype=float)
-            if ent.size:
-                axes[2].plot(cycles, ent, linestyle=style, marker="^", markersize=3,
-                             linewidth=1.5, color=color, label=label)
+            n = min(n, len(neg), len(pol), len(ent))
+            if n > 0:
+                mode_data[mode_key]["neg"].append(neg[:n])
+                mode_data[mode_key]["pol"].append(pol[:n])
+                mode_data[mode_key]["ent"].append(ent[:n])
+
+    if ref_cycles is None:
+        figure.savefig(path, dpi=180, bbox_inches="tight")
+        plt.close(figure)
+        return
+
+    # Truncate to common length
+    min_n = len(ref_cycles)
+    for md in mode_data.values():
+        for arrs in md.values():
+            for a in arrs:
+                min_n = min(min_n, len(a))
+    ref_cycles = ref_cycles[:min_n]
+
+    mode_styles = {
+        "conditioned": {"color": "#1d4ed8", "label": "Conditioned"},
+        "unconditional": {"color": "#dc2626", "label": "Unconditional"},
+    }
+    obs_keys = ["neg", "pol", "ent"]
+
+    for panel_idx, obs_key in enumerate(obs_keys):
+        ax = axes[panel_idx]
+        for mode_key, style in mode_styles.items():
+            arrs = mode_data[mode_key][obs_key]
+            if not arrs:
+                continue
+            arr = np.array([a[:min_n] for a in arrs])
+            median = np.median(arr, axis=0)
+            q25 = np.percentile(arr, 25, axis=0)
+            q75 = np.percentile(arr, 75, axis=0)
+            ls = "-" if mode_key == "conditioned" else "--"
+            ax.fill_between(ref_cycles, q25, q75, alpha=0.2, color=style["color"])
+            ax.plot(ref_cycles, median, linewidth=2, color=style["color"],
+                    linestyle=ls, label=style["label"])
+            # One representative seed
+            ax.plot(ref_cycles, arr[0], linewidth=0.6, color=style["color"],
+                    linestyle=ls, alpha=0.35)
 
     axes[0].set_xlabel("Cycle")
     axes[0].set_ylabel("Negativity")
-    axes[0].set_title("Bath Entanglement: Conditioned vs Unconditional")
-    if axes[0].get_legend_handles_labels()[1]:
-        axes[0].legend(fontsize=6)
+    axes[0].set_title("Bath Entanglement")
+    axes[0].legend(fontsize=8)
 
     axes[1].set_xlabel("Cycle")
     axes[1].set_ylabel("Bath polarization")
     axes[1].set_title("Polarization Drift")
-    if axes[1].get_legend_handles_labels()[1]:
-        axes[1].legend(fontsize=6)
+    axes[1].legend(fontsize=8)
 
     axes[2].set_xlabel("Cycle")
     axes[2].set_ylabel("Linear entropy")
     axes[2].set_title("Bath Entropy")
-    if axes[2].get_legend_handles_labels()[1]:
-        axes[2].legend(fontsize=6)
+    axes[2].legend(fontsize=8)
 
     figure.suptitle("Measurement Back-Action: Conditioned vs Unconditional", fontsize=12)
     figure.tight_layout()
@@ -1994,7 +2045,11 @@ def save_measurement_conditioning_plot(scan: dict[str, Any], path: Path) -> None
 
 
 def save_bath_state_engineering_plot(scan: dict[str, Any], path: Path) -> None:
-    """2x2 grid: protocol-dependent bath state trajectories in (polarization, negativity) space."""
+    """2x2 grid: protocol-dependent bath state trajectories in (polarization, negativity) space.
+
+    Shows one highlighted representative seed per panel with directional arrows,
+    plus remaining seeds as a faint background cloud.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     _configure_matplotlib()
     import matplotlib.pyplot as plt
@@ -2014,7 +2069,8 @@ def save_bath_state_engineering_plot(scan: dict[str, Any], path: Path) -> None:
     nrows = (n_protocols + ncols - 1) // ncols if n_protocols > 0 else 1
     figure, axes = plt.subplots(nrows, ncols, figsize=(6 * ncols, 5 * nrows), squeeze=False)
 
-    seed_colors = ["#0f766e", "#1d4ed8", "#a16207", "#dc2626", "#7c3aed", "#64748b"]
+    highlight_color = "#1d4ed8"
+    bg_color = "#94a3b8"
 
     for p_idx, p_label in enumerate(protocol_labels):
         ax = axes[p_idx // ncols, p_idx % ncols]
@@ -2022,8 +2078,9 @@ def save_bath_state_engineering_plot(scan: dict[str, Any], path: Path) -> None:
         ax.set_xlabel("Bath polarization")
         ax.set_ylabel("Bath negativity")
 
-        for rec_idx, rec in enumerate(records):
-            color = seed_colors[rec_idx % len(seed_colors)]
+        # Collect all trajectories for this protocol
+        trajectories: list[tuple[np.ndarray, np.ndarray, str]] = []
+        for rec in records:
             n_bath = rec.get("n_bath", "?")
             seed = rec.get("bath_seed", "?")
             protocols = rec.get("protocols", [])
@@ -2035,12 +2092,34 @@ def save_bath_state_engineering_plot(scan: dict[str, Any], path: Path) -> None:
             pol = np.array(p_data.get("post_cycle_bath_polarization_z", []), dtype=float)
             neg = np.array(p_data.get("post_cycle_bath_entanglement_negativity", []), dtype=float)
             if pol.size and neg.size:
-                ax.plot(pol, neg, marker="o", markersize=3, linewidth=1.0, color=color,
-                        label=f"N={n_bath},s={seed}", alpha=0.8)
-                ax.plot(pol[0], neg[0], "s", markersize=6, color=color)  # start marker
-                ax.plot(pol[-1], neg[-1], "D", markersize=6, color=color)  # end marker
-        if ax.get_legend_handles_labels()[1]:
-            ax.legend(fontsize=6)
+                trajectories.append((pol, neg, f"N={n_bath},s={seed}"))
+
+        if not trajectories:
+            continue
+
+        # Background: all seeds as faint thin lines
+        for pol, neg, _ in trajectories:
+            ax.plot(pol, neg, linewidth=0.5, color=bg_color, alpha=0.3)
+
+        # Highlight: first seed with markers and arrows
+        pol0, neg0, lbl0 = trajectories[0]
+        ax.plot(pol0, neg0, linewidth=1.8, color=highlight_color, alpha=0.9,
+                label=lbl0, zorder=5)
+        ax.plot(pol0[0], neg0[0], "s", markersize=7, color=highlight_color,
+                zorder=6, label="Start")
+        ax.plot(pol0[-1], neg0[-1], "D", markersize=7, color=highlight_color,
+                zorder=6, label="End")
+        # Add a few direction arrows along the trajectory
+        n_pts = len(pol0)
+        for frac in [0.25, 0.5, 0.75]:
+            i = min(int(frac * n_pts), n_pts - 2)
+            ax.annotate("", xy=(pol0[i + 1], neg0[i + 1]),
+                        xytext=(pol0[i], neg0[i]),
+                        arrowprops=dict(arrowstyle="->", color=highlight_color,
+                                        lw=1.5),
+                        zorder=5)
+
+        ax.legend(fontsize=7, loc="best")
 
     # Hide empty subplots
     for p_idx in range(n_protocols, nrows * ncols):
@@ -2187,6 +2266,245 @@ def save_experimental_geometry_comparison_plot(scan: dict[str, Any], path: Path)
     axes[2].set_xlabel("Cycle")
     axes[2].set_ylabel("Coherence")
     axes[2].set_title("NV Coherence")
+
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_entanglement_scaling_plot(data: dict[str, Any], path: Path) -> None:
+    """Two-panel figure: (a) total negativity vs N, (b) per-pair negativity vs N (log-log).
+
+    *data* should have key "points", a list of dicts with keys:
+        n_bath, total_negativity, mean_per_pair_negativity
+    Each point may optionally carry a "seed" key for scatter display.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    points = data.get("points", [])
+    if not points:
+        return
+
+    # Group by n_bath
+    by_n: dict[int, list[dict]] = {}
+    for p in points:
+        by_n.setdefault(int(p["n_bath"]), []).append(p)
+
+    n_vals = sorted(by_n.keys())
+    total_means = [float(np.mean([p["total_negativity"] for p in by_n[n]])) for n in n_vals]
+    per_pair_means = [float(np.mean([p["mean_per_pair_negativity"] for p in by_n[n]])) for n in n_vals]
+
+    figure, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+
+    # Panel (a): Total negativity vs N
+    for n in n_vals:
+        vals = [p["total_negativity"] for p in by_n[n]]
+        axes[0].scatter([n] * len(vals), vals, color="#1d4ed8", alpha=0.35, s=25, zorder=2)
+    axes[0].plot(n_vals, total_means, "o-", color="#1d4ed8", linewidth=1.8, zorder=3, label="Mean")
+    # Error bars (1 sigma)
+    total_stds = [float(np.std([p["total_negativity"] for p in by_n[n]])) for n in n_vals]
+    axes[0].fill_between(
+        n_vals,
+        [m - s for m, s in zip(total_means, total_stds)],
+        [m + s for m, s in zip(total_means, total_stds)],
+        alpha=0.12, color="#1d4ed8", zorder=1,
+    )
+    # Log(N) fit line
+    log_n = np.log(np.array(n_vals, dtype=float))
+    total_arr = np.array(total_means)
+    fit_coeffs = np.polyfit(log_n, total_arr, 1)
+    n_fit = np.linspace(n_vals[0], n_vals[-1], 100)
+    fit_results = data.get("fit_results", {})
+    log_r2 = fit_results.get("log", {}).get("r2", None)
+    log_label = rf"${fit_coeffs[0]:.2f}\,\ln N {fit_coeffs[1]:+.2f}$"
+    if log_r2 is not None:
+        log_label += rf" ($R^2={log_r2:.3f}$)"
+    axes[0].plot(n_fit, fit_coeffs[0] * np.log(n_fit) + fit_coeffs[1], "--", color="#dc2626", linewidth=1.2,
+                 label=log_label)
+    # Power-law fit line (if fit_results available)
+    power_fit = fit_results.get("power", {})
+    if power_fit and not np.isnan(power_fit.get("c", float("nan"))):
+        c, d = power_fit["c"], power_fit["d"]
+        power_r2 = power_fit.get("r2", None)
+        power_label = rf"${c:.2f}\,N^{{{d:.2f}}}$"
+        if power_r2 is not None:
+            power_label += rf" ($R^2={power_r2:.3f}$)"
+        axes[0].plot(n_fit, c * n_fit ** d, "--", color="#2563eb", linewidth=1.2, label=power_label)
+        # Annotation for model preference
+        delta_aic = fit_results.get("delta_aic", 0.0)
+        if abs(delta_aic) > 0.01:
+            preferred = "log" if delta_aic > 0 else "power-law"
+            axes[0].text(0.03, 0.97, rf"$\Delta$AIC = {delta_aic:.1f} (favors {preferred})",
+                         transform=axes[0].transAxes, fontsize=7, verticalalignment="top",
+                         bbox=dict(boxstyle="round,pad=0.3", facecolor="wheat", alpha=0.5))
+    axes[0].set_xlabel(r"$N_{\mathrm{bath}}$")
+    axes[0].set_ylabel(r"Total negativity $\mathcal{N}_{\mathrm{total}}$")
+    axes[0].set_title(r"(a) Total entanglement grows with bath size")
+    axes[0].legend(fontsize=7)
+
+    # Panel (b): Per-pair negativity vs N (log-log)
+    for n in n_vals:
+        vals = [p["mean_per_pair_negativity"] for p in by_n[n]]
+        axes[1].scatter([n] * len(vals), vals, color="#0f766e", alpha=0.35, s=25, zorder=2)
+    axes[1].plot(n_vals, per_pair_means, "o-", color="#0f766e", linewidth=1.8, zorder=3, label="Mean")
+    # 1/N reference line
+    n_arr = np.array(n_vals, dtype=float)
+    ref_scale = per_pair_means[0] * n_vals[0]  # anchor to first point
+    axes[1].plot(n_arr, ref_scale / n_arr, "--", color="#64748b", linewidth=1.0, label=r"$1/N$ reference")
+    axes[1].set_xscale("log")
+    axes[1].set_yscale("log")
+    axes[1].set_xlabel(r"$N_{\mathrm{bath}}$")
+    axes[1].set_ylabel(r"Mean per-pair negativity $\bar{\mathcal{N}}$")
+    axes[1].set_title(r"(b) Per-pair entanglement: ${\sim}N^{-2/3}$ scaling")
+    axes[1].legend(fontsize=8)
+
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_negativity_trajectory_plot(data: dict[str, Any], path: Path) -> None:
+    """Plot cycle-by-cycle total negativity trajectories for representative N values.
+
+    *data* should have key "points", a list of dicts with keys:
+        n_bath, negativity_trajectory (list of per-pair neg per cycle)
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    points = data.get("points", [])
+    if not points:
+        return
+
+    # Group by n_bath
+    by_n: dict[int, list] = {}
+    for p in points:
+        n = int(p["n_bath"])
+        traj = p.get("negativity_trajectory", [])
+        if traj:
+            by_n.setdefault(n, []).append(traj)
+
+    # Select representative N values
+    all_n = sorted(by_n.keys())
+    representative = [n for n in [3, 6, 9, 12] if n in all_n]
+    if not representative:
+        representative = all_n[:4]
+
+    colors = ["#1d4ed8", "#0f766e", "#d97706", "#dc2626"]
+    figure, ax = plt.subplots(1, 1, figsize=(7, 4.5))
+
+    for idx, n in enumerate(representative):
+        trajs = by_n[n]
+        n_pairs = n * (n - 1) // 2
+        color = colors[idx % len(colors)]
+        # Plot individual seeds
+        for traj in trajs:
+            total_traj = np.array(traj) * n_pairs
+            cycles = np.arange(1, len(total_traj) + 1)
+            ax.plot(cycles, total_traj, color=color, alpha=0.15, linewidth=0.8)
+        # Plot mean
+        max_len = max(len(t) for t in trajs)
+        padded = np.full((len(trajs), max_len), np.nan)
+        for i, t in enumerate(trajs):
+            padded[i, :len(t)] = np.array(t) * n_pairs
+        mean_traj = np.nanmean(padded, axis=0)
+        cycles = np.arange(1, max_len + 1)
+        ax.plot(cycles, mean_traj, color=color, linewidth=2.0, label=f"$N = {n}$")
+
+    ax.set_xlabel("Cycle index")
+    ax.set_ylabel(r"Total negativity $\mathcal{N}_{\mathrm{total}}$")
+    ax.set_title("Cycle-by-cycle total negativity")
+    ax.legend(fontsize=8)
+
+    figure.tight_layout()
+    figure.savefig(path, dpi=180, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_multipartite_entanglement_plot(data: dict[str, Any], path: Path) -> None:
+    """Plot three-tangle and min bipartite negativity trajectories.
+
+    *data* should have key "records", a list of dicts with keys:
+        n_bath, seed, three_tangle_trajectory (optional), min_bipartite_negativity_trajectory
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _configure_matplotlib()
+    import matplotlib.pyplot as plt
+
+    records = data.get("records", [])
+    if not records:
+        return
+
+    # Separate N=3 (has three-tangle) and N=4
+    n3_records = [r for r in records if r["n_bath"] == 3]
+    n4_records = [r for r in records if r["n_bath"] == 4]
+
+    has_three_tangle = any(r.get("three_tangle_trajectory") for r in n3_records)
+
+    n_panels = 2 if has_three_tangle else 1
+    figure, axes = plt.subplots(1, n_panels, figsize=(5.5 * n_panels, 4.5))
+    if n_panels == 1:
+        axes = [axes]
+
+    panel_idx = 0
+
+    # Panel (a): Three-tangle for N=3
+    if has_three_tangle:
+        ax = axes[panel_idx]
+        for r in n3_records:
+            traj = r.get("three_tangle_trajectory", [])
+            if traj:
+                cycles = np.arange(1, len(traj) + 1)
+                ax.plot(cycles, traj, color="#1d4ed8", alpha=0.25, linewidth=0.8)
+        # Mean
+        trajs = [r["three_tangle_trajectory"] for r in n3_records if r.get("three_tangle_trajectory")]
+        if trajs:
+            max_len = max(len(t) for t in trajs)
+            padded = np.full((len(trajs), max_len), np.nan)
+            for i, t in enumerate(trajs):
+                padded[i, :len(t)] = t
+            mean_traj = np.nanmean(padded, axis=0)
+            std_traj = np.nanstd(padded, axis=0)
+            cycles = np.arange(1, max_len + 1)
+            ax.plot(cycles, mean_traj, color="#1d4ed8", linewidth=2.0, label="Mean")
+            ax.fill_between(cycles, mean_traj - std_traj, mean_traj + std_traj,
+                            color="#1d4ed8", alpha=0.12)
+        ax.set_xlabel("Cycle index")
+        ax.set_ylabel(r"Three-tangle $\tau$")
+        ax.set_title(r"(a) Three-tangle ($N = 3$)")
+        ax.legend(fontsize=8)
+        panel_idx += 1
+
+    # Panel (b): Min bipartite negativity for N=3,4
+    ax = axes[panel_idx]
+    panel_label = "(b)" if has_three_tangle else "(a)"
+    for n, recs, color, label in [(3, n3_records, "#1d4ed8", "$N=3$"),
+                                   (4, n4_records, "#0f766e", "$N=4$")]:
+        for r in recs:
+            traj = r.get("min_bipartite_negativity_trajectory", [])
+            if traj:
+                cycles = np.arange(1, len(traj) + 1)
+                ax.plot(cycles, traj, color=color, alpha=0.2, linewidth=0.8)
+        trajs = [r["min_bipartite_negativity_trajectory"] for r in recs
+                 if r.get("min_bipartite_negativity_trajectory")]
+        if trajs:
+            max_len = max(len(t) for t in trajs)
+            padded = np.full((len(trajs), max_len), np.nan)
+            for i, t in enumerate(trajs):
+                padded[i, :len(t)] = t
+            mean_traj = np.nanmean(padded, axis=0)
+            std_traj = np.nanstd(padded, axis=0)
+            cycles = np.arange(1, max_len + 1)
+            ax.plot(cycles, mean_traj, color=color, linewidth=2.0, label=label)
+            ax.fill_between(cycles, mean_traj - std_traj, mean_traj + std_traj,
+                            color=color, alpha=0.12)
+    ax.set_xlabel("Cycle index")
+    ax.set_ylabel(r"Min bipartite negativity")
+    ax.set_title(f"{panel_label} Min bipartite negativity")
+    ax.legend(fontsize=8)
 
     figure.tight_layout()
     figure.savefig(path, dpi=180, bbox_inches="tight")

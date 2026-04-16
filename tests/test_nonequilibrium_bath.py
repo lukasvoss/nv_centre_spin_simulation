@@ -366,5 +366,73 @@ class NonequilibriumBathTests(unittest.TestCase):
         self.assertEqual(first_mtime, second_mtime)
 
 
+class StateVectorFastPathTests(unittest.TestCase):
+    """Verify state-vector fast path matches density-matrix path."""
+
+    def _run_both_paths(self, n_bath: int, n_cycles: int = 5, sequence: str = "ramsey"):
+        """Run exact cycles with both DM and state-vector paths, return results."""
+        from nvcentre_spin_simulation.nonequilibrium_cycles import run_exact_nonequilibrium_cycles
+
+        model = build_nonequilibrium_bath_model(
+            n_bath,
+            5.0,
+            5.0 + 0.1 * n_bath,
+            seed=42,
+            dt=0.05,
+            t_max=0.2,
+            lambda_bb=5.0,
+            sequence=sequence,
+            measurement_protocol=MeasurementProtocol(mode="conditioned_projective", kept_outcome_label="ms0"),
+            reset_protocol=ResetProtocol(reset_probability=1.0),
+        )
+
+        # State-vector path (the default for p=1.0)
+        sv_result = run_exact_nonequilibrium_cycles(model, n_cycles=n_cycles, max_n_bath=max(n_bath, 4))
+
+        # Force density-matrix path by temporarily patching reset_probability
+        original_rp = model.reset_protocol.reset_probability
+        # We need to create a model with p just below the threshold
+        model_dm = build_nonequilibrium_bath_model(
+            n_bath,
+            5.0,
+            5.0 + 0.1 * n_bath,
+            seed=42,
+            dt=0.05,
+            t_max=0.2,
+            lambda_bb=5.0,
+            sequence=sequence,
+            measurement_protocol=MeasurementProtocol(mode="conditioned_projective", kept_outcome_label="ms0"),
+            reset_protocol=ResetProtocol(reset_probability=1.0 - 1e-11),
+        )
+        dm_result = run_exact_nonequilibrium_cycles(model_dm, n_cycles=n_cycles, max_n_bath=max(n_bath, 4))
+
+        return sv_result, dm_result
+
+    def test_statevector_matches_dm_n3_ramsey(self):
+        sv, dm = self._run_both_paths(n_bath=3, n_cycles=5, sequence="ramsey")
+        np.testing.assert_allclose(sv.pre_measurement_mean_sx, dm.pre_measurement_mean_sx, atol=1e-8)
+        np.testing.assert_allclose(sv.pre_measurement_mean_sy, dm.pre_measurement_mean_sy, atol=1e-8)
+        np.testing.assert_allclose(sv.pre_measurement_mean_sz, dm.pre_measurement_mean_sz, atol=1e-8)
+        np.testing.assert_allclose(sv.pre_measurement_coherence, dm.pre_measurement_coherence, atol=1e-8)
+        np.testing.assert_allclose(sv.keep_probability, dm.keep_probability, atol=1e-8)
+        np.testing.assert_allclose(sv.post_cycle_bath_polarization_z, dm.post_cycle_bath_polarization_z, atol=1e-8)
+        np.testing.assert_allclose(sv.post_cycle_bath_entropy_proxy, dm.post_cycle_bath_entropy_proxy, atol=1e-8)
+        np.testing.assert_allclose(sv.post_cycle_bath_entanglement_negativity, dm.post_cycle_bath_entanglement_negativity, atol=1e-8)
+        np.testing.assert_allclose(sv.nv_bath_linear_entropy, dm.nv_bath_linear_entropy, atol=1e-8)
+
+    def test_statevector_matches_dm_n4_ramsey(self):
+        sv, dm = self._run_both_paths(n_bath=4, n_cycles=3, sequence="ramsey")
+        np.testing.assert_allclose(sv.pre_measurement_coherence, dm.pre_measurement_coherence, atol=1e-8)
+        np.testing.assert_allclose(sv.keep_probability, dm.keep_probability, atol=1e-8)
+        np.testing.assert_allclose(sv.post_cycle_bath_polarization_z, dm.post_cycle_bath_polarization_z, atol=1e-8)
+        np.testing.assert_allclose(sv.post_cycle_bath_entanglement_negativity, dm.post_cycle_bath_entanglement_negativity, atol=1e-8)
+
+    def test_statevector_matches_dm_n3_hahn(self):
+        sv, dm = self._run_both_paths(n_bath=3, n_cycles=3, sequence="hahn")
+        np.testing.assert_allclose(sv.pre_measurement_coherence, dm.pre_measurement_coherence, atol=1e-8)
+        np.testing.assert_allclose(sv.keep_probability, dm.keep_probability, atol=1e-8)
+        np.testing.assert_allclose(sv.post_cycle_bath_polarization_z, dm.post_cycle_bath_polarization_z, atol=1e-8)
+
+
 if __name__ == "__main__":
     unittest.main()

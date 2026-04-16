@@ -1,12 +1,12 @@
-\section{Model: NV, Interacting \texorpdfstring{$^{13}$C}{13C} Bath, And Reset Cycles}
+\section{Model: NV, interacting \texorpdfstring{$^{13}$C}{13C} bath, and reset cycles}
 
-We consider an NV electronic-spin qubit in the $\{|0\rangle, |-1\rangle\}$ subspace coupled to a random bath of $^{13}$C spin-$1/2$ nuclei. For a fixed bath realization, the coherent Hamiltonian is
+We consider an NV electronic-spin qubit in the $\{|0\rangle, |-1\rangle\}$ subspace, which couples to a random bath of $^{13}$C spin-$1/2$ nuclei. For a fixed bath realization, the coherent Hamiltonian is
 \begin{equation}
 H = H_{\mathrm{NV}} + \sum_{\alpha} H_{\alpha}^{\mathrm{bath}} + H_{\mathrm{NV\text{-}bath}} + \lambda_{\mathrm{bb}} H_{\mathrm{bath\text{-}bath}}.
 \end{equation}
-Here $H_{\mathrm{NV}}$ contains the zero-field splitting and optional Zeeman term, $H_{\alpha}^{\mathrm{bath}}$ is the nuclear Zeeman contribution, and $H_{\mathrm{NV\text{-}bath}}$ is generated from the dipolar tensors associated with the sampled geometry. The coupling tensors are computed from the point-dipole interaction and expressed in units where $\omega_{\mathrm{unit}} = 2\pi \times 10^5\,\mathrm{Hz}$, so that a coupling of order $0.1$--$1$ in simulation units corresponds to a physical coupling of $10$--$100\,\mathrm{kHz}$. This places the characteristic dephasing time $T_2 \sim 5$--$25$ simulation time units, ensuring that the dynamics are well resolved within the propagation window.
+Here $H_{\mathrm{NV}}$ contains the zero-field splitting and an optional Zeeman term, $H_{\alpha}^{\mathrm{bath}}$ is the nuclear Zeeman contribution, and $H_{\mathrm{NV\text{-}bath}}$ follows from the dipolar tensors of the sampled geometry. We compute the coupling tensors from the point-dipole interaction and express them in units where $\omega_{\mathrm{unit}} = 2\pi \times 10^5\,\mathrm{Hz}$, so that a coupling of order $0.1$--$1$ in simulation units corresponds to a physical coupling of $10$--$100\,\mathrm{kHz}$. The characteristic dephasing time is then $T_2 \sim 5$--$25$ simulation time units, which ensures that the dynamics are well resolved within the propagation window.
 
-Bath-bath interactions are modeled by a secular dipolar Hamiltonian,
+A secular dipolar Hamiltonian describes the bath-bath interactions:
 \begin{equation}
 H_{\mathrm{bath\text{-}bath}} = \sum_{\alpha < \beta} d_{\alpha\beta}
 \left(
@@ -15,30 +15,28 @@ I_{\alpha}^{z} I_{\beta}^{z}
 - \frac{1}{2} I_{\alpha}^{y} I_{\beta}^{y}
 \right),
 \end{equation}
-with a dimensionless scale factor $\lambda_{\mathrm{bb}}$ that allows us to map the interaction crossover continuously. All simulations use $B_z = 0$ unless otherwise noted; the secular approximation is validated against full dipolar calculations (see Supplemental Material).
+with a dimensionless scale factor $\lambda_{\mathrm{bb}}$, which allows us to tune the interaction crossover continuously. All simulations use $B_z = 0$ unless otherwise noted; the no-go theorem in Sec.~\ref{sec:mechanism} provides the physical motivation for near-zero field. We validate the secular approximation against full dipolar calculations (see Supplemental Material).
 
-The nonequilibrium protocol is a discrete cycle:
+The nonequilibrium protocol consists of a discrete cycle:
 \begin{enumerate}
 \item prepare the NV in a Ramsey-ready superposition,
-\item evolve under a chosen dynamical decoupling sequence (Ramsey, Hahn, CPMG-$N$),
-\item apply a conditioned projective NV measurement,
+\item evolve under a chosen dynamical decoupling sequence (i.e., Ramsey, Hahn, or CPMG-$N$),
+\item apply a conditioned projective measurement of the NV,
 \item reset the NV toward $|0\rangle$ with a configurable reset probability,
 \item repeat for multiple cycles.
 \end{enumerate}
 
-The observables of interest are the NV coherence element $\rho_{0,-1}$, the spin components $(S_x,S_y,S_z)$, and post-cycle bath quantities: mean bath polarization, single-spin entropy proxy, and---crucially for the entanglement study---pairwise partial-transpose negativity computed from the two-spin reduced density matrix of each bath pair. The negativity is defined as
+We extract the following observables after each cycle: the NV coherence element $\rho_{0,-1}$, the spin components $(S_x,S_y,S_z)$, the mean bath polarization, a single-spin entropy proxy, and---most relevant for the entanglement study---the pairwise partial-transpose negativity, which we compute from the two-spin reduced density matrix of each bath pair. Specifically, the negativity is defined as
 \begin{equation}
 \mathcal{N}(\rho_{\alpha\beta}) = \frac{\|\rho_{\alpha\beta}^{T_\alpha}\|_1 - 1}{2},
 \end{equation}
-where $\rho_{\alpha\beta}^{T_\alpha}$ is the partial transpose with respect to spin $\alpha$. We report the mean negativity over all bath pairs as a function of cycle index.
+where $\rho_{\alpha\beta}^{T_\alpha}$ is the partial transpose with respect to spin $\alpha$. We report the mean negativity over all bath pairs as a function of the cycle index.
 
-The scope is intentionally controlled. We do not include P1 centers, charge-state switching, or a calibrated long-time spectral-diffusion model. Instead, the exact-anchor sector serves as a reference problem for mesoscopic nonequilibrium response under repeated reset, with the small bath size being a feature (enabling exact treatment) rather than a limitation to be apologized for.
-
-Table~\ref{tab:paper-settings} summarizes the core dataset parameters.
+Table~\ref{tab:paper-settings} summarizes the parameters of the core dataset.
 
 \begin{table}[t]
 \centering
 \input{generated/nonequilibrium-parameters.tex}
-\caption{Core dataset parameters. Shell radii are in \AA{} and coupling strengths correspond to $\omega_{\mathrm{unit}} = 2\pi \times 10^5\,\mathrm{Hz}$.}
+\caption{Parameters of the core dataset. Shell radii are in \AA{} and coupling strengths correspond to $\omega_{\mathrm{unit}} = 2\pi \times 10^5\,\mathrm{Hz}$.}
 \label{tab:paper-settings}
 \end{table}

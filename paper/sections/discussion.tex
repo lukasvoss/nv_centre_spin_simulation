@@ -1,35 +1,44 @@
 \section{Discussion}
 
-\subsection{Complementarity with gCCE}
+\subsection{Complementarity with scalar coherence methods}
 
-The central message of this paper is not that the cycle protocol replaces gCCE, but that it reveals physics gCCE structurally cannot access. gCCE excels at computing the coherence envelope $L(t)$ scalably and accurately for large baths. The cycle protocol excels at tracking the conditioned bath quantum state through repeated interrogation, detecting measurement-induced entanglement, and exploring protocol-dependent bath state engineering. The capability table (Table~\ref{tab:capability}) makes this complementarity precise. Neither tool subsumes the other.
+The cycle protocol does not replace gCCE; instead, it accesses complementary physics. Specifically, gCCE computes the coherence envelope $L(t)$ scalably and accurately for large baths. By contrast, the cycle protocol tracks the full conditioned quantum state of the bath through repeated interrogation---which includes polarization drift, the buildup of entanglement, and the evolution of entropy---at the cost of exponential scaling. Table~\ref{tab:capability} quantifies this complementarity.
 
-The clustered Breuer solver systematically underestimates $T_2$ by a factor of $8$--$25\times$ (bias ratio $0.04$--$0.13$), as confirmed by the benchmarks in the Supplemental Material. This bias is intrinsic to the product-state factorization. Combined with the entanglement result---accessible only in the exact sector---this underlines that the bath state physics highlighted in this paper fundamentally requires exact treatment.
+\begin{table}[t]
+\centering
+\begin{tabular}{lccc}
+\hline
+Observable & Exact & Clust.\ Breuer & gCCE \\
+\hline
+Coherence $L(t)$ & \checkmark & Biased & Accurate \\
+Cond.\ bath state & \checkmark & Approx. & \textbf{No} \\
+Bath--bath entangl. & \checkmark & Intra-cl. & \textbf{No} \\
+Bath polar.\ drift & \checkmark & Approx. & \textbf{No} \\
+NV--bath entangl. & \checkmark & No & \textbf{No} \\
+Meas.\ back-action & \checkmark & Approx. & \textbf{No} \\
+\hline
+\end{tabular}
+\caption{Observable accessibility by method. gCCE computes coherence accurately and scalably, but cannot access conditioned bath states or entanglement dynamics.}
+\label{tab:capability}
+\end{table}
 
-\subsection{Connection to Measurement-Induced Phase Transitions}
+The two approaches combine naturally: gCCE predicts coherence for large baths, while cycle propagation characterizes the state of mesoscopic baths.
 
-The comparison between conditioned and unconditional measurement is directly analogous to the measurement-induced phase transition (MIPT) studied in monitored quantum circuits~\cite{Skinner2019,Li2018,Gullans2020,Fisher2023}. In the MIPT framework, a system undergoing both unitary evolution and projective measurements exhibits a transition: below a critical measurement rate, entanglement grows extensively (volume-law phase); above it, measurements purify the state and entanglement is suppressed (area-law phase). The ``dynamical purification'' mechanism of Gullans and Huse~\cite{Gullans2020} is particularly apt: they showed that a mixed initial state can be purified by measurements, with the rate of purification depending on whether measurement outcomes are tracked (conditioned) or discarded (unconditional).
+\subsection{Connection to measurement-driven entanglement}
 
-Our conditioned-vs-unconditional comparison realizes precisely this structure in a natural solid-state system. The conditioned protocol---post-selecting on $m_s = 0$---retains measurement information, producing a purer bath state with higher entanglement (negativity up to ${\sim}0.19$). The unconditional protocol---tracing over outcomes, as gCCE implicitly assumes---discards this information, producing a more mixed state with lower entanglement ($\lesssim 0.04$). This is not merely post-selection purification: the entanglement structure depends on the Hamiltonian geometry (coupling tensor orientations, transverse vs.\ Ising components), not just the act of conditioning. The no-go theorem makes this explicit: for Ising coupling, neither conditioned nor unconditional measurement generates any entanglement. The MIPT-like behavior requires the full dipolar coupling structure.
+The comparison between conditioned and unconditional evolution (Fig.~\ref{fig:measurement-conditioning}) shares key qualitative features with the measurement-induced entanglement phenomena that have been studied in monitored quantum circuits~\cite{Skinner2019,Li2018,Gullans2020,Fisher2023}. Specifically, conditioned measurement retains information and produces a purer, more entangled bath state, while unconditional measurement discards it---the same structure that underlies the dynamical purification mechanism of Gullans and Huse~\cite{Gullans2020}. Further, the no-go theorem makes explicit that this behavior requires the full dipolar coupling structure, not merely the act of conditioning. We do not claim a phase transition at $N = 2$--$12$; the analogy is qualitative and structural rather than a demonstration of critical scaling.
 
-The NV-$^{13}$C system thus offers a physically motivated platform for MIPT physics that complements engineered circuit implementations~\cite{Noel2022,Hoke2023}. Unlike random circuits, the central-spin geometry provides a structured, experimentally characterized interaction graph where the competition between coherent entanglement generation and measurement-induced purification can be studied with known Hamiltonian parameters. The cross-platform parallels with quantum-dot mesoscopic baths~\cite{Gangloff2019,Gangloff2022} and quantum stochastic resetting~\cite{Rose2018} suggest that these phenomena reflect generic features of central-spin systems at intermediate bath sizes.
+\subsection{Limitations}
 
-\subsection{Bath State Engineering}
+Several limitations bound the conclusions that we draw from this work:
+\begin{enumerate}
+\item The exact propagation is limited to $N \leq 12$ bath spins. Because the data span less than two decades in $N$, we cannot rigorously distinguish logarithmic from other slowly growing functional forms for the total entanglement.
+\item The analysis of scaling uses a single parameter regime (Ramsey sequence, unit reset probability, fixed coupling scale). Whether the logarithmic trend persists across protocols remains open.
+\item Per-pair negativity falls as $\sim$$N^{-0.67}$. If this trend extrapolates, entanglement of individual pairs may become undetectable at $N \sim 50$.
+\item The phenomenon is confined to near-zero field ($B_z < B^* \approx 6$~$\mu$T), far below the ${\sim}300$~G fields that are used in most NV experiments. This restricts immediate experimental relevance to specialized low-field configurations.
+\item The model of control is idealized: instantaneous pulses, perfect projective measurement, and a simplified reset map. Finite pulse durations, measurement imperfections, and spin-lattice relaxation will modify the quantitative predictions.
+\end{enumerate}
 
-The protocol-dependence result has practical implications beyond fundamental physics. If different sensing sequences drive the bath into different quantum states, then the sequence choice becomes a control knob for bath state preparation. Dynamic nuclear polarization (DNP) via NV centers already engineers bath states through repeated optical pumping cycles~\cite{London2013}. However, DNP operates through incoherent spin-flip transfer, whereas the mechanism studied here operates through coherent NV-bath interaction during sensing followed by measurement back-action---a qualitatively different process that can generate entanglement, not merely polarization.
+\subsection{Outlook}
 
-The finding that Hahn echo produces the largest polarization drift, exceeding Ramsey by a factor of two, reflects the fact that by refocusing the static component, the Hahn echo isolates the dynamical nonequilibrium contribution. This has practical implications: echo-based sequences are preferable for observing measurement-driven bath dynamics. The pulse sequence is the dominant control parameter, and extending to CPMG-$N$ and other multi-pulse protocols could access a rich landscape of bath state engineering possibilities.
-
-\subsection{Connection to Experiment}
-
-Converting to physical units using the simulation frequency scale $\nu_0 = 10^5$~Hz, the exact-solver $T_2$ values of $7$--$17$ simulation units correspond to $70$--$170$~$\mu$s, falling within the range measured for natural-abundance diamond ($T_2 \approx 10$--$600$~$\mu$s)~\cite{BarGill2013,Bauch2020}. The NV-$^{13}$C coupling strengths span $\sim$$1$--$200$~kHz for bath radii $r = 3$--$15$~\AA{}, consistent with single-spin couplings resolved by Taminiau et al.~\cite{Taminiau2012}.
-
-The simulations use $B_z = 0$ by default, which maximizes the nonequilibrium bath response. The analytic no-go theorem (Sec.~\ref{sec:ising-nogo}) provides a rigorous basis for this choice, and the $B_z$ crossover scan (Fig.~\ref{fig:bz-crossover}) confirms that entanglement vanishes monotonically with increasing field. The experimental-geometry demonstration (Fig.~\ref{fig:experimental-geometry}) shows that these phenomena persist for published $^{13}$C positions~\cite{vanDeStolpe2024}, confirming that our results are not artifacts of artificial bath geometries.
-
-The polarization drift generates a concrete, testable experimental prediction. The cycle-dependent NV frequency shift is $\delta\omega = \sum_\alpha A_\alpha^{zz} \langle I_z^{(\alpha)}\rangle$, where $A_\alpha^{zz}$ are the longitudinal coupling components. For the specific van~de~Stolpe-like 4-spin cluster used in Fig.~\ref{fig:experimental-geometry}, with coupling strengths $A^{zz} = 168$--$465$~kHz at $r = 3.4$--$4.8$~\AA{}, the simulated polarization drift of $\Delta p_z = 0.13$ from cycle~1 to cycle~8 yields a predicted frequency shift of $\delta\omega \approx 18$~kHz and a Ramsey phase accumulation of $\Delta\phi \approx 5.7$~rad over the $50$~$\mu$s sensing window. This is an order of magnitude larger than the quench phase shifts (${\sim}0.1$--$1$~rad) measured by Jerger et al.~\cite{Jerger2023}, and well within the sensitivity of current single-NV experiments. The prediction is specific: an NV center with a proximal $^{13}$C cluster at $r \sim 3$--$5$~\AA{} should exhibit a cycle-dependent frequency shift that grows over the first ${\sim}8$ cycles and correlates with bath polarization buildup, detectable via Ramsey interferometry at near-zero magnetic field.
-
-\subsection{Scope and Outlook}
-
-The exact cycle protocol is limited to $N_{\mathrm{bath}} \leq 10$ by Hilbert-space dimension (dim $= 3 \times 2^N$); the $N = 10$ runs require ${\sim}3$~minutes per disorder seed. This is a fundamental trade-off: gCCE scales to large baths but cannot track bath states; the cycle protocol tracks full bath states but is limited to the mesoscopic regime. The mesoscopic regime ($N \sim 2$--$10$ proximal $^{13}$C nuclei) is experimentally relevant to NV centers in natural-abundance diamond~\cite{Abobeih2018}, where the few nearest spins dominate the coupling. Pulse control is idealized, and the reset map is a simplified system-only description.
-
-Several directions follow naturally: extending the conditioned-vs-unconditional comparison to larger baths using approximate methods, exploring the sequence-dependent bath state engineering landscape experimentally, and connecting to measurement-induced entanglement phenomena in circuit QED and trapped-ion platforms.
+Three directions follow from this work. First, approximate methods (e.g., tensor-network or cluster-based approaches) could extend the analysis of the bath state beyond $N = 12$ and test whether the logarithmic scaling persists to larger systems. Second, the ${\sim}18$~kHz frequency-shift prediction for a proximal $^{13}$C cluster is directly testable with existing single-NV Ramsey interferometry at near-zero field. Third, the measurement protocol (sequence choice, reset probability, and strategy for conditioning) could be optimized to enhance or suppress bath entanglement, in turn positioning repeated interrogation as a tool for engineering the state of the bath.

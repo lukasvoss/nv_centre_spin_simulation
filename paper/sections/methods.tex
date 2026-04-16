@@ -1,53 +1,7 @@
-\section{Cluster-Product Breuer Method, Exact Cycle Anchors, And New Observables}
+\section{Exact cycle propagation}
 
-The numerical workflow starts from Breuer's product-state jump formulation \cite{Breuer2004}. We extend it from a single system--bath product to a deterministic factor graph composed of the NV system and bath clusters. Cluster size $1$ reproduces the independent-bath baseline. Larger cluster sizes merge bath spins linked by the strongest secular dipolar edges, while inter-cluster couplings remain in stochastic or mean-field factorized form.
+To extend the product-state jump formulation of Breuer~\cite{Breuer2004} to deterministic repeated cycles, we developed an exact small-bath cycle propagator. This propagator evolves the full many-body state through coherent evolution, conditioned projective measurement, and reset, provided that the dimension of the Hilbert space remains manageable ($3 \times 2^N$ for $N$ bath spins). Because the bath state is pure at unit reset probability, a state-vector fast path applies: it reduces the per-cycle cost from $O(\mathrm{dim}^3)$ (density-matrix propagation) to $O(\mathrm{dim}^2)$ (matrix-vector products). In addition, an unconditional-measurement variant that traces over all NV outcomes (no post-selection) propagates the density matrix of the bath through each cycle. These exact results accordingly anchor every claim in this paper.
 
-Cluster construction is deterministic. For each bath realization, we form a weighted graph from $|d_{\alpha\beta}|$, sort the edges by strength, and greedily merge bath spins subject to a maximum cluster size. Intra-cluster dynamics are treated exactly within the local cluster Hamiltonian. Inter-cluster couplings are handled by the clustered Breuer propagation.
+\subsection{Observables}
 
-Repeated-cycle propagation is implemented in three ways. First, an exact small-bath cycle propagator evolves the full many-body state through coherent evolution, conditioned projective measurement, and reset whenever the Hilbert-space dimension remains manageable. Second, an exact unconditional-measurement propagator traces over all NV outcomes (no post-selection), propagating the bath density matrix $\rho_{\mathrm{bath}} = \sum_m \langle m | \rho_{\mathrm{full}} | m \rangle$ through each cycle. Third, a clustered stochastic ensemble propagator evolves the system and bath clusters through the same cycle structure. Exact anchors are therefore available for every paper-level claim in the small-bath regime.
-
-\subsection{Capability Comparison}
-
-Table~\ref{tab:capability} summarizes what each computational approach can and cannot compute. The key distinction is that the cycle protocol provides access to the full bath quantum state at every cycle, while gCCE outputs only the scalar coherence envelope.
-
-\begin{table}[t]
-\centering
-\begin{tabular}{lccc}
-\hline
-Observable & Exact cycle & Clustered Breuer & gCCE \\
-\hline
-Coherence $L(t)$ & \checkmark & \checkmark~(biased) & \checkmark~(accurate) \\
-Conditioned bath state & \checkmark & Approximate & \textbf{No} \\
-Bath-bath entanglement & \checkmark & Intra-cluster & \textbf{No} \\
-Bath polarization drift & \checkmark & Approximate & \textbf{No} \\
-NV-bath entanglement & \checkmark & No & \textbf{No} \\
-Measurement back-action & \checkmark & Approximate & \textbf{No} \\
-\hline
-\end{tabular}
-\caption{Observable accessibility by method. gCCE computes coherence accurately and scalably, but is structurally unable to access conditioned bath states or entanglement dynamics.}
-\label{tab:capability}
-\end{table}
-
-\subsection{Pulse-Sequence-Resolved Drift}
-
-To probe the spectral structure of the nonequilibrium response, we sweep the sensing sequence over Ramsey (free induction), Hahn echo (single refocusing pulse), and CPMG-$N$ with $N = 2, 4$ refocusing pulses. Each sequence acts as a spectral filter with a different passband: Ramsey is sensitive to all frequencies, Hahn suppresses the static component, and CPMG-$N$ narrows the passband around $\omega \sim N\pi / \tau$. By comparing the cycle-dependent polarization drift across sequences, we determine whether the bath response is spectrally flat or structured.
-
-\subsection{Bath Entanglement Witness}
-
-After each cycle, we compute the two-spin reduced density matrix $\rho_{\alpha\beta}$ for every bath pair by partial-tracing the full system--bath state over all other degrees of freedom. The partial-transpose negativity then serves as an entanglement witness that tracks whether repeated NV interrogation generates genuine quantum correlations between bath spins that begin in a product state. This observable is available in the exact sector and, for cluster size $\geq 2$, in the clustered sector for intra-cluster pairs.
-
-\subsection{Disorder-Averaged Coherence Fitting}
-
-To connect with established decoherence theory, we fit the disorder-averaged NV coherence envelope to a stretched exponential $\exp\!\bigl[-(t/T_2)^n\bigr]$ using nonlinear least squares. In the thermodynamic limit, a dilute three-dimensional bath of nuclear spins coupled via point-dipolar interaction produces $n = 3$ \cite{Yang2008,Yang2009}. By fitting $n$ and $T_2$ as a function of bath size, interaction strength $\lambda_{\mathrm{bb}}$, and solver type, we determine how far the few-spin regime is from the universal prediction and whether the clustered solver reproduces the correct decoherence functional form.
-
-\subsection{Robustness Protocol}
-
-To test whether the story extends beyond one favorable disorder realization, we run a robustness scan across four neighboring shell windows. For each slice, we regenerate the metastability, benchmark, and inference summaries and evaluate a gate set: a visible polarization span, at least one cluster-refinement win over the independent-bath baseline, and held-out inference accuracy above $0.6$.
-
-\subsection{Cluster-Size Convergence}
-
-To assess the quality of the cluster approximation, we sweep the maximum cluster size $k = 1, 2, 3, 4$ for bath sizes $N = 2$--$6$ and compare the fitted coherence time against the exact-propagation reference. Specifically, we compute the ratio $T_2^{(k)} / T_2^{(\mathrm{exact})}$ as a function of $k$ and $N$. A ratio approaching unity indicates that the cluster approximation faithfully captures the decoherence timescale, while systematic deviations reveal the regime where intra-bath correlations beyond the cluster boundary contribute materially to the dynamics.
-
-\subsection{Multi-Sequence Exponent Comparison}
-
-We run the stretched-exponential coherence fitting for each of the four sensing sequences (Ramsey, Hahn, CPMG-2, CPMG-4) independently and compare the fitted decoherence exponents $n$. If the exponent is sequence-independent, the decoherence functional form is determined by the bath geometry alone; if it varies, the spectral filter of the decoupling sequence modifies the effective noise statistics. This comparison complements the drift analysis by probing whether the nonequilibrium bath response alters the \emph{shape} of the coherence decay, not just its timescale.
+To quantify entanglement between bath spins, we compute the two-spin reduced density matrix $\rho_{\alpha\beta}$ for every bath pair after each cycle by partial-tracing the full system--bath state over all other degrees of freedom. The partial-transpose negativity then serves as an entanglement witness that reveals whether repeated NV interrogation generates genuine quantum correlations between bath spins that start in a product state. We fit disorder-averaged coherence envelopes to a stretched exponential $\exp\!\bigl[-(t/T_2)^n\bigr]$, which connects these results with established decoherence theory.

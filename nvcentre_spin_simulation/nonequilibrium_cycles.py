@@ -667,18 +667,26 @@ def run_exact_nonequilibrium_cycles(
     bath_dim = 2 ** model.n_bath
     full_dim = nv_dim * bath_dim
 
+    # State-vector fast path: when reset_probability ~1.0, the bath state
+    # stays pure throughout (product → unitary → pure → projection → pure).
+    # This replaces O(dim³) density-matrix matmuls with O(dim²) matvecs.
+    use_statevector = (reset_probability >= 1.0 - 1e-12)
+
     # Build the measurement-outcome NV eigenstate (e.g. |ms0>)
     nv_meas_state = np.zeros(nv_dim, dtype=np.complex128)
     nv_meas_state[measurement_index] = 1.0
 
-    # Initial bath state as density matrix (pure at start)
-    bath_dm = np.outer(model.initial_bath_state, model.initial_bath_state.conj())
+    # Initial bath state
+    if use_statevector:
+        bath_vec = model.initial_bath_state.copy().astype(np.complex128)
+    else:
+        bath_dm = np.outer(model.initial_bath_state, model.initial_bath_state.conj())
 
     # Build unitary and pulse operators once
     H_full = build_full_interacting_hamiltonian(interacting_model)
     dt = interacting_model.dt
     n_steps = interacting_model.n_steps
-    U_step = expm(-1.0j / interacting_model.hbar * H_full * dt)
+    hbar = interacting_model.hbar
 
     pulse_op = None
     seq = interacting_model.sequence_name
@@ -702,109 +710,184 @@ def run_exact_nonequilibrium_cycles(
     nv_bath_entropy = np.zeros(n_cycles)
     cumulative_log_probability = 0.0
 
-    identity_bath = np.eye(bath_dim, dtype=np.complex128)
     system_ops = interacting_model.system_ops
-    sx_full = np.kron(system_ops[0], identity_bath)
-    sy_full = np.kron(system_ops[1], identity_bath)
-    sz_full = np.kron(system_ops[2], identity_bath)
 
-    for cycle_index in range(n_cycles):
-        # Build full initial state: rho_NV ⊗ rho_bath
-        # rho_NV = p |prep><prep| + (1-p) |meas><meas|
-        rho_nv = reset_probability * np.outer(model.prepare_state, model.prepare_state.conj())
-        if reset_probability < 1.0:
-            rho_nv += (1.0 - reset_probability) * np.outer(nv_meas_state, nv_meas_state.conj())
-        rho_full = np.kron(rho_nv, bath_dm)
+    # Only build full-system observable operators for the DM path
+    if not use_statevector:
+        identity_bath = np.eye(bath_dim, dtype=np.complex128)
+        sx_full = np.kron(system_ops[0], identity_bath)
+        sy_full = np.kron(system_ops[1], identity_bath)
+        sz_full = np.kron(system_ops[2], identity_bath)
 
-        # Time evolution: U rho U†
-        if seq == "ramsey":
-            U_total = np.linalg.matrix_power(U_step, n_steps)
-            rho_full = U_total @ rho_full @ U_total.conj().T
-        elif seq == "hahn":
-            half_steps = n_steps // 2
-            U_half = np.linalg.matrix_power(U_step, half_steps)
-            rho_full = U_half @ rho_full @ U_half.conj().T
-            rho_full = pulse_op @ rho_full @ pulse_op.conj().T
-            remaining = n_steps - half_steps
-            U_rest = np.linalg.matrix_power(U_step, remaining)
-            rho_full = U_rest @ rho_full @ U_rest.conj().T
-        else:
-            # CPMG-N: N equally spaced pi-pulses
-            n_pulses = 1
-            if seq.startswith("cpmg-"):
-                n_pulses = int(seq.split("-")[1])
-            segment_steps = n_steps // (2 * n_pulses)
-            U_seg = np.linalg.matrix_power(U_step, segment_steps)
-            rho_full = U_seg @ rho_full @ U_seg.conj().T
-            for p_idx in range(n_pulses):
-                rho_full = pulse_op @ rho_full @ pulse_op.conj().T
-                steps_this = 2 * segment_steps if p_idx < n_pulses - 1 else (n_steps - (2 * p_idx + 1) * segment_steps)
-                U_this = np.linalg.matrix_power(U_step, steps_this)
-                rho_full = U_this @ rho_full @ U_this.conj().T
+    # Precompute sequence unitaries — use direct expm for total time
+    # to avoid redundant matrix_power calls.
+    if seq == "ramsey":
+        _U_total = expm(-1.0j / hbar * H_full * (dt * n_steps))
+    elif seq == "hahn":
+        _half_steps = n_steps // 2
+        _U_half = expm(-1.0j / hbar * H_full * (dt * _half_steps))
+        _remaining = n_steps - _half_steps
+        _U_rest = expm(-1.0j / hbar * H_full * (dt * _remaining))
+    else:
+        # CPMG-N: N equally spaced pi-pulses
+        _n_pulses = 1
+        if seq.startswith("cpmg-"):
+            _n_pulses = int(seq.split("-")[1])
+        _segment_steps = n_steps // (2 * _n_pulses)
+        _U_seg = expm(-1.0j / hbar * H_full * (dt * _segment_steps))
+        _U_cpmg_blocks = []
+        for _p_idx in range(_n_pulses):
+            _steps_this = (
+                2 * _segment_steps
+                if _p_idx < _n_pulses - 1
+                else (n_steps - (2 * _p_idx + 1) * _segment_steps)
+            )
+            _U_cpmg_blocks.append(expm(-1.0j / hbar * H_full * (dt * _steps_this)))
 
-        # Pre-measurement observables
-        pre_sx[cycle_index] = float(np.real(np.trace(rho_full @ sx_full)))
-        pre_sy[cycle_index] = float(np.real(np.trace(rho_full @ sy_full)))
-        pre_sz[cycle_index] = float(np.real(np.trace(rho_full @ sz_full)))
-        rho_nv_reduced = rho_full.reshape(nv_dim, bath_dim, nv_dim, bath_dim)
-        rho_nv_reduced = np.trace(rho_nv_reduced, axis1=1, axis2=3)  # (3,3) NV density matrix
-        pre_rho[cycle_index] = rho_nv_reduced[1, 2]  # ms=0 to ms=-1 element
-        pre_coherence[cycle_index] = float(np.abs(rho_nv_reduced[1, 2]))
+    if use_statevector:
+        # ---- STATE-VECTOR FAST PATH (pure bath state throughout) ----
+        for cycle_index in range(n_cycles):
+            # Build full initial state vector: |prep> ⊗ |bath>
+            psi = np.kron(model.prepare_state, bath_vec)
 
-        # NV-bath entanglement (linear entropy of NV reduced state)
-        rho_nv_purity = float(np.real(np.trace(rho_nv_reduced @ rho_nv_reduced)))
-        nv_bath_entropy[cycle_index] = max(0.0, 1.0 - rho_nv_purity)
+            # Time evolution: U|psi> (matvec, O(dim²) instead of O(dim³))
+            if seq == "ramsey":
+                psi = _U_total @ psi
+            elif seq == "hahn":
+                psi = _U_half @ psi
+                psi = pulse_op @ psi
+                psi = _U_rest @ psi
+            else:
+                psi = _U_seg @ psi
+                for _p_idx in range(_n_pulses):
+                    psi = pulse_op @ psi
+                    psi = _U_cpmg_blocks[_p_idx] @ psi
 
-        # Conditioned measurement: project onto |meas><meas| ⊗ I_bath
-        # Extract bath block: rho_bath = <meas|rho_full|meas> (un-normalized)
-        rho_reshaped = rho_full.reshape(nv_dim, bath_dim, nv_dim, bath_dim)
-        bath_dm_unnorm = rho_reshaped[measurement_index, :, measurement_index, :].copy()
-        probability = float(np.real(np.trace(bath_dm_unnorm)))
-        probability = max(probability, 1e-30)
-        keep_probability[cycle_index] = probability
-        cumulative_log_probability += float(np.log(probability))
-        bath_dm = bath_dm_unnorm / probability
+            # Pre-measurement observables via (3, bath_dim) reshape
+            psi_mat = psi.reshape(nv_dim, bath_dim)
 
-        # Compute bath observables from density matrix
-        post_bath_polarization[cycle_index] = _bath_polarization_from_dm(bath_dm, model.n_bath)
-        post_bath_entropy[cycle_index] = _bath_entropy_from_dm(bath_dm, model.n_bath)
-        post_bath_correlation[cycle_index] = post_bath_entropy[cycle_index]
-        post_bath_entanglement[cycle_index] = _compute_mean_negativity_from_bath_dm(bath_dm, model.n_bath)
+            # NV expectations: <S_x> = psi† (S_x ⊗ I) psi
+            # = sum_{a,b} psi_mat[a,:]* S_x[a,b] psi_mat[b,:]
+            # Efficiently: trace(psi_mat.conj().T @ S_x @ psi_mat) summed over bath
+            for op_idx, (arr, op) in enumerate(zip(
+                [pre_sx, pre_sy, pre_sz],
+                [system_ops[0], system_ops[1], system_ops[2]],
+            )):
+                # op is (3,3), psi_mat is (3, bath_dim)
+                op_psi = op @ psi_mat  # (3, bath_dim)
+                arr[cycle_index] = float(np.real(np.sum(psi_mat.conj() * op_psi)))
 
-        # Three-tangle and min bipartite negativity: only for pure bath states
-        # For mixed states (p<1), these are not well-defined; set to NaN or 0
-        if post_three_tangle is not None:
-            if reset_probability >= 1.0 - 1e-12:
-                # Bath state is pure; extract state vector for three-tangle
-                eigvals, eigvecs = np.linalg.eigh(bath_dm)
-                max_idx = np.argmax(eigvals)
-                bath_vec = eigvecs[:, max_idx]
+            # NV reduced density matrix: rho_NV = psi_mat @ psi_mat†
+            rho_nv_reduced = psi_mat @ psi_mat.conj().T  # (3,3)
+            pre_rho[cycle_index] = rho_nv_reduced[1, 2]
+            pre_coherence[cycle_index] = float(np.abs(rho_nv_reduced[1, 2]))
+
+            # NV-bath entanglement (linear entropy)
+            rho_nv_purity = float(np.real(np.trace(rho_nv_reduced @ rho_nv_reduced)))
+            nv_bath_entropy[cycle_index] = max(0.0, 1.0 - rho_nv_purity)
+
+            # Conditioned measurement: project onto |meas> and extract bath vector
+            bath_vec_unnorm = psi_mat[measurement_index, :].copy()
+            prob = float(np.real(bath_vec_unnorm.conj() @ bath_vec_unnorm))
+            prob = max(prob, 1e-30)
+            keep_probability[cycle_index] = prob
+            cumulative_log_probability += float(np.log(prob))
+            bath_vec = bath_vec_unnorm / np.sqrt(prob)
+
+            # Bath observables from state vector
+            post_bath_polarization[cycle_index] = _bath_polarization_from_vec(bath_vec, model.n_bath)
+            post_bath_entropy[cycle_index] = _bath_entropy_from_vec(bath_vec, model.n_bath)
+            post_bath_correlation[cycle_index] = post_bath_entropy[cycle_index]
+            post_bath_entanglement[cycle_index] = _compute_mean_entanglement_negativity_from_bath_state(bath_vec, model.n_bath)
+
+            # Three-tangle and min bipartite negativity directly from state vector
+            if post_three_tangle is not None:
                 post_three_tangle[cycle_index] = _three_tangle(bath_vec)
-            else:
-                post_three_tangle[cycle_index] = float('nan')
-        if post_min_bip_neg is not None:
-            if reset_probability >= 1.0 - 1e-12:
-                eigvals, eigvecs = np.linalg.eigh(bath_dm)
-                max_idx = np.argmax(eigvals)
-                bath_vec = eigvecs[:, max_idx]
+            if post_min_bip_neg is not None:
                 post_min_bip_neg[cycle_index] = _min_bipartite_negativity(bath_vec, model.n_bath)
+
+            # Cluster polarizations from state vector
+            for cl_idx, cluster in enumerate(interacting_model.clusters):
+                cl_pols = []
+                for spin_index in cluster.spin_indices:
+                    rho_spin = _single_spin_density_from_bath_state(bath_vec, spin_index, model.n_bath)
+                    sigma_z_mat = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128)
+                    cl_pols.append(float(np.real(np.trace(rho_spin @ sigma_z_mat))))
+                post_cluster_polarization[cycle_index, cl_idx] = float(np.mean(cl_pols))
+
+        final_state = bath_vec
+    else:
+        # ---- DENSITY-MATRIX PATH (mixed bath state for p < 1) ----
+        for cycle_index in range(n_cycles):
+            # Build full initial state: rho_NV ⊗ rho_bath
+            rho_nv = reset_probability * np.outer(model.prepare_state, model.prepare_state.conj())
+            if reset_probability < 1.0:
+                rho_nv += (1.0 - reset_probability) * np.outer(nv_meas_state, nv_meas_state.conj())
+            rho_full = np.kron(rho_nv, bath_dm)
+
+            # Time evolution: U rho U† (using precomputed unitaries)
+            if seq == "ramsey":
+                rho_full = _U_total @ rho_full @ _U_total.conj().T
+            elif seq == "hahn":
+                rho_full = _U_half @ rho_full @ _U_half.conj().T
+                rho_full = pulse_op @ rho_full @ pulse_op.conj().T
+                rho_full = _U_rest @ rho_full @ _U_rest.conj().T
             else:
+                rho_full = _U_seg @ rho_full @ _U_seg.conj().T
+                for _p_idx in range(_n_pulses):
+                    rho_full = pulse_op @ rho_full @ pulse_op.conj().T
+                    rho_full = _U_cpmg_blocks[_p_idx] @ rho_full @ _U_cpmg_blocks[_p_idx].conj().T
+
+            # Pre-measurement observables
+            pre_sx[cycle_index] = float(np.real(np.trace(rho_full @ sx_full)))
+            pre_sy[cycle_index] = float(np.real(np.trace(rho_full @ sy_full)))
+            pre_sz[cycle_index] = float(np.real(np.trace(rho_full @ sz_full)))
+            rho_nv_reduced = rho_full.reshape(nv_dim, bath_dim, nv_dim, bath_dim)
+            rho_nv_reduced = np.trace(rho_nv_reduced, axis1=1, axis2=3)
+            pre_rho[cycle_index] = rho_nv_reduced[1, 2]
+            pre_coherence[cycle_index] = float(np.abs(rho_nv_reduced[1, 2]))
+
+            # NV-bath entanglement (linear entropy)
+            rho_nv_purity = float(np.real(np.trace(rho_nv_reduced @ rho_nv_reduced)))
+            nv_bath_entropy[cycle_index] = max(0.0, 1.0 - rho_nv_purity)
+
+            # Conditioned measurement
+            rho_reshaped = rho_full.reshape(nv_dim, bath_dim, nv_dim, bath_dim)
+            bath_dm_unnorm = rho_reshaped[measurement_index, :, measurement_index, :].copy()
+            probability = float(np.real(np.trace(bath_dm_unnorm)))
+            probability = max(probability, 1e-30)
+            keep_probability[cycle_index] = probability
+            cumulative_log_probability += float(np.log(probability))
+            bath_dm = bath_dm_unnorm / probability
+
+            # Bath observables from density matrix
+            post_bath_polarization[cycle_index] = _bath_polarization_from_dm(bath_dm, model.n_bath)
+            post_bath_entropy[cycle_index] = _bath_entropy_from_dm(bath_dm, model.n_bath)
+            post_bath_correlation[cycle_index] = post_bath_entropy[cycle_index]
+            post_bath_entanglement[cycle_index] = _compute_mean_negativity_from_bath_dm(bath_dm, model.n_bath)
+
+            # Three-tangle and min bipartite negativity
+            if post_three_tangle is not None:
+                post_three_tangle[cycle_index] = float('nan')
+            if post_min_bip_neg is not None:
                 post_min_bip_neg[cycle_index] = float('nan')
 
-        # Cluster polarizations
-        for cl_idx, cluster in enumerate(interacting_model.clusters):
-            cl_pols = []
-            for spin_index in cluster.spin_indices:
-                rho_tensor = bath_dm.reshape((2,) * (2 * model.n_bath))
-                trace_over = [i for i in range(model.n_bath) if i != spin_index]
-                for offset, idx in enumerate(sorted(trace_over, reverse=True)):
-                    bra_axis = idx
-                    ket_axis = idx + model.n_bath - offset
-                    rho_tensor = np.trace(rho_tensor, axis1=bra_axis, axis2=ket_axis)
-                rho_spin = rho_tensor.reshape(2, 2)
-                sigma_z_mat = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128)
-                cl_pols.append(float(np.real(np.trace(rho_spin @ sigma_z_mat))))
-            post_cluster_polarization[cycle_index, cl_idx] = float(np.mean(cl_pols))
+            # Cluster polarizations
+            for cl_idx, cluster in enumerate(interacting_model.clusters):
+                cl_pols = []
+                for spin_index in cluster.spin_indices:
+                    rho_tensor = bath_dm.reshape((2,) * (2 * model.n_bath))
+                    trace_over = [i for i in range(model.n_bath) if i != spin_index]
+                    for offset, idx in enumerate(sorted(trace_over, reverse=True)):
+                        bra_axis = idx
+                        ket_axis = idx + model.n_bath - offset
+                        rho_tensor = np.trace(rho_tensor, axis1=bra_axis, axis2=ket_axis)
+                    rho_spin = rho_tensor.reshape(2, 2)
+                    sigma_z_mat = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128)
+                    cl_pols.append(float(np.real(np.trace(rho_spin @ sigma_z_mat))))
+                post_cluster_polarization[cycle_index, cl_idx] = float(np.mean(cl_pols))
+
+        final_state = bath_dm.reshape(-1)
 
     return ExactNonequilibriumCycleResult(
         cycle_indices=cycle_indices,
@@ -820,7 +903,7 @@ def run_exact_nonequilibrium_cycles(
         post_cycle_bath_entanglement_negativity=post_bath_entanglement,
         keep_probability=keep_probability,
         cumulative_log_success_probability=cumulative_log_probability,
-        final_bath_state=bath_dm.reshape(-1),  # flatten for compatibility
+        final_bath_state=final_state,
         nv_bath_linear_entropy=nv_bath_entropy,
         post_cycle_three_tangle=post_three_tangle,
         post_cycle_min_bipartite_negativity=post_min_bip_neg,
@@ -870,6 +953,35 @@ def _compute_mean_negativity_from_bath_dm(
             rho_ij = _two_spin_reduced_density_from_dm(rho_bath, i, j, n_bath)
             negativities.append(_partial_transpose_negativity(rho_ij))
     return float(np.mean(negativities))
+
+
+def _bath_polarization_from_vec(bath_vec: np.ndarray, n_bath: int) -> float:
+    """Mean Z-polarization from a pure bath state vector."""
+    if n_bath < 1:
+        return 0.0
+    norm_sq = float(np.real(bath_vec.conj() @ bath_vec))
+    if norm_sq < 1e-30:
+        return 0.0
+    tensor = bath_vec.reshape((2,) * n_bath)
+    polarizations = []
+    for k in range(n_bath):
+        moved = np.moveaxis(tensor, k, 0).reshape(2, -1)
+        probs = np.sum(np.abs(moved) ** 2, axis=1)  # (2,)
+        pol_k = float((probs[0] - probs[1]) / norm_sq)
+        polarizations.append(pol_k)
+    return float(np.mean(polarizations))
+
+
+def _bath_entropy_from_vec(bath_vec: np.ndarray, n_bath: int) -> float:
+    """Mean single-spin linear entropy from a pure bath state vector."""
+    if n_bath < 1:
+        return 0.0
+    entropies = []
+    for k in range(n_bath):
+        rho_spin = _single_spin_density_from_bath_state(bath_vec, k, n_bath)
+        purity = float(np.real(np.trace(rho_spin @ rho_spin)))
+        entropies.append(max(0.0, 1.0 - purity))
+    return float(np.mean(entropies))
 
 
 def _bath_polarization_from_dm(rho_bath: np.ndarray, n_bath: int) -> float:
